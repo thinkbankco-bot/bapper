@@ -32,3 +32,10 @@
     window.gtag('event', 'generate_lead', { form_id: form.id, page_path: location.pathname });
   }, true);
 })();
+
+/* Microsoft Clarity: heatmaps and session replays, with strict masking set in the Clarity project. */
+(function (c, l, a, r, i, t, y) {
+  c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+  t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
+  y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+})(window, document, 'clarity', 'script', 'zly2r45b8h');
