@@ -1,0 +1,66 @@
+{
+  "area": "Grand Rapids",
+  "note": "The fixed question set. Nearly every question is a phrase Google's own search box suggests for Grand Rapids (see suggest-*.json). Two were carried over from the first check on Nov 30: 'emergency furnace repair near grand rapids' and 'honest auto repair shop grand rapids mi'. Do not edit a question once it has a week of history; add new ones instead.",
+  "trades": [
+    {
+      "slug": "plumbers", "label": "Plumbing", "noun": "plumbers", "one": "plumber", "buyer": true,
+      "questions": [
+        "best plumbers in grand rapids mi",
+        "emergency plumber grand rapids",
+        "plumbing companies grand rapids mi",
+        "affordable plumbing grand rapids",
+        "plumbers grand rapids residential"
+      ]
+    },
+    {
+      "slug": "hvac", "label": "Heating & cooling", "noun": "heating and cooling companies", "one": "heating and cooling company", "buyer": true,
+      "questions": [
+        "furnace repair grand rapids mi",
+        "best hvac companies grand rapids",
+        "heating and cooling grand rapids mi",
+        "hvac repair grand rapids mi",
+        "emergency furnace repair near grand rapids"
+      ]
+    },
+    {
+      "slug": "roofers", "label": "Roofing", "noun": "roofers", "one": "roofer", "buyer": true,
+      "questions": [
+        "best roofing companies in grand rapids mi",
+        "roof repair grand rapids mi",
+        "roofing contractors grand rapids mi",
+        "affordable roofing companies grand rapids",
+        "roofing companies grand rapids mi"
+      ]
+    },
+    {
+      "slug": "auto-repair", "label": "Auto repair", "noun": "auto repair shops", "one": "auto repair shop", "buyer": true,
+      "questions": [
+        "best auto repair in grand rapids",
+        "auto mechanic grand rapids mi",
+        "honest auto repair shop grand rapids mi",
+        "auto shop grand rapids mi",
+        "best transmission shop grand rapids"
+      ]
+    },
+    {
+      "slug": "dentists", "label": "Dental", "noun": "dentists", "one": "dentist", "buyer": false,
+      "questions": [
+        "best dentist in grand rapids mi",
+        "emergency dentist grand rapids mi",
+        "pediatric dentist grand rapids mi",
+        "top dentist in grand rapids mi",
+        "best cosmetic dentist in grand rapids"
+      ]
+    },
+    {
+      "slug": "pizza", "label": "Pizza", "noun": "pizza places", "one": "pizza place", "buyer": false,
+      "questions": [
+        "best pizza in grand rapids mi",
+        "best pizza in grand rapids downtown",
+        "pizzeria grand rapids mi",
+        "best pizza in grand rapids area",
+        "best pizza grand rapids mi"
+      ]
+    }
+  ]
+}

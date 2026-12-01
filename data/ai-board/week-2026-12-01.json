@@ -1,0 +1,44 @@
+{
+  "week": "2026-12-01",
+  "run_at": "December 1, 2026, about 9:15 to 9:45 AM Eastern",
+  "engine": "Google AI Overview",
+  "method": "Each question was typed into Google Search once, in Chrome, signed in, from Kent County, Michigan. Names are the businesses the AI Overview named, in the order shown, first six at most. Names that only appeared as a source link under the answer were left out. Ads and the map listing below the answer were not counted.",
+  "not_run": "ChatGPT was not run this week. It needs a clean account with memory off first.",
+  "asks": [
+    {"trade": "plumbers", "q": "best plumbers in grand rapids mi", "names": ["Ferrer Plumbing", "Bergsma Plumbing", "McDonald Plumbing"]},
+    {"trade": "plumbers", "q": "emergency plumber grand rapids", "names": ["Mr. Rooter Plumbing", "All-Flo Plumbing", "Mountaineer Plumbing", "McDonald Plumbing", "Bergsma Plumbing", "Roto-Rooter"]},
+    {"trade": "plumbers", "q": "plumbing companies grand rapids mi", "names": ["McDonald Plumbing", "Bergsma Plumbing", "NSP Plumbing", "Benjamin Franklin Plumbing", "Ferrer Plumbing", "Godwin Plumbing & Hardware"]},
+    {"trade": "plumbers", "q": "affordable plumbing grand rapids", "names": ["Affordable Plumbing Inc", "Affordable Plumbing & Drain Cleaning", "Affordable Plumbers Grand Rapids"], "note": "All three have the word the customer typed in their name."},
+    {"trade": "plumbers", "q": "plumbers grand rapids residential", "names": ["NSP Plumbing", "Godwin Plumbing & Hardware", "Bergsma Plumbing", "All-Flo Plumbing", "McDonald Plumbing"]},
+
+    {"trade": "hvac", "q": "furnace repair grand rapids mi", "names": ["Schaafsma Heating & Cooling", "Simple Heating and Air", "Pro-Tech Heating & Cooling"]},
+    {"trade": "hvac", "q": "best hvac companies grand rapids", "names": ["Simple Heating and Air", "Vredevoogd Heating & Cooling", "Schaafsma Heating & Cooling"]},
+    {"trade": "hvac", "q": "heating and cooling grand rapids mi", "names": ["Schaafsma Heating & Cooling", "Pro-Tech Heating & Cooling", "Haisma Heating and Cooling"]},
+    {"trade": "hvac", "q": "hvac repair grand rapids mi", "names": ["Schaafsma Heating & Cooling", "Pro-Tech Heating & Cooling", "Simple Heating and Air"]},
+    {"trade": "hvac", "q": "emergency furnace repair near grand rapids", "names": ["Vredevoogd Heating & Cooling", "Grapids Home Services", "Haisma Heating and Cooling", "Pro-Tech Heating & Cooling", "Rx Comfort", "Schaafsma Heating & Cooling"]},
+
+    {"trade": "roofers", "q": "best roofing companies in grand rapids mi", "names": ["Premier Roofing & Exteriors", "Stellar Roofing", "Sherriff Goslin Roofing", "Skyline Exteriors", "The Roof Dr.", "Summit Point Roofing"]},
+    {"trade": "roofers", "q": "roof repair grand rapids mi", "names": ["Jobson Roofing", "Sherriff Goslin Roofing", "Mr. Roof"]},
+    {"trade": "roofers", "q": "roofing contractors grand rapids mi", "names": ["Jobson Roofing", "Premier Roofing & Exteriors", "Moore & Sons Roofing"]},
+    {"trade": "roofers", "q": "affordable roofing companies grand rapids", "names": ["Premier Roofing & Exteriors", "Jobson Roofing", "Mr. Roof"]},
+    {"trade": "roofers", "q": "roofing companies grand rapids mi", "names": ["Premier Roofing & Exteriors", "Sherriff Goslin Roofing", "Jobson Roofing"]},
+
+    {"trade": "auto-repair", "q": "best auto repair in grand rapids", "names": ["Grand Rapids Motorcar", "Ervine's Auto Repair", "Alpine Auto Care"], "note": "The third shop is in Sparta. The answer leaned toward where the question was asked from."},
+    {"trade": "auto-repair", "q": "auto mechanic grand rapids mi", "names": ["All Auto Services", "Community Automotive Repair", "616 Auto Repair"]},
+    {"trade": "auto-repair", "q": "honest auto repair shop grand rapids mi", "names": ["Leo and Eds", "Community Automotive Repair", "Honest Auto Repair"], "note": "One shop was named for having the customer's word in its name, even though it is in Belding."},
+    {"trade": "auto-repair", "q": "auto shop grand rapids mi", "names": ["Auto Shop", "Autoshop", "All Auto Services"], "note": "Two of the three were matched on the words in their name."},
+    {"trade": "auto-repair", "q": "best transmission shop grand rapids", "names": ["MasterShift Transmissions", "Bob's Transmissions of West Michigan", "Grand Rapids Transmission Service"]},
+
+    {"trade": "dentists", "q": "best dentist in grand rapids mi", "names": ["Grand Ridge Family Dentistry", "Grand Rapids Family Dentistry", "Great Lakes Dental Care"]},
+    {"trade": "dentists", "q": "emergency dentist grand rapids mi", "names": ["Emergency Dental of Grand Rapids", "Great Lakes Dental Care", "Aspen Dental", "GR Family Dental", "Robinson Dental"]},
+    {"trade": "dentists", "q": "pediatric dentist grand rapids mi", "names": ["Pediatric Dental Specialists of West Michigan", "Pediatric Dentistry of Michigan", "Growing Smiles Pediatric Dentistry"]},
+    {"trade": "dentists", "q": "top dentist in grand rapids mi", "names": ["Grand Ridge Family Dentistry", "Great Lakes Dental Care", "Grand Rapids Family Dentistry"]},
+    {"trade": "dentists", "q": "best cosmetic dentist in grand rapids", "names": ["Carroll Family and Cosmetic Dentistry", "Eric Hull DDS", "A Life of Smiles"]},
+
+    {"trade": "pizza", "q": "best pizza in grand rapids mi", "names": ["Quarantino's", "Arcane Pizza", "Licari's Sicilian Pizza Kitchen"]},
+    {"trade": "pizza", "q": "best pizza in grand rapids downtown", "names": ["Two Sons Pizza", "Quarantino's", "Arcane Pizza"]},
+    {"trade": "pizza", "q": "pizzeria grand rapids mi", "names": ["Quarantino's", "Licari's Sicilian Pizza Kitchen", "Arcane Pizza"]},
+    {"trade": "pizza", "q": "best pizza in grand rapids area", "names": ["Quarantino's", "Arcane Pizza", "Licari's Sicilian Pizza Kitchen"]},
+    {"trade": "pizza", "q": "best pizza grand rapids mi", "names": ["Quarantino's", "Arcane Pizza", "Licari's Sicilian Pizza Kitchen"]}
+  ]
+}

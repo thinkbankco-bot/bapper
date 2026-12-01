@@ -1,0 +1,12 @@
+{
+  "read_on": "2026-12-01",
+  "source": "Google Search suggestions (the phrases Google's search box offers as you type). Google only suggests phrases people really search, but it does not say how many. No search-volume numbers are claimed here.",
+  "trades": {
+    "plumbers": ["plumbing grand rapids mi", "plumbing companies grand rapids mi", "plumbers grand rapids residential", "emergency plumbing grand rapids", "best plumbers in grand rapids mi", "best plumber grand rapids reddit", "affordable plumbing grand rapids", "who to call for plumbing emergency"],
+    "hvac": ["hvac repair grand rapids mi", "heating and cooling grand rapids mi", "ac grand rapids mi", "air conditioner grand rapids mi", "water heater repair grand rapids mi", "best hvac companies grand rapids", "hvac companies in grand rapids mi", "commercial hvac grand rapids mi"],
+    "roofers": ["roofing grand rapids mi", "roof repair grand rapids mi", "roofing companies grand rapids mi", "roofing contractors grand rapids mi", "best roofing companies in grand rapids mi", "affordable roofing companies grand rapids", "commercial roofing grand rapids michigan"],
+    "auto-repair": ["auto repair grand rapids mi", "auto mechanic grand rapids mi", "auto shop grand rapids mi", "car service grand rapids mi", "mobile mechanic grand rapids mi", "diesel mechanic grand rapids mi", "best auto repair in grand rapids", "best mechanic grand rapids reddit", "best transmission shop grand rapids", "auto body grand rapids mi"],
+    "dentists": ["dental grand rapids mi", "emergency dentist grand rapids mi", "pediatric dentist grand rapids mi", "orthodontist grand rapids mi", "best dentist in grand rapids mi", "top dentist in grand rapids mi", "best cosmetic dentist in grand rapids", "best pediatric dentist grand rapids", "best dentist in grand rapids reddit"],
+    "pizza": ["pizzeria grand rapids mi", "best pizza grand rapids mi", "best pizza in grand rapids mi", "best pizza in grand rapids area", "best pizza in grand rapids downtown", "best pizza in grand rapids michigan reddit"]
+  }
+}
