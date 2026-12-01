@@ -1,0 +1,937 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI search check for West Michigan businesses | Bapper Labs</title>
+<meta name="description" content="When a customer asks ChatGPT or Google's AI who to call, is your business in the answer? Six real checks from Grand Rapids, a free tool to check your own, and a plain explanation of GEO.">
+<link rel="canonical" href="https://bapperlabs.com/ai-check.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<meta property="og:title" content="When a customer asks AI who to call, is your shop in the answer? | Bapper Labs">
+<meta property="og:description" content="Six real AI search checks from Grand Rapids, a free tool to check your own business, and a plain explanation of GEO.">
+<meta property="og:image" content="https://bapperlabs.com/assets/og_card.png">
+<meta property="og:url" content="https://bapperlabs.com/ai-check.html">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b1633">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>document.documentElement.className='js';</script>
+<link rel="stylesheet" href="site.css?v=20261118b">
+<style>
+/* ===== AI check page (prototype). Everything here is prefixed gx- and builds on site.css tokens. ===== */
+.gx-hero .phero__grid{display:grid;gap:36px}
+@media(min-width:960px){.gx-hero .phero__grid{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:56px;align-items:center}}
+.gx-hero .display{font-size:clamp(34px,6.6vw,60px)}
+
+/* hero: the answer panel */
+.gx-ans{margin-top:0;max-width:520px;width:100%}
+.gx-ans .hpanel__h b::before{display:none}
+.gx-q{display:flex;align-items:center;gap:10px;margin:16px 18px 6px;padding:12px 14px;border:1px solid var(--bline-2);border-radius:999px;background:rgba(233,238,250,.05);color:var(--on-band);font-size:15px;line-height:1.3;min-height:48px}
+.gx-q svg{flex:none;width:16px;height:16px;color:var(--on-band-dim)}
+.gx-q span{min-width:0}
+.gx-caret{flex:none;width:2px;height:18px;background:var(--accent-on-band);animation:blink 1s infinite;margin-left:-6px}
+.gx-says{margin:14px 18px 0;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--on-band-dim)}
+.gx-names{margin:6px 18px 0;min-height:236px}
+.gx-names li{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:11px 0;border-bottom:1px solid var(--bline)}
+.gx-names li b{font-weight:500;color:var(--on-band);font-size:15.5px;line-height:1.3}
+.gx-names li em{flex:none;font-style:normal;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:4px 8px;border-radius:6px;background:rgba(73,211,154,.12);color:#7fe3b8}
+.gx-names li.gx-you{border-bottom:0}
+.gx-names li.gx-you b{color:var(--accent-on-band);font-weight:700}
+.gx-names li.gx-you em{background:transparent;border:1px dashed var(--bline-2);color:var(--on-band-dim)}
+.js .gx-names.is-in li{animation:pin .5s var(--ease) both;animation-delay:calc(var(--k,0)*110ms)}
+.gx-pick{display:flex;flex-wrap:wrap;gap:6px;padding:12px 18px 14px}
+.gx-pick button{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:7px 10px;border-radius:999px;border:1px solid var(--bline-2);color:var(--on-band-dim);transition:color .2s,border-color .2s,background .2s}
+.gx-pick button:hover{color:var(--on-band);border-color:var(--on-band-dim)}
+.gx-pick button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+
+/* 01: links then, one answer now */
+.gx-shift{display:grid;gap:14px;margin-top:8px}
+@media(min-width:860px){.gx-shift{grid-template-columns:1fr 56px 1fr;align-items:center;gap:0}}
+.gx-shift .scr{font-size:11.5px}
+.gx-links{padding:12px 14px;display:grid;gap:9px}
+.gx-links div{display:grid;grid-template-columns:22px 1fr;gap:10px;align-items:center}
+.gx-links u{text-decoration:none;color:var(--on-band-dim)}
+.gx-links s{display:block;height:7px;border-radius:4px;background:rgba(233,238,250,.16);text-decoration:none}
+.gx-links div:nth-child(-n+3) s{background:rgba(233,238,250,.3)}
+.gx-one{padding:14px;display:grid;gap:10px}
+.gx-one p{font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--on-band)}
+.gx-one .gx-chip{display:flex;justify-content:space-between;gap:10px;padding:9px 11px;border-radius:8px;border:1px solid rgba(77,147,255,.55);background:rgba(1,96,254,.12);color:var(--on-band)}
+.gx-one .gx-chip em{font-style:normal;color:#7fe3b8}
+.gx-one .gx-rest{padding:9px 11px;border-radius:8px;border:1px dashed var(--bline-2);color:var(--on-band-dim)}
+.gx-arrow{display:grid;place-items:center;color:var(--accent-ink);font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+.gx-arrow svg{width:22px;height:22px}
+@media(max-width:859px){.gx-arrow svg{transform:rotate(90deg)}}
+.gx-two{display:grid;gap:28px;margin-top:clamp(36px,6vw,56px)}
+@media(min-width:860px){.gx-two{grid-template-columns:1fr 1fr;gap:56px}}
+
+/* 02: the six checks */
+.gx-tabs{display:none;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.gx-samples.is-tabs .gx-tabs{display:flex}
+.gx-tabs button{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line-2);background:var(--card);color:var(--ink-dim);transition:color .2s,border-color .2s,background .2s,transform .25s var(--ease)}
+.gx-tabs button:hover{border-color:var(--ink);color:var(--ink);transform:translateY(-1px)}
+.gx-tabs button[aria-selected="true"]{background:var(--band);border-color:var(--band);color:#fff}
+.gx-panels{display:grid;gap:18px}
+.gx-samples.is-tabs .gx-panel[hidden]{display:none}
+.gx-samples.is-tabs .gx-panel{animation:scin .45s var(--ease) both}
+.gx-panel .panel__head b{font-size:clamp(19px,2.6vw,25px);line-height:1.2}
+.gx-eng{display:grid;gap:22px}
+@media(min-width:800px){.gx-eng{grid-template-columns:1fr 1fr;gap:36px}}
+.gx-col>.mono{color:var(--accent-ink);font-size:11px;letter-spacing:.12em;margin-bottom:6px}
+.gx-list li{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:11px 0;border-bottom:1px solid var(--line)}
+.gx-list li b{font-weight:700;font-size:16px;line-height:1.3}
+.gx-list li span{flex:none;font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:var(--ink-dimmer);text-align:right}
+@media(max-width:520px){.gx-list li{flex-wrap:wrap;gap:2px 14px}.gx-list li span{text-align:left}}
+.gx-also{margin-top:10px;font-size:14.5px;color:var(--ink-dim)}
+.gx-none{margin-top:6px;padding:16px;border:1px dashed var(--line-2);border-radius:10px;font-size:14.5px;color:var(--ink-dimmer)}
+.gx-list li span.gx-both{color:var(--accent-ink)}
+.gx-fine{margin-top:22px}
+
+/* 03: what gets a shop named */
+.gx-not{margin-top:clamp(36px,6vw,56px);border-top:1px solid var(--bline);padding-top:clamp(28px,4vw,40px);display:grid;gap:22px}
+@media(min-width:860px){.gx-not{grid-template-columns:.7fr 1.3fr;gap:56px}}
+.gx-not ul{display:grid;gap:14px}
+.gx-not li{padding-left:22px;position:relative;color:var(--on-band-dim);font-size:16px}
+.gx-not li::before{content:"";position:absolute;left:0;top:.68em;width:12px;height:1.5px;background:var(--on-band-dim)}
+.gx-not li b{color:var(--on-band)}
+
+/* 04: the tool */
+.gx-tool{display:grid;gap:28px}
+@media(min-width:1000px){.gx-tool{grid-template-columns:minmax(0,1fr) 340px;gap:48px;align-items:start}}
+.gx-inputs{display:grid;gap:18px}
+@media(min-width:700px){.gx-inputs{grid-template-columns:1.2fr 1fr 1fr}}
+.field select{width:100%;min-height:52px;padding:13px 14px;font:inherit;font-weight:400;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line-2);border-radius:10px;transition:border-color .2s,box-shadow .25s var(--ease)}
+.field select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px rgba(1,96,254,.16)}
+.gx-stephead{display:flex;align-items:baseline;gap:12px;margin:34px 0 14px}
+.gx-stephead:first-child{margin-top:0}
+.gx-stephead .mono{color:var(--accent-ink);white-space:nowrap}
+.gx-stephead h3{font-size:20px;letter-spacing:-.012em}
+.gx-asks{display:grid;gap:10px}
+.gx-ask{border:1px solid var(--line);border-radius:var(--radius);background:var(--card);padding:16px;display:grid;gap:12px;transition:border-color .3s,box-shadow .35s var(--ease)}
+.gx-ask.is-yes{border-color:rgba(20,150,100,.55);box-shadow:inset 3px 0 0 #1a9a68}
+.gx-ask.is-no{border-color:var(--line-2);box-shadow:inset 3px 0 0 var(--ink-dimmer)}
+.gx-ask__q{font-size:16.5px;font-weight:500;line-height:1.35}
+.gx-ask__q small{display:block;margin-bottom:4px;font-family:var(--mono);font-size:10.5px;font-weight:400;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-dimmer)}
+.gx-ask__row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+.gx-run{display:flex;flex-wrap:wrap;gap:6px}
+.gx-run a{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 12px;border-radius:999px;border:1px solid var(--line-2);font-size:13.5px;font-weight:500;text-decoration:none;color:var(--ink);transition:border-color .2s,background .2s,transform .25s var(--ease)}
+.gx-run a:hover{border-color:var(--accent);background:rgba(1,96,254,.05);transform:translateY(-1px)}
+.gx-run a svg{width:12px;height:12px;color:var(--accent-ink)}
+.gx-mark{display:inline-flex;border:1px solid var(--line-2);border-radius:999px;overflow:hidden}
+.gx-mark button{min-height:38px;padding:0 13px;font-size:13.5px;font-weight:500;color:var(--ink-dim);transition:background .2s,color .2s}
+.gx-mark button+button{border-left:1px solid var(--line-2)}
+.gx-mark button:hover{background:var(--paper-2)}
+.gx-mark button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.gx-mark button.gx-y[aria-pressed="true"]{background:#14805a}
+.gx-empty{padding:22px;border:1px dashed var(--line-2);border-radius:var(--radius);color:var(--ink-dimmer);font-size:15.5px}
+.gx-basics{display:grid;gap:8px}
+@media(min-width:700px){.gx-basics{grid-template-columns:1fr 1fr}}
+.gx-basics label b{display:block;font-weight:700}
+.gx-basics label span{display:block;font-size:14px;color:var(--ink-dim)}
+.gx-side{display:grid;gap:12px}
+@media(min-width:1000px){.gx-side{position:sticky;top:calc(var(--bar) + 20px)}}
+.gx-score{border-radius:16px;border:1px solid var(--bline);background:linear-gradient(180deg,#0d1b42,#0a1430);color:var(--on-band);padding:22px;box-shadow:0 30px 70px -44px rgba(11,22,51,.9)}
+.gx-score .mono{color:var(--on-band-dim);font-size:10.5px;letter-spacing:.12em}
+.gx-score__top{display:flex;align-items:center;gap:18px;margin-top:14px}
+.gx-ring{flex:none;width:96px;height:96px;transform:rotate(-90deg)}
+.gx-ring circle{fill:none;stroke-width:9}
+.gx-ring .t{stroke:rgba(233,238,250,.12)}
+.gx-ring .v{stroke:var(--accent-on-band);stroke-linecap:round;stroke-dasharray:263.9;stroke-dashoffset:263.9;transition:stroke-dashoffset .9s var(--ease)}
+.gx-score__n{font-size:44px;font-weight:700;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+.gx-score__n small{font-size:18px;font-weight:500;color:var(--on-band-dim);letter-spacing:0}
+.gx-score__l{margin-top:6px;font-size:14px;color:var(--on-band-dim)}
+.gx-score__say{margin-top:16px;padding-top:14px;border-top:1px solid var(--bline);font-size:14.5px;line-height:1.5;color:var(--on-band-dim)}
+.gx-score__say b{color:var(--on-band)}
+.gx-score__b{display:flex;justify-content:space-between;gap:12px;margin-top:12px;padding-top:12px;border-top:1px solid var(--bline);font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--on-band-dim)}
+.gx-score__b em{font-style:normal;color:var(--on-band)}
+.gx-score .btn{width:100%;margin-top:16px;min-height:46px;font-size:15px}
+.gx-score .gx-copy{width:100%;margin-top:8px;min-height:42px;border-radius:999px;border:1px solid var(--bline-2);font-size:14px;font-weight:500;color:var(--on-band);transition:background .2s,border-color .2s}
+.gx-score .gx-copy:hover{background:rgba(233,238,250,.06);border-color:var(--on-band)}
+.gx-how .mono{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-ink);margin-bottom:14px}
+.gx-how.card:hover{transform:none}
+
+/* 05: our own result */
+.gx-self{display:grid;gap:28px}
+@media(min-width:900px){.gx-self{grid-template-columns:1fr 1fr;gap:56px;align-items:center}}
+.gx-zero{font-size:clamp(72px,16vw,150px);font-weight:700;letter-spacing:-.05em;line-height:.9;color:var(--ink)}
+.gx-zero small{font-size:.32em;font-weight:500;letter-spacing:-.01em;color:var(--ink-dimmer)}
+.gx-self .rows em{white-space:nowrap}
+
+.cta .field span{color:var(--on-band)}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-FCJD9TQ3E5"></script>
+<script src="analytics.js?v=20261130b"></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What is GEO?","acceptedAnswer":{"@type":"Answer","text":"GEO stands for generative engine optimization. It means getting your business named when someone asks an AI tool like ChatGPT or Google's AI Overviews for a recommendation. For a local business it is mostly local search done properly: a complete Google Business Profile, real reviews, plain service pages and consistent listings."}},
+{"@type":"Question","name":"Can you get my business to number one on ChatGPT?","acceptedAnswer":{"@type":"Answer","text":"No, and nobody can honestly promise that. AI answers change from one ask to the next. What can be measured is how often your business is named across many asks, and that is what we work on."}},
+{"@type":"Question","name":"Is GEO different from SEO?","acceptedAnswer":{"@type":"Answer","text":"Mostly no. The AI tools read the same things a search engine does: your Google Business Profile, your reviews, your own pages and the directories that list you. The difference is the result. A customer gets one short answer with a few names in it."}},
+{"@type":"Question","name":"What does the AI search check cost?","acceptedAnswer":{"@type":"Answer","text":"The tool on this page is free and runs in your browser. If you ask Bapper Labs to run a check for you, that is free too."}}
+]}
+</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="arr" viewBox="0 0 16 16"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="tel" viewBox="0 0 20 20"><path d="M4.2 2.8h3l1.4 3.6-1.9 1.3a10 10 0 0 0 5.6 5.6l1.3-1.9 3.6 1.4v3a1.5 1.5 0 0 1-1.6 1.5C8.6 16.8 3.2 11.400 2.700 4.4A1.5 1.5 0 0 1 4.2 2.8Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="chk" viewBox="0 0 16 16"><path d="m3 8.5 3.2 3.200L13 4.800" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="out" viewBox="0 0 12 12"><path d="M4.5 2.5h5v5M9.500 2.500 3 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="mag" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m10.500 10.500 3.500 3.500" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="wrap nav__in">
+    <a class="nav__logo" href="index.html" aria-label="Bapper Labs, home"><img src="assets/lockup_white.png" alt="Bapper Labs" width="149" height="26"></a>
+    <nav class="nav__links" aria-label="Primary">
+      <a href="index.html#services">Services</a>
+      <a href="index.html#process">How it works</a>
+      <a href="index.html#work">Work</a>
+      <a href="index.html#questions">Questions</a>
+      <a href="about.html">About</a>
+    </nav>
+    <a class="nav__tel" href="tel:+16162274477">(616) 227-4477</a>
+    <a class="nav__call" href="tel:+16162274477" aria-label="Call or text (616) 227-4477"><svg><use href="#tel"/></svg></a>
+    <a class="btn btn--pri btn--sm" href="start.html">Book a call</a>
+    <button class="nav__toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navMenu" aria-label="Open menu"><i></i></button>
+  </div>
+  <nav class="nav__menu" id="navMenu" aria-label="Menu">
+    <a href="index.html#services">Services<svg><use href="#arr"/></svg></a>
+    <a href="index.html#process">How it works<svg><use href="#arr"/></svg></a>
+    <a href="index.html#work">Work<svg><use href="#arr"/></svg></a>
+    <a href="index.html#questions">Questions<svg><use href="#arr"/></svg></a>
+    <a href="about.html">About<svg><use href="#arr"/></svg></a>
+    <a href="start.html">Book a call<svg><use href="#arr"/></svg></a>
+    <a class="nav__menu-tel" href="tel:+16162274477">Call or text (616) 227-4477</a>
+  </nav>
+  <span class="nav__prog" id="prog" aria-hidden="true"></span>
+</header>
+
+<main>
+
+<section class="phero band gx-hero" id="top">
+  <div class="hero__grid" data-par="0.12" aria-hidden="true"></div>
+  <div class="hero__glow" data-par="0.28" aria-hidden="true"></div>
+  <div class="wrap phero__grid">
+    <div class="phero__copy" data-par="-0.06">
+      <p class="eyebrow" data-r><i>&#9670;</i> AI search check</p>
+      <h1 class="display split">When a customer asks AI who to call, is your shop <em>in the answer?</em></h1>
+      <p class="lede" data-r style="--d:520ms">People used to get a page of links. Now they ask ChatGPT or Google and get one short answer with two or three names in it. We ran the questions your customers ask, here in Grand Rapids, and wrote down who got named. Then we built a way for you to check your own.</p>
+      <div class="hero__cta" data-r style="--d:640ms">
+        <a class="btn btn--pri" href="#check">Check my business <svg><use href="#arr"/></svg></a>
+        <a class="btn btn--ghost" href="#samples">See six real checks</a>
+      </div>
+      <p class="hero__meta" data-r style="--d:760ms"><span>Free</span><span>Runs in your browser</span><span>No sign-up</span></p>
+    </div>
+    <aside class="hpanel gx-ans" id="gxAns" data-r="r" style="--d:300ms" aria-label="A real AI answer from Google, November 30, 2026">
+      <p class="hpanel__h"><span>Google AI Overview</span><b>Nov 30, 2026</b></p>
+      <p class="gx-q"><svg><use href="#mag"/></svg><span id="gxQ">emergency plumber Grand Rapids MI</span><i class="gx-caret" aria-hidden="true"></i></p>
+      <p class="gx-says">Named in the answer</p>
+      <ol class="gx-names" id="gxNames">
+        <li><b>Bergsma Plumbing</b><em>Named</em></li>
+        <li><b>All-Flo Plumbing</b><em>Named</em></li>
+        <li><b>Benjamin Franklin Plumbing</b><em>Named</em></li>
+        <li class="gx-you"><b>Your shop</b><em>Not checked yet</em></li>
+      </ol>
+      <div class="gx-pick" id="gxPick" hidden></div>
+      <p class="hpanel__foot">Real asks, run once each from Grand Rapids. A snapshot, not a ranking.</p>
+    </aside>
+  </div>
+</section>
+
+<section class="paper pad" id="geo">
+  <div class="wrap">
+    <div class="sec-head sec-head--split">
+      <div>
+        <p class="eyebrow" data-r><i>01</i> What changed</p>
+        <h2 class="h2 split" style="margin-top:16px">Ten links became one answer.</h2>
+      </div>
+      <p class="lede" data-r>The work of getting into that answer has a name: GEO, for generative engine optimization. It sounds like a new trade. For a local shop it is mostly the old one, done properly.</p>
+    </div>
+
+    <div class="gx-shift" data-r>
+      <div class="scr" aria-label="A search results page with ten links">
+        <p class="scr-bar"><b>Search, the old way</b><span>10 results</span></p>
+        <div class="gx-links" aria-hidden="true">
+          <div><u>01</u><s style="width:92%"></s></div><div><u>02</u><s style="width:78%"></s></div><div><u>03</u><s style="width:85%"></s></div><div><u>04</u><s style="width:64%"></s></div><div><u>05</u><s style="width:72%"></s></div><div><u>06</u><s style="width:58%"></s></div><div><u>07</u><s style="width:80%"></s></div><div><u>08</u><s style="width:49%"></s></div><div><u>09</u><s style="width:67%"></s></div><div><u>10</u><s style="width:55%"></s></div>
+        </div>
+        <p class="scr-foot"><span>Ten shops get a look</span><span>The customer picks</span></p>
+      </div>
+      <p class="gx-arrow" aria-hidden="true"><svg><use href="#arr"/></svg></p>
+      <div class="scr" aria-label="An AI answer naming three shops">
+        <p class="scr-bar"><b>Asking AI</b><span>1 answer</span></p>
+        <div class="gx-one">
+          <p>&ldquo;Here are three plumbers that handle emergencies around the clock&hellip;&rdquo;</p>
+          <div class="gx-chip"><span>First shop</span><em>Named</em></div>
+          <div class="gx-chip"><span>Second shop</span><em>Named</em></div>
+          <div class="gx-chip"><span>Third shop</span><em>Named</em></div>
+          <div class="gx-rest">Everyone else: not in the answer</div>
+        </div>
+        <p class="scr-foot"><span>Three shops get a look</span><span>The AI picks</span></p>
+      </div>
+    </div>
+    <p class="note">The right-hand panel is a drawing of the pattern, not a real answer. The real ones are in the next section.</p>
+
+    <div class="gx-two">
+      <div class="prose" data-r>
+        <h3 class="h3" style="color:var(--ink)">GEO, in plain words.</h3>
+        <p>An AI tool doesn&rsquo;t know your shop. When someone asks it for a plumber, it reads what&rsquo;s public: your Google Business Profile, your reviews, your website, and the lists and directories that mention you. Then it writes a short answer from that.</p>
+        <p>So GEO is making sure those four things say clearly what you do, where you do it and when you&rsquo;re open. There&rsquo;s no hidden switch and no special file to buy.</p>
+      </div>
+      <div class="prose" data-r style="--d:90ms">
+        <h3 class="h3" style="color:var(--ink)">What nobody can promise.</h3>
+        <p>AI answers change. Ask the same question twice and you can get different names. Ask from the next town over and the list changes again.</p>
+        <p>That&rsquo;s why nobody can honestly sell you &ldquo;number one on ChatGPT.&rdquo; What you can measure is how often you&rsquo;re named across a set of real questions, and whether that number goes up after the work is done.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="paper-2 pad" id="samples">
+  <div class="wrap">
+    <div class="sec-head sec-head--split">
+      <div>
+        <p class="eyebrow" data-r><i>02</i> Real checks</p>
+        <h2 class="h2 split" style="margin-top:16px">Six questions. Here&rsquo;s who got named.</h2>
+      </div>
+      <p class="lede" data-r>We asked what a customer would ask, on November 30, 2026, from Grand Rapids. Nothing below is made up or cleaned up. Each question was run once, so read it as one day&rsquo;s snapshot.</p>
+    </div>
+
+    <div class="gx-samples" id="gxSamples">
+      <div class="gx-tabs" id="gxTabs" role="tablist" aria-label="Pick a trade"></div>
+      <div class="gx-panels">
+
+        <article class="panel gx-panel" id="gx-plumbing" data-trade="Plumbing">
+          <div class="panel__head"><div><small>The ask &middot; Plumbing</small><b>&ldquo;emergency plumber Grand Rapids MI&rdquo;</b></div><p class="panel__meta">Run Nov 30, 2026<br>One ask, one time</p></div>
+          <div class="gx-eng">
+            <div class="gx-col">
+              <p class="mono">Google AI Overview named</p>
+              <ul class="gx-list">
+                <li><b>Bergsma Plumbing</b><span>4.9 &middot; about 2,500 reviews</span></li>
+                <li><b>All-Flo Plumbing</b><span>4.8 &middot; 569 reviews</span></li>
+                <li><b>Benjamin Franklin Plumbing</b><span>4.9 &middot; about 1,000 reviews</span></li>
+              </ul>
+              <p class="tags"><span>Open 24 hours on profile</span><span>Review wording</span><span>Services list</span></p>
+            </div>
+            <div class="gx-col">
+              <p class="mono">ChatGPT named</p>
+              <p class="gx-none">Not run for this question yet. We only show answers we actually got.</p>
+            </div>
+          </div>
+          <div class="panel__foot"><p><b>What it shows.</b> All three list themselves as open 24 hours, and the answer repeated it: &ldquo;24/7 emergency,&rdquo; &ldquo;same-day response.&rdquo; Those words came off their profiles and out of their reviews. A shop that takes night calls but doesn&rsquo;t say so anywhere has given the AI nothing to repeat.</p></div>
+        </article>
+
+        <article class="panel gx-panel" id="gx-hvac" data-trade="HVAC">
+          <div class="panel__head"><div><small>The ask &middot; Heating and cooling</small><b>&ldquo;emergency furnace repair near Grand Rapids&rdquo;</b></div><p class="panel__meta">Run Nov 30, 2026<br>One ask, one time</p></div>
+          <div class="gx-eng">
+            <div class="gx-col">
+              <p class="mono">Google AI Overview named</p>
+              <ul class="gx-list">
+                <li><b>Vredevoogd</b><span class="gx-both">Named by both</span></li>
+                <li><b>Vander Hyde</b><span></span></li>
+                <li><b>Pro-Tech</b><span class="gx-both">Named by both</span></li>
+                <li><b>R&amp;R</b><span></span></li>
+                <li><b>Little&rsquo;s</b><span></span></li>
+              </ul>
+              <p class="tags"><span>Open 24 hours on profile</span><span>Reviews about fast arrival</span><span>24/7 pages</span></p>
+            </div>
+            <div class="gx-col">
+              <p class="mono">ChatGPT named</p>
+              <ul class="gx-list">
+                <li><b>Vredevoogd</b><span class="gx-both">Named by both</span></li>
+                <li><b>Pro-Tech</b><span class="gx-both">Named by both</span></li>
+                <li><b>Blakeslee &amp; Son</b><span></span></li>
+                <li><b>VOVO</b><span></span></li>
+              </ul>
+              <p class="tags"><span>Each shop&rsquo;s own 24/7 emergency page</span></p>
+            </div>
+          </div>
+          <div class="panel__foot"><p><b>What it shows.</b> Every shop ChatGPT picked had a page of its own that says 24/7 emergency service. The map results under Google&rsquo;s answer showed different names again. Being on the map didn&rsquo;t mean being in the answer.</p></div>
+        </article>
+
+        <article class="panel gx-panel" id="gx-dental" data-trade="Dental">
+          <div class="panel__head"><div><small>The ask &middot; Dental</small><b>&ldquo;best dentist in Grand Rapids MI&rdquo;</b></div><p class="panel__meta">Run Nov 30, 2026<br>One ask, one time</p></div>
+          <div class="gx-eng">
+            <div class="gx-col">
+              <p class="mono">Google AI Overview named</p>
+              <ul class="gx-list">
+                <li><b>Grand Ridge Family Dentistry</b><span>5.0 &middot; 403 reviews</span></li>
+                <li><b>Grand Rapids Family Dentistry</b><span>4.9 &middot; 604 reviews</span></li>
+                <li><b>Great Lakes Dental Care</b><span>4.8 &middot; about 1,600 reviews</span></li>
+              </ul>
+              <p class="tags"><span>Star rating</span><span>Business Profile</span></p>
+            </div>
+            <div class="gx-col">
+              <p class="mono">ChatGPT named</p>
+              <p class="gx-none">Not run for this question yet. We only show answers we actually got.</p>
+            </div>
+          </div>
+          <div class="panel__foot"><p><b>What it shows.</b> The answer led with the office that has a 5.0 rating and said so in its first line. All three offices have hundreds of reviews. Healthgrades lists 601 dentists near Grand Rapids. The answer had room for three.</p></div>
+        </article>
+
+        <article class="panel gx-panel" id="gx-roofing" data-trade="Roofing">
+          <div class="panel__head"><div><small>The ask &middot; Roofing</small><b>&ldquo;best roofer in Grand Rapids MI&rdquo;</b></div><p class="panel__meta">Run Nov 30, 2026<br>One ask, one time</p></div>
+          <div class="gx-eng">
+            <div class="gx-col">
+              <p class="mono">Google AI Overview named</p>
+              <ul class="gx-list">
+                <li><b>Premier Roofing &amp; Exteriors</b><span></span></li>
+                <li><b>Stellar Roofing</b><span></span></li>
+                <li><b>Summit Point Roofing</b><span class="gx-both">Named by both</span></li>
+                <li><b>The Roof Dr.</b><span></span></li>
+              </ul>
+              <p class="gx-also">Further down the answer: Jobson, Allied and Avalon.</p>
+              <p class="tags"><span>Google review counts</span><span>Facebook group threads</span><span>Houzz</span></p>
+            </div>
+            <div class="gx-col">
+              <p class="mono">ChatGPT named</p>
+              <ul class="gx-list">
+                <li><b>Above Roofing</b><span></span></li>
+                <li><b>Otten&rsquo;s Custom Roofing</b><span></span></li>
+                <li><b>Summit Point Roofing</b><span class="gx-both">Named by both</span></li>
+              </ul>
+              <p class="tags"><span>BBB rating and years</span><span>The shops&rsquo; own sites</span><span>A roofing maker&rsquo;s contractor list</span></p>
+            </div>
+          </div>
+          <div class="panel__foot"><p><b>What it shows.</b> Nine roofers were named between the two. One was named by both. Google leaned on reviews and neighborhood Facebook threads. ChatGPT leaned on the BBB and a manufacturer&rsquo;s certified list. A shop needs to be findable in both kinds of places.</p></div>
+        </article>
+
+        <article class="panel gx-panel" id="gx-pizza" data-trade="Pizza">
+          <div class="panel__head"><div><small>The ask &middot; Food</small><b>&ldquo;best pizza in Grand Rapids MI&rdquo;</b></div><p class="panel__meta">Run Nov 30, 2026<br>One ask, one time</p></div>
+          <div class="gx-eng">
+            <div class="gx-col">
+              <p class="mono">Google AI Overview named</p>
+              <ul class="gx-list">
+                <li><b>Quarantino&rsquo;s</b><span>4.9 &middot; 818 reviews</span></li>
+                <li><b>Arcane Pizza</b><span>4.9 &middot; 232 reviews</span></li>
+                <li><b>Two Sons Pizza</b><span>4.6 &middot; 395 reviews</span></li>
+              </ul>
+              <p class="tags"><span>Business Profile</span><span>Review wording</span><span>Hours</span></p>
+            </div>
+            <div class="gx-col">
+              <p class="mono">ChatGPT named</p>
+              <p class="gx-none">Not run for this question yet. We only show answers we actually got.</p>
+            </div>
+          </div>
+          <div class="panel__foot"><p><b>What it shows.</b> Each place was named for one clear thing: Detroit-style deep dish, sourdough pies, New York slices and late hours. The AI could say what each one is in five words. If your own customers couldn&rsquo;t, the AI can&rsquo;t either.</p></div>
+        </article>
+
+        <article class="panel gx-panel" id="gx-auto" data-trade="Auto repair">
+          <div class="panel__head"><div><small>The ask &middot; Auto repair</small><b>&ldquo;honest auto repair shop Grand Rapids MI&rdquo;</b></div><p class="panel__meta">Run Nov 30, 2026<br>One ask, one time</p></div>
+          <div class="gx-eng">
+            <div class="gx-col">
+              <p class="mono">Google AI Overview named</p>
+              <ul class="gx-list">
+                <li><b>J &amp; H Automotive</b><span>4.8 &middot; 79 reviews</span></li>
+                <li><b>Community Automotive Repair</b><span>4.6 &middot; 924 reviews</span></li>
+              </ul>
+              <p class="tags"><span>Review wording</span><span>Business Profile</span></p>
+            </div>
+            <div class="gx-col">
+              <p class="mono">ChatGPT named</p>
+              <p class="gx-none">Not run for this question yet. We only show answers we actually got.</p>
+            </div>
+          </div>
+          <div class="panel__foot"><p><b>What it shows.</b> The customer asked for honest, and the two shops named both have reviews that use that word. One of them has 79 reviews, so this isn&rsquo;t only a numbers game. What your customers write about you is what the AI says about you.</p></div>
+        </article>
+
+      </div>
+      <p class="note gx-fine">How these were run: Google answers were read from Google Search with the location set to Grand Rapids. ChatGPT answers were asked in temporary chats. Review counts are what Google showed that day. Run the same question tomorrow and some names will change.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band pad" id="named">
+  <div class="wrap">
+    <div class="sec-head sec-head--split">
+      <div>
+        <p class="eyebrow" data-r><i>03</i> The pattern</p>
+        <h2 class="h2 split" style="margin-top:16px">What the answers were built from.</h2>
+      </div>
+      <p class="lede" data-r>Across the six checks, the AI kept reaching for the same four things. None of them is a trick.</p>
+    </div>
+    <div class="cards cards--4">
+      <article class="card" data-r style="--d:0ms"><span class="card__n"><b>01</b><span>/ 04</span></span><h3>Your Google Business Profile.</h3><p>Hours, services and service area. &ldquo;Open 24 hours&rdquo; on the profile turned into &ldquo;24/7 emergency&rdquo; in the answer for plumbers and furnace shops.</p><p class="card__foot">Seen in the plumbing and furnace checks</p></article>
+      <article class="card" data-r style="--d:70ms"><span class="card__n"><b>02</b><span>/ 04</span></span><h3>Reviews, and the words in them.</h3><p>How many matters. What they say matters too. &ldquo;Honest,&rdquo; &ldquo;same day,&rdquo; &ldquo;came right out&rdquo; all came back in the answers.</p><p class="card__foot">Seen in every Google check</p></article>
+      <article class="card" data-r style="--d:140ms"><span class="card__n"><b>03</b><span>/ 04</span></span><h3>A plain page for each service.</h3><p>ChatGPT picked every furnace shop from that shop&rsquo;s own page about 24/7 emergency repair. One service, one page, said plainly.</p><p class="card__foot">Seen with ChatGPT</p></article>
+      <article class="card" data-r style="--d:210ms"><span class="card__n"><b>04</b><span>/ 04</span></span><h3>Lists and local talk.</h3><p>The BBB, a manufacturer&rsquo;s contractor list, Houzz, and Facebook threads where neighbors ask who to call.</p><p class="card__foot">Seen in the roofing check</p></article>
+    </div>
+
+    <div class="gx-not">
+      <h3 class="h3" data-r>What we&rsquo;d leave alone.</h3>
+      <ul data-r style="--d:90ms">
+        <li><b>Special AI files and secret settings.</b> Google&rsquo;s own guidance is that its AI answers need nothing beyond what good search already needs.</li>
+        <li><b>A promised position.</b> The names change from one ask to the next, so a rank means very little.</li>
+        <li><b>One screenshot as proof.</b> It shows one answer on one day. Count across many asks.</li>
+        <li><b>Bought or swapped reviews.</b> It&rsquo;s against Google&rsquo;s rules and the FTC&rsquo;s, and it&rsquo;s your name on them.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="paper pad" id="check">
+  <div class="wrap">
+    <div class="sec-head sec-head--split">
+      <div>
+        <p class="eyebrow" data-r><i>04</i> Check yours</p>
+        <h2 class="h2 split" style="margin-top:16px">Now run it on your own shop.</h2>
+      </div>
+      <p class="lede" data-r>Tell us what you do and where. We&rsquo;ll write the questions a customer would ask, and you run them in the real ChatGPT and the real Google. It takes about ten minutes.</p>
+    </div>
+
+    <noscript><p class="callout">This tool needs JavaScript turned on. Without it, try these three in ChatGPT and Google yourself: &ldquo;best [your trade] in [your town],&rdquo; &ldquo;emergency [your service] near [your town],&rdquo; and &ldquo;is [your business] in [your town] any good?&rdquo;</p></noscript>
+
+    <div class="gx-tool" id="gxTool" hidden>
+      <div>
+        <div class="gx-stephead"><span class="mono">Step 1</span><h3>Your shop.</h3></div>
+        <div class="gx-inputs">
+          <label class="field"><span>Business name</span><input type="text" id="gxBiz" autocomplete="organization" placeholder="Northview Heating &amp; Air"></label>
+          <label class="field"><span>What you do</span>
+            <select id="gxTrade">
+              <option value="hvac">Heating and cooling</option>
+              <option value="plumbing">Plumbing</option>
+              <option value="roofing">Roofing</option>
+              <option value="electrical">Electrical</option>
+              <option value="dental">Dental office</option>
+              <option value="auto">Auto repair</option>
+              <option value="food">Restaurant or pizza</option>
+              <option value="landscaping">Lawn and landscaping</option>
+              <option value="cleaning">Cleaning</option>
+              <option value="other">Something else</option>
+            </select>
+          </label>
+          <label class="field"><span>Town</span><input type="text" id="gxTown" autocomplete="address-level2" placeholder="Grand Rapids"></label>
+        </div>
+        <label class="field" id="gxOtherWrap" hidden style="margin-top:18px;max-width:420px"><span>Say it the way a customer would<small>For example: tree service, towing, dog groomer.</small></span><input type="text" id="gxOther" placeholder="tree service"></label>
+
+        <div class="gx-stephead"><span class="mono">Step 2</span><h3>Ask, then mark what you see.</h3></div>
+        <div class="gx-asks" id="gxAsks"></div>
+
+        <div class="gx-stephead"><span class="mono">Step 3</span><h3>The basics the answers are built from.</h3></div>
+        <p class="frm-fine" style="margin-bottom:12px;max-width:68ch">Tick what&rsquo;s true today. These are the four things from the section above, turned into six plain checks.</p>
+        <div class="radios gx-basics" id="gxBasics">
+          <label><input type="checkbox" value="Profile claimed and complete"> <div><b>Google Business Profile is claimed and filled in.</b><span>Hours, services, service area, photos.</span></div></label>
+          <label><input type="checkbox" value="Says when we are open"> <div><b>It says when you really answer.</b><span>After-hours, emergency or 24/7, if that&rsquo;s true.</span></div></label>
+          <label><input type="checkbox" value="Reviews every month"> <div><b>New reviews come in every month.</b><span>And somebody replies to them.</span></div></label>
+          <label><input type="checkbox" value="A page per service"> <div><b>Each main service has its own page.</b><span>Named for the service and the towns you cover.</span></div></label>
+          <label><input type="checkbox" value="Listings match"> <div><b>Name, phone and address match everywhere.</b><span>Yelp, BBB, Bing, Apple Maps, Facebook.</span></div></label>
+          <label><input type="checkbox" value="On trade lists"> <div><b>You&rsquo;re on the lists your trade uses.</b><span>Manufacturer directories, the chamber, trade groups.</span></div></label>
+        </div>
+      </div>
+
+      <aside class="gx-side">
+        <div class="gx-score" aria-live="polite">
+          <p class="mono">Your snapshot, today</p>
+          <div class="gx-score__top">
+            <svg class="gx-ring" viewBox="0 0 100 100" aria-hidden="true"><circle class="t" cx="50" cy="50" r="42"/><circle class="v" id="gxRing" cx="50" cy="50" r="42"/></svg>
+            <div>
+              <p class="gx-score__n"><span id="gxYes">0</span><small> / <span id="gxOf">0</span></small></p>
+              <p class="gx-score__l">answers that named you</p>
+            </div>
+          </div>
+          <p class="gx-score__say" id="gxSay">Run a question, then mark it. The count fills in as you go.</p>
+          <p class="gx-score__b"><span>Basics in place</span><em><span id="gxB">0</span> of 6</em></p>
+          <a class="btn btn--pri" href="#start" id="gxSend">Have us run the full check <svg><use href="#arr"/></svg></a>
+          <button class="gx-copy" type="button" id="gxCopy">Copy my results</button>
+        </div>
+        <div class="card gx-how">
+          <p class="mono">What this is doing</p>
+          <ol class="formside__next">
+            <li><b>It writes the questions.</b> From your trade and town, in the words customers use. One of them asks about you by name.</li>
+            <li><b>You run them.</b> Each button opens the real ChatGPT, Google or Perplexity with the question filled in. Use a private window so your own history doesn&rsquo;t tilt it.</li>
+            <li><b>You mark what came back.</b> Named or not. The count is yours and stays in this browser.</li>
+            <li><b>Nothing is sent to us</b> unless you ask us to run the full check below.</li>
+          </ol>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="paper-2 pad" id="ours">
+  <div class="wrap gx-self">
+    <div>
+      <p class="eyebrow" data-r><i>05</i> Our own result</p>
+      <h2 class="h2 split" style="margin-top:16px">We ran it on ourselves first.</h2>
+      <p class="gx-zero" data-r style="margin-top:28px">0<small> of 3 checks</small></p>
+      <p class="lede" data-r style="margin-top:18px">That&rsquo;s how many named Bapper Labs on November 30, 2026. We&rsquo;re new, and it shows. We&rsquo;re doing the same work on our own name that we&rsquo;d do on yours, and we&rsquo;ll post the re-check here with the date.</p>
+    </div>
+    <div class="panel" data-r="r">
+      <div class="rows">
+        <div><b>&ldquo;AI agency Grand Rapids&rdquo;</b><p>Google showed no AI answer, and we weren&rsquo;t on the first page.</p><em>Google &middot; Not named</em></div>
+        <div><b>&ldquo;AI agency Grand Rapids&rdquo;</b><p>Five other firms were named. Each one says what it does and where, in plain words, on its own site.</p><em>ChatGPT &middot; Not named</em></div>
+        <div><b>&ldquo;AI for small business West Michigan&rdquo;</b><p>The answer pointed to local business groups and a community college workshop.</p><em>ChatGPT &middot; Not named</em></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="paper pad" id="fix">
+  <div class="wrap">
+    <div class="sec-head sec-head--split">
+      <div>
+        <p class="eyebrow" data-r><i>06</i> The work</p>
+        <h2 class="h2 split" style="margin-top:16px">How it gets fixed.</h2>
+      </div>
+      <p class="lede" data-r>No new software to learn. It&rsquo;s six jobs, done in order, and counted before and after.</p>
+    </div>
+    <ol class="tl" id="tl">
+      <li class="tl__rail" aria-hidden="true"><b></b></li>
+      <li class="step" data-r>
+        <p class="mono">Step 01 &middot; Measure</p>
+        <h3 class="h3">Count where you stand.</h3>
+        <p>Your customers&rsquo; real questions, run several times each on Google and ChatGPT. We write down how often you&rsquo;re named and who is named instead.</p>
+        <p class="tags"><span>Dated</span><span>Questions listed</span><span>By engine</span></p>
+      </li>
+      <li class="step" data-r>
+        <p class="mono">Step 02 &middot; Profile</p>
+        <h3 class="h3">Fix the Google Business Profile.</h3>
+        <p>Categories, services, service area, photos and hours, including the after-hours and emergency hours you really keep.</p>
+        <p class="tags"><span>Categories</span><span>Hours</span><span>Service area</span></p>
+      </li>
+      <li class="step" data-r>
+        <p class="mono">Step 03 &middot; Reviews</p>
+        <h3 class="h3">Get reviews coming in.</h3>
+        <p>A request after every finished job, in wording you approve, and a reply to every review. Real customers only.</p>
+        <p class="tags"><span>After every job</span><span>Your wording</span><span>No bought reviews</span></p>
+      </li>
+      <li class="step" data-r>
+        <p class="mono">Step 04 &middot; Pages</p>
+        <h3 class="h3">Write the plain pages.</h3>
+        <p>One page for each main service and the towns you want, stating the facts an AI repeats: what you do, where, when you answer, and how long you&rsquo;ve been at it.</p>
+        <p class="tags"><span>One service, one page</span><span>Towns named</span></p>
+      </li>
+      <li class="step" data-r>
+        <p class="mono">Step 05 &middot; Listings</p>
+        <h3 class="h3">Clean up the listings.</h3>
+        <p>Yelp, BBB, Bing, Apple Maps and the directories your trade uses, all with the same name, phone and address.</p>
+        <p class="tags"><span>Same name</span><span>Same phone</span><span>Same address</span></p>
+      </li>
+      <li class="step" data-r>
+        <p class="mono">Step 06 &middot; Re-check</p>
+        <h3 class="h3">Ask again next month.</h3>
+        <p>The same questions, the same way. You see the count before and after, with the dates.</p>
+        <p class="tags"><span>Same questions</span><span>Before and after</span></p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="paper-2 pad" id="questions">
+  <div class="wrap faq__grid">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow" data-r><i>07</i> Questions</p>
+        <h2 class="h2 split" style="margin-top:16px">Questions.</h2>
+      </div>
+    </div>
+    <div class="faq" id="faq-list">
+      <details data-r open>
+        <summary>What is GEO?<i></i></summary>
+        <p class="faq__a">Generative engine optimization. It means getting your business named when someone asks an AI tool for a recommendation. You&rsquo;ll also hear AEO or &ldquo;AI SEO.&rdquo; Same idea.</p>
+      </details>
+      <details data-r>
+        <summary>Can you get me to number one on ChatGPT?<i></i></summary>
+        <p class="faq__a">No, and nobody can honestly promise that. The names change from one ask to the next. What we can do is the work that gets shops named, and count how often you show up before and after.</p>
+      </details>
+      <details data-r>
+        <summary>Is this different from SEO?<i></i></summary>
+        <p class="faq__a">Mostly no. The AI reads the same things a search engine does. If your profile, reviews, pages and listings are in good shape, you&rsquo;ve done most of it. The difference is the result: one answer with a few names, in place of a page of links.</p>
+      </details>
+      <details data-r>
+        <summary>I asked the same question and got different names. Why?<i></i></summary>
+        <p class="faq__a">That&rsquo;s normal. The answer depends on where you&rsquo;re asking from, whether you&rsquo;re signed in, and some plain randomness. It&rsquo;s why we count across many asks and put a date on everything.</p>
+      </details>
+      <details data-r>
+        <summary>Does the tool on this page send you my answers?<i></i></summary>
+        <p class="faq__a">No. It runs in your browser. The buttons open ChatGPT, Google or Perplexity in a new tab, and your marks stay on your device. We only hear from you if you send the form at the bottom.</p>
+      </details>
+      <details data-r>
+        <summary>What does it cost?<i></i></summary>
+        <p class="faq__a">The tool is free. If you ask us to run a check for you, that&rsquo;s free too. If there&rsquo;s work worth doing afterward, you get a fixed price in writing first.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="cta band pad" id="start" aria-labelledby="cta-h">
+  <img class="cta__mark" src="assets/monogram_white.png" alt="" width="141" height="123" loading="lazy">
+  <div class="cta__rings" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="wrap">
+    <p class="eyebrow" data-r><i>08</i> The full check</p>
+    <h2 class="split" id="cta-h">Want us to run it for you?</h2>
+    <p class="lede" data-r style="--d:120ms">We&rsquo;ll ask ten of your customers&rsquo; questions, three times each, on Google and ChatGPT. You get back how often you were named, who was named instead, and the three things we&rsquo;d fix first. It&rsquo;s free, and what we find is yours either way.</p>
+    <form class="frm" id="home-form" method="post" accept-charset="utf-8"
+          action="mailto:hello@bapperlabs.com?subject=Bapper%20AI%20search%20check" enctype="text/plain"
+          data-endpoint="https://script.google.com/macros/s/AKfycbwdXJcPUrDMCfbNtDMTA5R7jwyuJuaxkA0nSZw-_rmtMAvxs4ccePxcqDk7nzDgtQg/exec">
+      <div class="row2">
+        <label class="field"><span>Business name *</span><input type="text" name="business" id="fBiz" autocomplete="organization" required></label>
+        <label class="field"><span>Town *</span><input type="text" name="city" id="fCity" autocomplete="address-level2" required></label>
+      </div>
+      <div class="row2">
+        <label class="field"><span>Your name *</span><input type="text" name="name" autocomplete="name" required></label>
+        <label class="field"><span>Website</span><input type="text" name="website" autocomplete="url"></label>
+      </div>
+      <div class="row2">
+        <label class="field"><span>Phone *</span><input type="tel" name="phone" autocomplete="tel" required></label>
+        <label class="field"><span>Email</span><input type="text" name="email" inputmode="email" autocomplete="email"></label>
+      </div>
+      <label class="field"><span>Anything we should know<small>If you used the tool above, your results are filled in here. Change or delete them as you like.</small></span><textarea name="message" id="fMsg" rows="4" placeholder="What you do, and the question you most want to be the answer to."></textarea></label>
+      <label class="field sr" aria-hidden="true" tabindex="-1"><span>Leave this empty</span><input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label>
+      <input type="hidden" name="source" value="ai_check">
+      <p class="frm-fine frm-links" style="margin:0"><a href="privacy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms</a></p>
+      <div class="cta__btns" style="margin-top:4px">
+        <button class="btn btn--pri" type="submit" id="home-submit">Send it</button>
+        <a class="btn btn--ghost" href="tel:+16162274477"><svg><use href="#tel"/></svg> Call or text (616) 227-4477</a>
+      </div>
+      <p class="frm-fine">No newsletter, no drip. It reaches us directly.</p>
+      <p class="frm-err" id="home-err" hidden></p>
+    </form>
+    <div class="frm-done" id="home-done" hidden>
+      <h3>Got it.</h3>
+      <p>Your request reached us. We&rsquo;ll run the questions and call you with what came back.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <div>
+      <img src="assets/lockup_white.png" alt="Bapper Labs" width="149" height="26" loading="lazy">
+      <p style="margin-top:14px">Sparta, Michigan 49345 &middot; Serving West Michigan</p>
+      <p>Fixed-scope installations &middot; Monthly service plans &middot; A text back in seconds</p>
+      <p><a href="tel:+16162274477">(616) 227-4477</a> &middot; <a href="mailto:hello@bapperlabs.com">hello@bapperlabs.com</a></p>
+      <p>Call or text. Miss us and you can press 1 for a text back.</p>
+    </div>
+    <div class="foot__navs">
+      <nav aria-label="Footer">
+        <a href="index.html#services">Services</a>
+        <a href="index.html#process">How it works</a>
+        <a href="index.html#work">Work</a>
+        <a href="index.html#questions">Questions</a>
+        <a href="about.html">About</a>
+        <a href="start.html">Book a call</a>
+      </nav>
+      <nav class="foot__more" aria-label="More pages">
+        <a href="capabilities.html">Capabilities</a>
+        <a href="work.html">All builds</a>
+        <a href="lab.html">The Bench</a>
+        <a href="missed-calls.html">Missed-call text-back</a>
+        <a href="grand-rapids.html">Grand Rapids</a>
+        <a href="west-michigan.html">West Michigan</a>
+      </nav>
+    </div>
+    <div class="foot__legal">
+      <span>&copy; 2026 Bapper Labs &middot; Sparta, MI</span>
+      <span><a href="privacy.html">Privacy</a> &nbsp;&middot;&nbsp; <a href="terms.html">Terms</a> &nbsp;&middot;&nbsp; <a href="sms-consent.html">SMS consent</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="site.js?v=20261121a"></script>
+<script>
+/* AI check page behaviour. Three isolated blocks: the hero answer panel, the
+   six-check tabs, and the check-yours tool. Nothing here talks to a server. */
+(function () {
+  'use strict';
+  var d = document;
+  var $ = function (s, c) { return (c || d).querySelector(s); };
+  var $$ = function (s, c) { return [].slice.call((c || d).querySelectorAll(s)); };
+  var RM = false; try { RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+  function run(fn) { try { fn(); } catch (e) { if (window.console) console.error(e); } }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  /* ---------- hero: cycle through the real answers ---------- */
+  run(function () {
+    var box = $('#gxAns'), q = $('#gxQ'), list = $('#gxNames'), pick = $('#gxPick');
+    if (!box || !q || !list || !pick) return;
+    var SETS = [
+      { t: 'Plumbing', q: 'emergency plumber Grand Rapids MI', n: ['Bergsma Plumbing', 'All-Flo Plumbing', 'Benjamin Franklin Plumbing'] },
+      { t: 'Dental', q: 'best dentist in Grand Rapids MI', n: ['Grand Ridge Family Dentistry', 'Grand Rapids Family Dentistry', 'Great Lakes Dental Care'] },
+      { t: 'HVAC', q: 'emergency furnace repair near Grand Rapids', n: ['Vredevoogd', 'Vander Hyde', 'Pro-Tech', 'R&R'] },
+      { t: 'Pizza', q: 'best pizza in Grand Rapids MI', n: ['Quarantino’s', 'Arcane Pizza', 'Two Sons Pizza'] },
+      { t: 'Roofing', q: 'best roofer in Grand Rapids MI', n: ['Premier Roofing & Exteriors', 'Stellar Roofing', 'Summit Point Roofing', 'The Roof Dr.'] },
+      { t: 'Auto', q: 'honest auto repair shop Grand Rapids MI', n: ['J & H Automotive', 'Community Automotive Repair'] }
+    ];
+    var at = 0, timer = null, typing = null, visible = true, held = false;
+    SETS.forEach(function (s, i) {
+      var b = d.createElement('button'); b.type = 'button'; b.textContent = s.t;
+      b.setAttribute('aria-pressed', i === 0 ? 'true' : 'false');
+      b.addEventListener('click', function () { held = true; show(i, true); });
+      pick.appendChild(b);
+    });
+    pick.hidden = false;
+    function names(s) {
+      list.classList.remove('is-in');
+      list.innerHTML = s.n.map(function (n, k) { return '<li style="--k:' + k + '"><b>' + esc(n) + '</b><em>Named</em></li>'; }).join('') +
+        '<li class="gx-you" style="--k:' + s.n.length + '"><b>Your shop</b><em>Not checked yet</em></li>';
+      void list.offsetWidth; list.classList.add('is-in');
+    }
+    function show(i, instant) {
+      clearTimeout(timer); clearInterval(typing);
+      at = i; var s = SETS[i];
+      $$('button', pick).forEach(function (b, k) { b.setAttribute('aria-pressed', k === i ? 'true' : 'false'); });
+      if (RM || instant) { q.textContent = s.q; names(s); queue(); return; }
+      list.innerHTML = ''; q.textContent = '';
+      var c = 0;
+      typing = setInterval(function () {
+        c++; q.textContent = s.q.slice(0, c);
+        if (c >= s.q.length) { clearInterval(typing); setTimeout(function () { names(s); queue(); }, 320); }
+      }, 34);
+    }
+    function queue() {
+      clearTimeout(timer);
+      if (RM || held || !visible) return;
+      timer = setTimeout(function () { show((at + 1) % SETS.length); }, 4200);
+    }
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible) queue(); else clearTimeout(timer); }).observe(box);
+    }
+    d.addEventListener('visibilitychange', function () { if (d.hidden) clearTimeout(timer); else queue(); });
+    queue();
+  });
+
+  /* ---------- the six checks: tabs ---------- */
+  run(function () {
+    var root = $('#gxSamples'), bar = $('#gxTabs'); if (!root || !bar) return;
+    var panels = $$('.gx-panel', root); if (!panels.length) return;
+    var tabs = panels.map(function (p, i) {
+      var b = d.createElement('button'); b.type = 'button'; b.id = p.id + '-tab';
+      b.setAttribute('role', 'tab'); b.setAttribute('aria-controls', p.id);
+      b.textContent = p.getAttribute('data-trade');
+      p.setAttribute('role', 'tabpanel'); p.setAttribute('aria-labelledby', b.id);
+      b.addEventListener('click', function () { sel(i, false); });
+      b.addEventListener('keydown', function (e) {
+        var k = e.key, n = k === 'ArrowRight' ? i + 1 : k === 'ArrowLeft' ? i - 1 : k === 'Home' ? 0 : k === 'End' ? panels.length - 1 : -9;
+        if (n === -9) return; e.preventDefault(); sel((n + panels.length) % panels.length, true);
+      });
+      bar.appendChild(b); return b;
+    });
+    function sel(i, focus) {
+      panels.forEach(function (p, k) { p.hidden = k !== i; });
+      tabs.forEach(function (b, k) { b.setAttribute('aria-selected', k === i ? 'true' : 'false'); b.tabIndex = k === i ? 0 : -1; });
+      if (focus) tabs[i].focus();
+    }
+    root.classList.add('is-tabs'); sel(0, false);
+  });
+
+  /* ---------- check yours ---------- */
+  run(function () {
+    var tool = $('#gxTool'); if (!tool) return;
+    var biz = $('#gxBiz'), trade = $('#gxTrade'), town = $('#gxTown'), other = $('#gxOther'), otherWrap = $('#gxOtherWrap');
+    var asks = $('#gxAsks'), basics = $('#gxBasics'), ring = $('#gxRing');
+    var elYes = $('#gxYes'), elOf = $('#gxOf'), elSay = $('#gxSay'), elB = $('#gxB'), copy = $('#gxCopy'), send = $('#gxSend');
+    var TR = {
+      hvac: { noun: 'heating and cooling company', q: ['emergency furnace repair near {town}', 'best heating and cooling company in {town}', 'who should I call to replace a furnace in {town}', 'AC repair in {town}, same day', 'furnace tune-up near {town}'] },
+      plumbing: { noun: 'plumber', q: ['emergency plumber {town}', 'best plumber in {town}', 'who should I call for a water heater replacement in {town}', 'drain cleaning near {town}, today', 'plumber near {town} with good reviews'] },
+      roofing: { noun: 'roofer', q: ['best roofer in {town}', 'roof leak repair near {town}', 'who should I call for a new roof in {town}', 'roofing company near {town} with good reviews', 'storm damage roof inspection {town}'] },
+      electrical: { noun: 'electrician', q: ['best electrician in {town}', 'emergency electrician near {town}', 'who installs EV chargers in {town}', 'panel upgrade electrician {town}', 'electrician near {town} with good reviews'] },
+      dental: { noun: 'dentist', q: ['best dentist in {town}', 'dentist in {town} taking new patients', 'emergency dentist near {town}', 'family dentist near {town} with good reviews', 'who does dental implants in {town}'] },
+      auto: { noun: 'auto repair shop', q: ['honest auto repair shop {town}', 'best mechanic in {town}', 'brake repair near {town}', 'who should I take my car to in {town}', 'check engine light diagnosis near {town}'] },
+      food: { noun: 'restaurant', q: ['best pizza in {town}', 'where should I eat tonight in {town}', 'best takeout near {town}', 'family restaurant in {town} with good reviews', 'late night food near {town}'] },
+      landscaping: { noun: 'landscaper', q: ['best lawn care company in {town}', 'landscaper near {town} with good reviews', 'who does snow plowing in {town}', 'spring cleanup service {town}', 'who should I call for a new patio in {town}'] },
+      cleaning: { noun: 'cleaning company', q: ['best house cleaning service in {town}', 'office cleaning company near {town}', 'move-out cleaning {town}', 'cleaning service near {town} with good reviews', 'who should I call for carpet cleaning in {town}'] }
+    };
+    var marks = {}, sig = '';
+    function val(el) { return (el.value || '').replace(/\s+/g, ' ').trim(); }
+    function build() {
+      var t = val(town), b = val(biz), key = trade.value, list = [];
+      otherWrap.hidden = key !== 'other';
+      if (!t) return [];
+      if (key === 'other') {
+        var n = val(other); if (!n) return [];
+        list = ['best ' + n + ' in ' + t, n + ' near ' + t + ' with good reviews', 'who should I call for ' + n + ' in ' + t, n + ' near ' + t + ' open now', 'affordable ' + n + ' ' + t].map(function (s) { return { q: s }; });
+      } else {
+        list = TR[key].q.map(function (s) { return { q: s.replace('{town}', t) }; });
+      }
+      if (b) list.push({ q: 'Is ' + b + ' in ' + t + ' any good? What do you know about them?', about: true });
+      return list;
+    }
+    function link(label, url) { return '<a href="' + esc(url) + '" target="_blank" rel="noopener">' + label + '<svg aria-hidden="true"><use href="#out"/></svg></a>'; }
+    function render() {
+      var list = build(), s = JSON.stringify(list);
+      if (s !== sig) { sig = s; marks = {}; }
+      if (!list.length) {
+        asks.innerHTML = '<p class="gx-empty">Fill in your town' + (trade.value === 'other' ? ' and what you do' : '') + ' and the questions appear here.</p>';
+        score(list); return;
+      }
+      asks.innerHTML = list.map(function (a, i) {
+        var e = encodeURIComponent(a.q), m = marks[i];
+        return '<div class="gx-ask' + (m === 'y' ? ' is-yes' : m === 'n' ? ' is-no' : '') + '" data-i="' + i + '">' +
+          '<p class="gx-ask__q"><small>' + (a.about ? 'About you, by name' : 'Question ' + (i + 1)) + '</small>' + esc(a.q) + '</p>' +
+          '<div class="gx-ask__row"><div class="gx-run">' +
+            link('ChatGPT', 'https://chatgpt.com/?q=' + e) + link('Google', 'https://www.google.com/search?q=' + e) + link('Perplexity', 'https://www.perplexity.ai/search?q=' + e) +
+          '</div><div class="gx-mark" role="group" aria-label="What came back">' +
+            '<button type="button" class="gx-y" data-m="y" aria-pressed="' + (m === 'y') + '">' + (a.about ? 'Knows us' : 'Named us') + '</button>' +
+            '<button type="button" data-m="n" aria-pressed="' + (m === 'n') + '">' + (a.about ? 'Doesn’t' : 'Didn’t') + '</button>' +
+          '</div></div></div>';
+      }).join('');
+      score(list);
+    }
+    function score(list) {
+      var yes = 0, done = 0, total = 0, about = '';
+      (list || []).forEach(function (a, i) {
+        if (a.about) { about = marks[i] || ''; return; }
+        total++; if (marks[i]) done++; if (marks[i] === 'y') yes++;
+      });
+      var nb = $$('input:checked', basics).length;
+      elYes.textContent = yes; elOf.textContent = done; elB.textContent = nb;
+      ring.style.strokeDashoffset = (263.9 * (1 - (done ? yes / done : 0))).toFixed(1);
+      var say;
+      if (!total) say = 'Fill in your town and the questions appear.';
+      else if (!done) say = 'Run a question, then mark it. The count fills in as you go.';
+      else if (done < total) say = '<b>' + done + ' of ' + total + ' marked.</b> Keep going. A few answers aren’t enough to read anything into.';
+      else if (yes === 0) say = '<b>Not named today.</b> That’s where most small shops start, us included. The basics in Step 3 are where it gets fixed.';
+      else if (yes === total) say = '<b>Named every time.</b> Good day. Run it again next week before you trust it, because the answers move.';
+      else say = '<b>Named in ' + yes + ' of ' + total + '.</b> Look at which questions missed. Each one usually points at a page or a profile detail that isn’t there yet.';
+      if (about === 'n' && done) say += ' It also didn’t know you by name, which usually means the profile and listings need work first.';
+      elSay.innerHTML = say;
+      return { yes: yes, done: done, total: total, nb: nb, about: about };
+    }
+    function summary() {
+      var list = build(), r = score(list), lines = [];
+      lines.push('AI search check, ' + new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' }));
+      lines.push((val(biz) || 'My business') + (val(town) ? ', ' + val(town) : ''));
+      lines.push('Named in ' + r.yes + ' of ' + r.done + ' answers marked (' + r.total + ' questions).');
+      list.forEach(function (a, i) { lines.push((marks[i] === 'y' ? '[yes] ' : marks[i] === 'n' ? '[no]  ' : '[--]  ') + a.q); });
+      var have = $$('input:checked', basics).map(function (c) { return c.value; });
+      lines.push('Basics in place (' + have.length + ' of 6): ' + (have.join('; ') || 'none ticked'));
+      return lines.join('\n');
+    }
+    var t;
+    [biz, town, other].forEach(function (el) { el.addEventListener('input', function () { clearTimeout(t); t = setTimeout(render, 220); }); });
+    trade.addEventListener('change', render);
+    basics.addEventListener('change', function () { score(build()); });
+    var told = false;
+    asks.addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-m]'); if (!b) return;
+      var row = b.closest('.gx-ask'), i = row.getAttribute('data-i'), m = b.getAttribute('data-m');
+      marks[i] = marks[i] === m ? '' : m;
+      $$('button', row).forEach(function (x) { x.setAttribute('aria-pressed', String(marks[i] === x.getAttribute('data-m'))); });
+      row.className = 'gx-ask' + (marks[i] === 'y' ? ' is-yes' : marks[i] === 'n' ? ' is-no' : '');
+      score(build());
+      if (!told && window.gtag) { told = true; window.gtag('event', 'ai_check_used', { page_path: location.pathname }); }
+    });
+    copy.addEventListener('click', function () {
+      var txt = summary(), ok = function () { copy.textContent = 'Copied'; setTimeout(function () { copy.textContent = 'Copy my results'; }, 1800); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok, function () {});
+      else { var ta = d.createElement('textarea'); ta.value = txt; d.body.appendChild(ta); ta.select(); try { d.execCommand('copy'); ok(); } catch (e) {} d.body.removeChild(ta); }
+    });
+    send.addEventListener('click', function () {
+      var fb = $('#fBiz'), fc = $('#fCity'), fm = $('#fMsg');
+      if (fb && !fb.value) fb.value = val(biz);
+      if (fc && !fc.value) fc.value = val(town);
+      if (fm && (!fm.value || fm.getAttribute('data-auto') === '1') && val(town)) { fm.value = summary(); fm.setAttribute('data-auto', '1'); }
+    });
+    var fm = $('#fMsg'); if (fm) fm.addEventListener('input', function () { fm.removeAttribute('data-auto'); });
+    tool.hidden = false;
+    render();
+  });
+})();
+</script>
+</body>
+</html>
