@@ -176,3 +176,10 @@
 .wx-sheet-acts{display:flex;flex-wrap:wrap;gap:10px}
 .wx-sheet-more{display:none}
 @media(max-width:759px){.wx-sheet:not(.is-all) button:nth-child(n+7){display:none}.wx-sheet-more{display:inline-flex}}
+.wx-switch{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:14px;padding:4px;border-radius:14px;background:var(--cream-2)}
+.wx-switch button{min-height:46px;border:0;border-radius:11px;background:none;color:var(--warm-dim);font:inherit;font-size:16px;font-weight:500;cursor:pointer}
+.wx-switch button[aria-pressed=true]{background:var(--navy);color:#f8f2e7;font-weight:700;box-shadow:0 2px 8px rgba(11,22,51,.25)}
+.wx-switch button:focus-visible{outline:2px solid var(--amber-3);outline-offset:2px}
+.wx-card .wx-tag--g{background:var(--cream-2);color:var(--warm-ink)}
+.wx-card .wx-tag--g::before{background:#2f6be0}
+.wx-flip{padding:0;border:0;background:none;color:var(--warm-ink);font:inherit;font-weight:500;text-decoration:underline;text-decoration-color:var(--amber);text-underline-offset:4px;cursor:pointer}

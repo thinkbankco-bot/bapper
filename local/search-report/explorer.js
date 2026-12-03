@@ -13,7 +13,7 @@
   var DATE = new Date(D.date + 'T12:00:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
   var WORDS = ['none', 'one', 'two', 'three'];
   var ord = function (k) { return ['', '1st', '2nd', '3rd'][k] || k + 'th'; };
-  var jump = '', tapped = false;
+  var jump = '', tapped = false, VIEW = 'g';
   var store = function (v) { try { if (v) localStorage.setItem('wx', v); else return localStorage.getItem('wx') || ''; } catch (e) { return ''; } };
 
   function read() {
@@ -44,8 +44,15 @@
   function card(animate) {
     var t = town(S.t), c = cat(S.c), x = cell(S.t, S.c), q = 'best ' + c.term + ' in ' + t.name.toLowerCase() + ' mi';
     var h = '<p class="wx-asked">We asked Google and ChatGPT <q>' + esc(q) + '</q> on ' + DATE + '.</p>' +
-      '<p class="wx-h"><span>' + (x.src === 'map' ? 'Google showed these first' : 'Google&rsquo;s AI answer named these first') + '</span></p><ol class="wx-rows">';
-    x.rows.forEach(function (r) {
+      '<div class="wx-switch" role="group" aria-label="Whose answer to show"><button type="button" data-v="g" aria-pressed="' + (VIEW === 'g') + '">Google</button><button type="button" data-v="c" aria-pressed="' + (VIEW === 'c') + '">ChatGPT</button></div>';
+    var chat = x.rows.concat(x.also).filter(function (r) { return r.gpt; }).sort(function (p, q2) { return p.gpt - q2.gpt; });
+    if (VIEW === 'c') {
+      h += '<p class="wx-h"><span>ChatGPT named these, in this order</span></p><ol class="wx-rows">' + chat.map(function (r, i) {
+        return '<li><span class="wx-num">' + (i + 1) + '</span><div><span class="wx-name">' + esc(r.n) + '</span>' +
+          (r.rank ? '<span class="wx-tag wx-tag--g">' + (r.rank === 1 && r.gpt === 1 ? 'Google&rsquo;s first too' : 'Google showed it too') + '</span>' : r.gai ? '<span class="wx-tag wx-tag--g">In Google&rsquo;s AI answer too</span>' : '') + '</div></li>';
+      }).join('') + '</ol>';
+    } else h += '<p class="wx-h"><span>' + (x.src === 'map' ? 'Google showed these first' : 'Google&rsquo;s AI answer named these first') + '</span></p><ol class="wx-rows">';
+    if (VIEW === 'g') x.rows.forEach(function (r) {
       var facts = [];
       if (r.r != null) facts.push('<b>' + r.r.toFixed(1) + ' stars</b> from ' + esc(r.cs) + ' Google reviews');
       if (r.loc) facts.push('listed in ' + esc(r.loc));
@@ -53,13 +60,15 @@
         (facts.length ? '<span class="wx-facts">' + facts.join(' &middot; ') + '</span>' : '') +
         (r.gpt ? '<span class="wx-tag">' + (r.gpt === 1 ? 'ChatGPT&rsquo;s first pick too' : 'ChatGPT named it too') + '</span>' : '') + '</div></li>';
     });
-    h += '</ol>';
+    if (VIEW === 'g') h += '</ol>';
     var a = x.agree, n = x.nf, first = x.rows.some(function (r) { return r.gpt === 1; });
-    h += '<p class="wx-verdict">' + (a === n && n > 1 ? '<b>ChatGPT named all ' + WORDS[n] + ' of them too.</b>' :
-      a === 0 ? '<b>ChatGPT gave a different list.</b>' :
-      '<b>ChatGPT named ' + WORDS[a] + ' of these ' + WORDS[n] + ' too.</b>') +
-      (!first && x.g1 ? ' Its first pick was <b>' + esc(x.g1) + '</b>.' : '') + '</p>';
-    if (x.also.length) {
+    h += '<p class="wx-verdict">' + (a === n && n > 1 ? '<b>Google&rsquo;s ' + WORDS[n] + ' are all on ChatGPT&rsquo;s list.</b>' :
+      a === 0 ? '<b>The two gave different lists.</b>' :
+      '<b>' + WORDS[a].charAt(0).toUpperCase() + WORDS[a].slice(1) + ' of Google&rsquo;s ' + WORDS[n] + ' ' + (a === 1 ? 'is' : 'are') + ' on ChatGPT&rsquo;s list too.</b>') +
+      (VIEW === 'g' && !first && x.g1 ? ' ChatGPT&rsquo;s first pick was <b>' + esc(x.g1) + '</b>.' : '') +
+      ' <button type="button" class="wx-flip" data-v="' + (VIEW === 'g' ? 'c' : 'g') + '">See ' + (VIEW === 'g' ? 'ChatGPT&rsquo;s' : 'Google&rsquo;s') + ' list</button></p>';
+    if (VIEW === 'c') h += '<p class="wx-fine">Names are printed as ChatGPT wrote them. We have not checked each one against a listing.</p>';
+    if (VIEW === 'g' && x.also.length) {
       h += '<details class="wx-more"><summary>See ' + x.also.length + ' more ' + (x.also.length === 1 ? 'name' : 'names') + ' that came up</summary><ul class="wx-also">' + x.also.map(function (r) {
         var w = [];
         if (r.gpt) w.push(r.gpt === 1 ? 'ChatGPT&rsquo;s first pick' : 'ChatGPT named it');
@@ -74,6 +83,7 @@
     if (animate) { el.classList.remove('is-in'); void el.offsetWidth; el.classList.add('is-in'); }
   }
   $('wx-card').addEventListener('click', function (ev) {
+    var sw = ev.target.closest('[data-v]'); if (sw) { VIEW = sw.getAttribute('data-v'); card(true); return; }
     if (ev.target.closest('#wx-all')) { ev.preventDefault(); $('town').scrollIntoView({ behavior: 'smooth' }); return; }
     var b = ev.target.closest('#wx-share'); if (!b) return;
     var t = town(S.t), c = cat(S.c), x = cell(S.t, S.c), first = x.rows.some(function (r) { return r.gpt === 1; });
