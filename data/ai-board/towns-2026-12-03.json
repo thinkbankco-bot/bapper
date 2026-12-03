@@ -248,6 +248,11 @@
      "n": "Veteran Roofing & Exteriors, LLC",
      "gai": false,
      "gpt": 4
+    },
+    {
+     "n": "Legacy Roofing & Restorations",
+     "gai": false,
+     "gpt": 5
     }
    ],
    "agree": 1,
@@ -487,6 +492,11 @@
      "n": "Perrin Brewing Company",
      "gai": false,
      "gpt": 3
+    },
+    {
+     "n": "Third Nature Brewing Company",
+     "gai": false,
+     "gpt": 4
     }
    ],
    "agree": 2,
@@ -565,6 +575,11 @@
     }
    ],
    "also": [
+    {
+     "n": "Max Fitness",
+     "gai": false,
+     "gpt": 2
+    },
     {
      "n": "Elements Movement L.L.C.",
      "gai": false,
@@ -681,6 +696,11 @@
      "n": "Better Than Before LawnCare & Landscaping",
      "gai": false,
      "gpt": 4
+    },
+    {
+     "n": "O'Dowd Lawncare & Snowplowing",
+     "gai": false,
+     "gpt": 5
     }
    ],
    "agree": 2,
@@ -783,6 +803,11 @@
      "n": "Mark of the Z Heating & Boilers",
      "gai": false,
      "gpt": 2
+    },
+    {
+     "n": "Haisma Heating and Cooling",
+     "gai": false,
+     "gpt": 4
     }
    ],
    "agree": 2,
@@ -826,9 +851,19 @@
    ],
    "also": [
     {
+     "n": "Jobson Roofing",
+     "gai": false,
+     "gpt": 2
+    },
+    {
      "n": "Mitten Exteriors",
      "gai": true,
      "gpt": 3
+    },
+    {
+     "n": "Summit Point Roofing",
+     "gai": false,
+     "gpt": 4
     },
     {
      "n": "Smart Roofing Systems, Inc.",
@@ -1256,7 +1291,18 @@
      "gpt": 1
     }
    ],
-   "also": [],
+   "also": [
+    {
+     "n": "All Season Lawn Care, Landscape, & Tree Care",
+     "gai": false,
+     "gpt": 2
+    },
+    {
+     "n": "Lawn Tech",
+     "gai": false,
+     "gpt": 4
+    }
+   ],
    "agree": 3,
    "nf": 3,
    "same1": false,
@@ -1357,6 +1403,11 @@
      "n": "Kenowa Plumbing inc.",
      "gai": false,
      "gpt": 1
+    },
+    {
+     "n": "Ferrer Plumbing",
+     "gai": false,
+     "gpt": 4
     }
    ],
    "agree": 2,
@@ -1674,6 +1725,11 @@
     }
    ],
    "also": [
+    {
+     "n": "Palermo Pizza",
+     "gai": false,
+     "gpt": 2
+    },
     {
      "n": "Licari's Sicilian Pizza Kitchen-No.2",
      "gai": false,
@@ -2122,6 +2178,11 @@
     }
    ],
    "also": [
+    {
+     "n": "Werner Roofing",
+     "gai": false,
+     "gpt": 3
+    },
     {
      "n": "Lake Michigan Construction & Roofing",
      "gai": false,
@@ -3489,6 +3550,11 @@
      "n": "TMC Mechanical",
      "gai": false,
      "gpt": 4
+    },
+    {
+     "n": "Amp Electric Heating & Air",
+     "gai": false,
+     "gpt": 5
     }
    ],
    "agree": 1,
@@ -3745,6 +3811,11 @@
     }
    ],
    "also": [
+    {
+     "n": "Mr. Scrib's Pizza",
+     "gai": false,
+     "gpt": 2
+    },
     {
      "n": "Lombardo’s Sicilian Pizza",
      "gai": false,
@@ -4090,6 +4161,11 @@
      "n": "Clint Melcher Plumbing",
      "gai": false,
      "gpt": 2
+    },
+    {
+     "n": "Pipe Monster Plumbing",
+     "gai": false,
+     "gpt": 3
     },
     {
      "n": "Rapid Flush",
@@ -5456,7 +5532,13 @@
      "gpt": 0
     }
    ],
-   "also": [],
+   "also": [
+    {
+     "n": "Monson Construction Roofing & Exteriors",
+     "gai": false,
+     "gpt": 3
+    }
+   ],
    "agree": 2,
    "nf": 3,
    "same1": true,
@@ -5756,7 +5838,18 @@
      "gpt": 0
     }
    ],
-   "also": [],
+   "also": [
+    {
+     "n": "Fresh Start Fitness",
+     "gai": false,
+     "gpt": 2
+    },
+    {
+     "n": "RockFit Fitness Center",
+     "gai": false,
+     "gpt": 3
+    }
+   ],
    "agree": 1,
    "nf": 3,
    "same1": true,

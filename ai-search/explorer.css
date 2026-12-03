@@ -6,7 +6,7 @@
 .wx .eyebrow{font-size:11px}
 
 /* the question */
-.wx-ask{margin-top:14px;font-size:clamp(27px,5.6vw,46px);font-weight:700;line-height:1.22;letter-spacing:-.022em;color:var(--on-band)}
+.wx-ask{text-wrap:balance;margin-top:14px;font-size:clamp(27px,5.6vw,46px);font-weight:700;line-height:1.22;letter-spacing:-.022em;color:var(--on-band)}
 .wx-pick{display:inline-block;position:relative;vertical-align:baseline}
 .wx-pick select{appearance:none;-webkit-appearance:none;max-width:100%;margin:0;padding:.02em 1.25em .06em .32em;border:0;border-bottom:3px solid var(--amber);border-radius:8px 8px 0 0;
   background:rgba(242,178,76,.13) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23f2b24c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right .38em center/.5em;
@@ -88,7 +88,10 @@
 .wx-tp .wx-num{width:28px;height:28px;font-size:14px}
 .wx-tp li:nth-child(n+2) .wx-num{background:var(--amber-2)}
 .wx-tp li b{display:block;font-size:16px;font-weight:500;line-height:1.3;color:var(--warm-ink)}
-.wx-tp li em{display:block;margin-top:2px;font-style:normal;font-size:13px;color:var(--amber-3)}
+.wx-tp li em{display:block;margin-top:2px;font-style:normal;font-size:13px;color:#8a4f00}
+.wx-tp__p{margin-top:10px;font-size:15.5px;line-height:1.5;color:var(--warm-dim)}
+.wx-all{margin-top:14px;font-size:15.5px}
+.wx-all a{color:var(--warm-ink);font-weight:500;text-decoration:underline;text-decoration-color:var(--amber);text-underline-offset:4px}
 .wx-tp__v{margin-top:12px;padding-top:12px;border-top:1px solid var(--cream-3);font-size:16px;font-weight:700;line-height:1.4;color:var(--warm-ink)}
 .wx-tp .btn{margin-top:14px;width:100%;min-height:46px;justify-content:center;color:var(--warm-ink);border-color:var(--cream-3);background:var(--cream)}
 .wx-tp .btn:hover{border-color:var(--warm-ink)}
@@ -161,6 +164,11 @@
 .is-same .wx-sh__v em{order:2;margin-top:2px}
 .wx-sheet-acts{margin-top:16px}
 .wx-sheet-acts .btn{color:var(--ink);border-color:var(--line-2);min-height:48px}
+.wx-how{margin-top:20px;max-width:72ch;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.wx-how summary{min-height:50px;display:flex;align-items:center;font-size:16px;font-weight:500;color:var(--ink);cursor:pointer}
+.wx-how p{padding-bottom:16px;font-size:15.5px;line-height:1.6;color:var(--ink-dim)}
+.wx-fair{margin-top:16px;max-width:72ch;font-size:15.5px;line-height:1.6;color:var(--ink-dim)}
+.wx-fair a{color:var(--ink)}
 .wx-deepline{margin-top:28px;font-size:15px;line-height:1.5;color:var(--ink-dim)}
 .wx-deepline b{color:var(--ink);font-weight:500}
 .wx-deep{margin-top:12px}
