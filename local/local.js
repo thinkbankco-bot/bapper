@@ -32,7 +32,11 @@
     var i = dots.map(function (d) { return d.getAttribute('data-t'); }).indexOf(selT.value);
     if (i >= 0 && i !== at) show(i);
   });
-  show(0);
+  /* open on a random town and kind, so no two visits start the same */
+  var r0 = Math.floor(Math.random() * dots.length);
+  selC.selectedIndex = Math.floor(Math.random() * selC.options.length); selT.value = dots[r0].getAttribute('data-t');
+  selC.dispatchEvent(new Event('change', { bubbles: true }));
+  show(r0);
   if (!RM) timer = setInterval(function () { if (!document.hidden) show((at + 1) % dots.length); }, 2600);
 
   /* the map card leans toward the pointer */

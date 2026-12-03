@@ -18,7 +18,11 @@
 
   function read() {
     var o = {};
-    (location.hash.replace(/^#/, '') || store()).split('&').forEach(function (kv) { var p = kv.split('='); if (p[1]) o[p[0]] = decodeURIComponent(p[1]); });
+    var from = location.hash.replace(/^#/, '') || store();
+    if (!from) {                              // a first visit with no link: open on a random town and kind
+      S.t = D.towns[Math.floor(Math.random() * D.towns.length)].id; S.c = D.cats[Math.floor(Math.random() * D.cats.length)].id;
+    }
+    from.split('&').forEach(function (kv) { var p = kv.split('='); if (p[1]) o[p[0]] = decodeURIComponent(p[1]); });
     if (town(o.t)) S.t = o.t;
     if (cat(o.c)) S.c = o.c;
     jump = o.at === 'town' ? 'town' : '';
@@ -28,10 +32,13 @@
     var h = '#t=' + S.t + '&c=' + S.c;
     if (location.hash !== h) history.replaceState(null, '', h);
     store(h.slice(1));
+    track('report_pick', { town: S.t, kind: S.c });
     draw(true);
     if (toCard) $('wx-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
+  function track(name, data) { try { if (window.gtag) window.gtag('event', name, data); } catch (e) {} }   // which towns and kinds get looked at; nothing about the visitor
   function send(btn, text, url) {
+    track('report_share', { town: S.t, kind: S.c });
     var label = btn.textContent;
     var done = function (m) { btn.textContent = m; setTimeout(function () { btn.textContent = label; }, 2200); };
     if (navigator.share) navigator.share({ title: document.title, text: text, url: url }).catch(function () {});
