@@ -160,6 +160,7 @@
   }
   $('wx-towns').addEventListener('click', function (ev) { var b = ev.target.closest('button'); if (b) set({ t: b.getAttribute('data-t') }); });
   $('wx-sheet').addEventListener('click', function (ev) { var b = ev.target.closest('button'); if (b) set({ c: b.getAttribute('data-c') }, true); });
+  $('wx-sheet-more').addEventListener('click', function () { $('wx-sheet').classList.add('is-all'); this.hidden = true; });
   $('wx-share-t').addEventListener('click', function () {
     var t = town(S.t), same = D.cats.filter(function (c) { return cell(S.t, c.id).same1; }).length;
     send(this, 'Who shows up first in ' + t.name + '? Twelve kinds of business, asked of Google and ChatGPT. They had the same first pick for ' + same + ' of 12.', here('&at=town'));
@@ -180,7 +181,7 @@
     var words = s.split(/\s+/), res = [];
     D.names.forEach(function (b, i) { var k = b.n.toLowerCase(); if (res.length < 8 && words.every(function (w) { return k.indexOf(w) >= 0; })) res.push(i); });
     hits.innerHTML = res.length ? res.map(function (i) { var b = D.names[i]; return '<li><button type="button" data-i="' + i + '"><span>' + esc(b.n) + '</span><em>' + (b.w.length === 1 ? esc(place(b.w[0][0])) : b.w.length + ' searches') + '</em></button></li>'; }).join('')
-      : '<li class="wx-nohit">That name isn&rsquo;t in these ' + Object.keys(D.cells).length + ' searches. They cover nine towns and twelve kinds of business so far. <a href="../ai-search-grand-rapids.html#start">Ask us to run one for you, free.</a></li>';
+      : '<li class="wx-nohit">That name isn&rsquo;t in these ' + Object.keys(D.cells).length + ' searches. They cover nine towns and twelve kinds of business so far. <a href="/ai-search-grand-rapids.html#start">Ask us to run one for you, free.</a></li>';
     hits.hidden = false;
   });
   q.addEventListener('keydown', function (ev) {
@@ -190,7 +191,7 @@
   hits.addEventListener('click', function (ev) {
     var b = ev.target.closest('button'); if (!b) return;
     var k = b.getAttribute('data-k'), i = b.getAttribute('data-i');
-    if (!k && D.names[+i].w.length > 1) { open(+i); return; }
+    if (!k && D.names[+i].w.length > 1) { ev.stopPropagation(); open(+i); hits.hidden = false; return; }
     if (!k) k = D.names[+i].w[0][0];
     var p = k.split('/'); q.value = ''; hits.hidden = true; set({ t: p[0], c: p[1] }, true);
   });

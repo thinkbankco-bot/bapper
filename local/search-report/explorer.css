@@ -172,3 +172,7 @@
 .wx-deepline{margin-top:28px;font-size:15px;line-height:1.5;color:var(--ink-dim)}
 .wx-deepline b{color:var(--ink);font-weight:500}
 .wx-deep{margin-top:12px}
+.wx-sum{margin-top:20px;max-width:62ch;font-size:16px;line-height:1.6;color:var(--on-band-dim)}
+.wx-sheet-acts{display:flex;flex-wrap:wrap;gap:10px}
+.wx-sheet-more{display:none}
+@media(max-width:759px){.wx-sheet:not(.is-all) button:nth-child(n+7){display:none}.wx-sheet-more{display:inline-flex}}

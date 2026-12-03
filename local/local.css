@@ -1,0 +1,57 @@
+/* Bapper Local home page. Builds on site.css and the report's explorer.css tokens; prefixed lc-. */
+.lc-hero{--amber:#f2b24c;position:relative;padding:clamp(96px,13vw,150px) 0 clamp(48px,7vw,88px);overflow:hidden}
+.lc-hero.has-photo{background:linear-gradient(90deg,rgba(11,22,51,.94) 0%,rgba(11,22,51,.82) 46%,rgba(11,22,51,.45) 100%),var(--photo) center/cover no-repeat}
+.lc-hero__in{display:grid;gap:36px;align-items:center}
+@media(min-width:940px){.lc-hero__in{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px}}
+.lc-h1{margin-top:16px;font-size:clamp(40px,8.4vw,76px);font-weight:700;line-height:1.02;letter-spacing:-.035em;color:var(--on-band);text-wrap:balance}
+.lc-h1 span{color:var(--amber)}
+.lc-lede{margin-top:20px;max-width:46ch;font-size:clamp(17px,2.1vw,20px);line-height:1.55;color:var(--on-band-dim)}
+.lc-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.lc-btns .btn{min-height:52px}
+.lc-credit{margin-top:18px;font-size:12px;color:var(--on-band-dim)}
+.lc-art{margin:0}
+.lc-art .lc-map{background:#cfe1ee;box-shadow:0 26px 70px rgba(0,0,0,.4);transform:rotate(-1.2deg)}
+.lc-art figcaption{margin-top:14px;font-size:12.5px;color:var(--on-band-dim)}
+.lc-dot circle{fill:#f2b24c;stroke:#1a2444;stroke-width:1.5}
+.lc-dot text{font-family:var(--sans);font-size:14px;font-weight:500;fill:#1a2444;paint-order:stroke;stroke:#fffaf0;stroke-width:4px;stroke-linejoin:round}
+
+/* the taste of the report */
+.lc-taste{max-width:720px;padding:22px 18px;border:1px solid #e4d8c2;border-radius:20px;background:#fffaf0}
+@media(min-width:700px){.lc-taste{padding:30px 32px}}
+.lc-taste__q{font-size:clamp(21px,3.4vw,28px);font-weight:700;line-height:1.35;letter-spacing:-.015em;color:#1a2444}
+.lc-taste select{appearance:none;-webkit-appearance:none;max-width:100%;margin:0;padding:.02em 1.3em .06em .3em;border:0;border-bottom:3px solid #f2b24c;border-radius:8px 8px 0 0;
+  background:rgba(242,178,76,.16) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23d9861a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right .4em center/.5em;
+  color:#a85f00;font:inherit;letter-spacing:inherit;cursor:pointer}
+.lc-taste select option{color:#14203f;background:#fff;font-size:17px;font-weight:400}
+.lc-taste__rows{margin-top:16px}
+.lc-taste__rows li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:0 12px;align-items:center;padding:12px 0;border-top:1px solid #e4d8c2}
+.lc-taste__rows .wx-num{width:36px;height:36px;font-size:17px}
+.lc-taste__rows li:nth-child(n+2) .wx-num{background:#f8d99b}
+.lc-taste__rows b{font-size:18px;font-weight:500;line-height:1.3;color:#1a2444}
+.lc-taste__go{margin-top:18px;min-height:50px;background:#0b1633;border-color:#0b1633;color:#f8f2e7}
+.lc-taste__go:hover{background:#16234a}
+.lc-taste__fine{margin-top:14px;font-size:13px;line-height:1.5;color:#5b6078}
+
+/* the tools */
+.lc-tools{display:grid;gap:14px}
+@media(min-width:760px){.lc-tools{grid-template-columns:repeat(3,1fr);gap:18px}}
+.lc-tool{display:flex;flex-direction:column;gap:10px;padding:22px 22px 20px;border:1px solid var(--line);border-radius:var(--radius);background:var(--card);color:var(--ink);text-decoration:none;transition:border-color .2s,transform .2s}
+a.lc-tool:hover{border-color:var(--ink);transform:translateY(-2px)}
+.lc-tool__k{display:flex;justify-content:space-between;gap:12px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-dimmer)}
+.lc-tool__k b{font-weight:500;color:var(--accent)}
+.lc-tool h3{font-size:21px;font-weight:700;line-height:1.2;letter-spacing:-.015em}
+.lc-tool p{font-size:15.5px;line-height:1.55;color:var(--ink-dim)}
+.lc-tool__go{display:inline-flex;align-items:center;gap:8px;margin-top:auto;padding-top:8px;font-size:15px;font-weight:500;color:var(--ink)}
+.lc-tool__go svg{width:15px;height:15px}
+.lc-tool.is-soon{border-style:dashed;background:none}
+.lc-tool.is-soon h3,.lc-tool.is-soon p{color:var(--ink-dim)}
+.lc-tool--ask{background:none}
+
+/* who makes this */
+.lc-about{display:grid;gap:24px}
+@media(min-width:900px){.lc-about{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:56px}}
+.lc-about p{max-width:60ch;font-size:17px;line-height:1.65;color:var(--ink-dim)}
+.lc-about p+p{margin-top:14px}
+.lc-about a{color:var(--ink)}
+.lc-biz{display:inline-flex;align-items:center;gap:8px;font-weight:500;text-decoration:none;border-bottom:2px solid var(--accent);padding-bottom:2px}
+.lc-biz svg{width:15px;height:15px}
