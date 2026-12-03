@@ -92,6 +92,16 @@
     send(b, text, here());
   });
 
+  /* ---------- beside the card on wide screens: the same question in every town ---------- */
+  function side() {
+    var c = cat(S.c);
+    $('wx-side').innerHTML = '<p class="wx-side__k">Same question, ' + D.towns.length + ' towns</p><p class="wx-side__t">Google&rsquo;s first pick for ' + esc(c.label.toLowerCase()) + '</p><ol>' + D.towns.map(function (t) {
+      var x = cell(t.id, S.c), n = x.rows[0] ? x.rows[0].n : '';
+      return '<li><button type="button" data-t="' + t.id + '" aria-pressed="' + (S.t === t.id) + '"><span>' + esc(t.name) + '</span><b>' + esc(n) + '</b>' + (x.same1 ? '<em>ChatGPT&rsquo;s first too</em>' : '') + '</button></li>';
+    }).join('') + '</ol>';
+  }
+  $('wx-side').addEventListener('click', function (ev) { var b = ev.target.closest('button'); if (b) set({ t: b.getAttribute('data-t') }); });
+
   /* ---------- pickers ---------- */
   var selC = $('wx-c'), selT = $('wx-t');
   selC.addEventListener('change', function () { set({ c: selC.value }); });
@@ -209,7 +219,7 @@
 
   function draw(animate) {
     selC.value = S.c; selT.value = S.t; fit(selC); fit(selT);
-    card(animate); map(animate); sheet();
+    card(animate); map(animate); sheet(); side();
   }
   window.addEventListener('hashchange', function () { read(); draw(true); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fit(selC); fit(selT); });

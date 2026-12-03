@@ -4,7 +4,7 @@
 .lc-hero__in{display:grid;gap:36px;align-items:center}
 @media(min-width:940px){.lc-hero__in{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px}}
 .lc-h1{margin-top:16px;font-size:clamp(40px,8.4vw,76px);font-weight:700;line-height:1.02;letter-spacing:-.035em;color:var(--on-band);text-wrap:balance}
-.lc-h1 span{color:var(--amber)}
+
 .lc-lede{margin-top:20px;max-width:46ch;font-size:clamp(17px,2.1vw,20px);line-height:1.55;color:var(--on-band-dim)}
 .lc-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .lc-btns .btn{min-height:52px}
@@ -56,3 +56,46 @@ a.lc-tool:hover{border-color:var(--ink);transform:translateY(-2px)}
 .lc-biz{display:inline-flex;align-items:center;gap:8px;font-weight:500;text-decoration:none;border-bottom:2px solid var(--accent);padding-bottom:2px}
 .lc-biz svg{width:15px;height:15px}
 .lc-taste .wx-switch{margin-top:16px;background:#efe6d5;--navy:#0b1633;--warm-dim:#5b6078}
+
+/* ---------- motion and depth (version 2) ---------- */
+.lc-hero{isolation:isolate}
+.lc-glow{background:radial-gradient(circle,rgba(242,178,76,.20),rgba(1,96,254,.16) 38%,rgba(1,96,254,0) 64%)}
+.phero.lc-hero h1.lc-h1 em{font-style:normal;color:#f2b24c}
+.lc-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 22px;margin-top:30px;padding-top:22px;border-top:1px solid var(--bline);max-width:520px}
+@media(min-width:560px){.lc-stats{grid-template-columns:repeat(4,auto);justify-content:start;gap:8px 34px}}
+.lc-stats b{display:block;font-size:clamp(28px,4vw,38px);font-weight:700;line-height:1;letter-spacing:-.03em;color:var(--on-band);font-variant-numeric:tabular-nums}
+.lc-stats span{display:block;margin-top:6px;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--on-band-dim)}
+.lc-art{position:relative;will-change:transform}
+.lc-tilt{position:relative;transition:transform .25s ease-out;transform:rotate(-1.2deg);transform-style:preserve-3d}
+.lc-art .lc-map{transform:none}
+.lc-dot{cursor:pointer}
+.lc-dot:focus{outline:0}
+.lc-dot circle{transition:r .25s,fill .25s}
+.lc-dot .lc-dot__p{fill:none;stroke:#d9861a;stroke-width:2;opacity:0;transform-box:fill-box;transform-origin:center}
+.lc-dot.is-on circle:not(.lc-dot__p){fill:#d9861a;r:9px}
+.lc-dot.is-on text,.lc-dot:hover text,.lc-dot:focus-visible text{font-weight:700}
+.lc-dot:hover circle:not(.lc-dot__p),.lc-dot:focus-visible circle:not(.lc-dot__p){r:9px}
+.lc-chip{position:absolute;right:14px;bottom:14px;max-width:calc(100% - 28px);margin:0;padding:12px 16px;border-radius:14px;background:#0b1633;color:#f3ecdf;box-shadow:0 14px 34px rgba(0,0,0,.4);transform:translateZ(40px)}
+.lc-chip span{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#f2b24c}
+.lc-chip b{display:block;margin-top:3px;font-size:17px;font-weight:700;line-height:1.25}
+.lc-marq{overflow:hidden;background:#f2b24c;color:#0b1633;border-top:1px solid #0b1633;border-bottom:1px solid #0b1633}
+.lc-marq__in{display:flex;align-items:center;gap:22px;width:max-content;padding:13px 0;font-size:15px;font-weight:700;white-space:nowrap}
+.lc-marq a{color:inherit;text-decoration:none}
+.lc-marq a:hover{text-decoration:underline;text-underline-offset:4px}
+.lc-marq i{font-style:normal;font-size:9px;opacity:.55}
+.lc-tool.card{position:relative;overflow:hidden}
+@media(prefers-reduced-motion:no-preference){
+  .lc-dot.is-on .lc-dot__p{animation:lc-ping 1.3s ease-out infinite}
+  @keyframes lc-ping{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(3.2)}}
+  .lc-chip.is-in{animation:lc-chip .45s cubic-bezier(.2,.8,.2,1)}
+  @keyframes lc-chip{from{opacity:0;transform:translateZ(40px) translateY(10px)}to{opacity:1;transform:translateZ(40px)}}
+  .lc-marq__in{animation:lc-marq 46s linear infinite}
+  .lc-marq:hover .lc-marq__in{animation-play-state:paused}
+  @keyframes lc-marq{to{transform:translateX(-50%)}}
+  .lc-taste__rows.is-in li{animation:lc-row .4s cubic-bezier(.2,.8,.2,1) both}
+  .lc-taste__rows.is-in li:nth-child(2){animation-delay:70ms}.lc-taste__rows.is-in li:nth-child(3){animation-delay:140ms}
+  .lc-taste__rows.is-in li:nth-child(4){animation-delay:210ms}.lc-taste__rows.is-in li:nth-child(5){animation-delay:280ms}
+  @keyframes lc-row{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+  .lc-art{animation:lc-float 7s ease-in-out infinite}
+  @keyframes lc-float{0%,100%{translate:0 0}50%{translate:0 -8px}}
+}
