@@ -1,10 +1,10 @@
-/* West Michigan Search Report, version 3. No libraries. The view lives in the URL hash so it can be shared.
+/* West Michigan Search Report, version 4. No libraries. The view lives in the URL hash so it can be shared.
    Rule: only ever say where a business DID show up. Never print a miss next to a name. */
 (function () {
   var D = JSON.parse(document.getElementById('wx-data').textContent);
   var NS = 'http://www.w3.org/2000/svg';
   var FILL = ['#ffffff', '#f8d99b', '#f2b24c', '#d9861a'];
-  var S = { t: 'grand-rapids', c: 'plumber' };
+  var S = { t: 'grand-rapids', c: 'pizza' };
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (m) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]; }); };
   var town = function (id) { return D.towns.filter(function (t) { return t.id === id; })[0]; };
@@ -12,64 +12,71 @@
   var cell = function (t, c) { return D.cells[t + '/' + c]; };
   var DATE = new Date(D.date + 'T12:00:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
   var WORDS = ['none', 'one', 'two', 'three'];
+  var ord = function (k) { return ['', '1st', '2nd', '3rd'][k] || k + 'th'; };
+  var jump = '';
 
   function read() {
     var o = {};
     location.hash.replace(/^#/, '').split('&').forEach(function (kv) { var p = kv.split('='); if (p[1]) o[p[0]] = decodeURIComponent(p[1]); });
     if (town(o.t)) S.t = o.t;
     if (cat(o.c)) S.c = o.c;
+    jump = o.at === 'town' ? 'town' : '';
   }
   function set(patch, toCard) {
     for (var k in patch) S[k] = patch[k];
     var h = '#t=' + S.t + '&c=' + S.c;
     if (location.hash !== h) history.replaceState(null, '', h);
     draw(true);
-    if (toCard) $('wx-card').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    if (toCard) $('wx-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
+  function send(btn, text, url) {
+    var label = btn.textContent;
+    var done = function (m) { btn.textContent = m; setTimeout(function () { btn.textContent = label; }, 2200); };
+    if (navigator.share) navigator.share({ title: document.title, text: text, url: url }).catch(function () {});
+    else if (navigator.clipboard) navigator.clipboard.writeText(text + ' ' + url).then(function () { done('Copied. Paste it in a text.'); }, function () { done('Copy the address above'); });
+    else done('Copy the address above');
+  }
+  function here(extra) { return location.href.split('#')[0] + '#t=' + S.t + '&c=' + S.c + (extra || ''); }
 
   /* ---------- the answer card ---------- */
-  function tags(r, front) {
-    var h = '';
-    if (front && r.map) h += '<span class="wx-tag">Google&rsquo;s map' + (r.gai ? ' and AI answer' : '') + '</span>';
-    else if (r.gai) h += '<span class="wx-tag wx-tag--ai">Google&rsquo;s AI answer</span>';
-    if (r.gpt) h += '<span class="wx-tag wx-tag--gpt">ChatGPT' + (r.gpt === 1 ? '&rsquo;s first pick' : ', pick ' + r.gpt) + '</span>';
-    return h;
-  }
   function card(animate) {
     var t = town(S.t), c = cat(S.c), x = cell(S.t, S.c), q = 'best ' + c.term + ' in ' + t.name.toLowerCase() + ' mi';
     var h = '<p class="wx-asked">We asked Google and ChatGPT <q>' + esc(q) + '</q> on ' + DATE + '.</p>' +
-      '<p class="wx-h"><span>' + (x.rows[0] && x.rows[0].map ? 'Google showed these first' : 'Google&rsquo;s AI answer named these first') + '</span></p><ol class="wx-rows">';
+      '<p class="wx-h"><span>' + (x.src === 'map' ? 'Google showed these first' : 'Google&rsquo;s AI answer named these first') + '</span></p><ol class="wx-rows">';
     x.rows.forEach(function (r) {
       var facts = [];
       if (r.r != null) facts.push('<b>' + r.r.toFixed(1) + ' stars</b> from ' + esc(r.cs) + ' Google reviews');
       if (r.loc) facts.push('listed in ' + esc(r.loc));
       h += '<li><span class="wx-num">' + r.rank + '</span><div><span class="wx-name">' + esc(r.n) + '</span>' +
-        (facts.length ? '<span class="wx-facts">' + facts.join(' &middot; ') + '</span>' : '') + '<div class="wx-tags">' + tags(r, true) + '</div></div></li>';
+        (facts.length ? '<span class="wx-facts">' + facts.join(' &middot; ') + '</span>' : '') +
+        (r.gpt ? '<span class="wx-tag">' + (r.gpt === 1 ? 'ChatGPT&rsquo;s first pick too' : 'ChatGPT named it ' + ord(r.gpt)) + '</span>' : '') + '</div></li>';
     });
     h += '</ol>';
-    var a = x.agree, n = x.nf;
+    var a = x.agree, n = x.nf, first = x.rows.some(function (r) { return r.gpt === 1; });
     h += '<p class="wx-verdict">' + (a === n && n > 1 ? '<b>ChatGPT named all ' + WORDS[n] + ' of them too.</b>' :
-      a === 0 ? '<b>ChatGPT gave a different list.</b> Its picks are below.' :
-      '<b>ChatGPT also named ' + WORDS[a] + ' of the ' + WORDS[n] + '</b>, plus some of its own.') + '</p>';
+      a === 0 ? '<b>ChatGPT gave a different list.</b>' :
+      '<b>ChatGPT named ' + WORDS[a] + ' of these ' + WORDS[n] + ' too.</b>') +
+      (!first && x.g1 ? ' Its first pick was <b>' + esc(x.g1) + '</b>.' : '') + '</p>';
     if (x.also.length) {
-      h += '<p class="wx-h"><span>Also showing up</span></p><ul class="wx-also">' + x.also.map(function (r) {
-        return '<li><span>' + esc(r.n) + '</span><span class="wx-tags">' + tags(r, false) + '</span></li>';
-      }).join('') + '</ul>';
+      h += '<details class="wx-more"><summary>See ' + x.also.length + ' more ' + (x.also.length === 1 ? 'name' : 'names') + ' that came up</summary><ul class="wx-also">' + x.also.map(function (r) {
+        var w = [];
+        if (r.gpt) w.push('ChatGPT named it ' + ord(r.gpt));
+        if (r.gai) w.push('in Google&rsquo;s AI answer');
+        return '<li><span>' + esc(r.n) + '</span><em>' + w.join(' &middot; ') + '</em></li>';
+      }).join('') + '</ul><p class="wx-fine">Names only ChatGPT gave are printed as it wrote them. We have not checked each one against a listing.</p></details>';
     }
-    h += '<div class="wx-acts"><a class="btn btn--pri" href="../ai-search-grand-rapids.html#start">Is my business showing up? <svg><use href="#arr"/></svg></a>' +
-      '<button type="button" class="btn btn--ghost" id="wx-share">Send this to someone</button></div>' +
+    h += '<div class="wx-acts"><button type="button" class="btn btn--pri" id="wx-share">Send this to someone</button>' +
+      '<a class="btn btn--ghost" href="../ai-search-grand-rapids.html#start">Own a business? Check yours</a></div>' +
       '<p class="wx-fine">One search and one question, asked from Kent County. Answers change from day to day and place to place. This shows who showed up, not who is best. Nobody pays to appear.</p>';
     var el = $('wx-card'); el.innerHTML = h;
     if (animate) { el.classList.remove('is-in'); void el.offsetWidth; el.classList.add('is-in'); }
   }
   $('wx-card').addEventListener('click', function (ev) {
     var b = ev.target.closest('#wx-share'); if (!b) return;
-    var t = town(S.t), c = cat(S.c), x = cell(S.t, S.c);
-    var text = 'Who shows up first for ' + c.label.toLowerCase() + ' in ' + t.name + ': ' + x.rows.map(function (r) { return r.rank + '. ' + r.n; }).join(', ') + '.';
-    var done = function (m) { b.textContent = m; setTimeout(function () { b.textContent = 'Send this to someone'; }, 2000); };
-    if (navigator.share) navigator.share({ title: document.title, text: text, url: location.href }).catch(function () {});
-    else if (navigator.clipboard) navigator.clipboard.writeText(text + ' ' + location.href).then(function () { done('Copied. Paste it in a text.'); }, function () { done(location.href); });
-    else done(location.href);
+    var t = town(S.t), c = cat(S.c), x = cell(S.t, S.c), first = x.rows.some(function (r) { return r.gpt === 1; });
+    var text = 'Who shows up first for ' + c.label.toLowerCase() + ' in ' + t.name + '? Google: ' + x.rows.map(function (r) { return r.rank + '. ' + r.n; }).join(', ') + '.' +
+      (x.g1 ? (first && x.same1 ? ' ChatGPT had the same first pick.' : ' ChatGPT’s first pick: ' + x.g1 + '.') : '');
+    send(b, text, here());
   });
 
   /* ---------- pickers ---------- */
@@ -91,46 +98,80 @@
     var g = document.createElementNS(NS, 'g'), R = 13;
     g.setAttribute('class', 'wx-node'); g.setAttribute('tabindex', '0'); g.setAttribute('role', 'button');
     var lx = t.x, ly = t.y + 5, anchor = 'start';
-    if (t.side === 'r') lx = t.x + R + 6; else if (t.side === 'l') { lx = t.x - R - 6; anchor = 'end'; } else if (t.side === 'tc') { ly = t.y - R - 8; anchor = 'middle'; } else { lx = t.x - 4; ly = t.y - R - 8; }
+    if (t.side === 'r') lx = t.x + R + 6; else if (t.side === 'l') { lx = t.x - R - 6; anchor = 'end'; } else if (t.side === 'tc') { lx = t.x - 8; ly = t.y - R - 11; anchor = 'middle'; } else { lx = t.x - 4; ly = t.y - R - 8; }
     g.innerHTML = '<circle class="wx-hit" cx="' + t.x + '" cy="' + t.y + '" r="26"/><circle class="wx-ring" cx="' + t.x + '" cy="' + t.y + '" r="' + (R + 4) + '"/>' +
       '<circle class="wx-dot" cx="' + t.x + '" cy="' + t.y + '" r="' + R + '"/><text class="wx-n" x="' + t.x + '" y="' + (t.y + 5) + '"></text>' +
       '<text class="wx-lab" x="' + lx + '" y="' + ly + '" text-anchor="' + anchor + '">' + esc(t.name) + '</text>' + (t.id === 'sparta' ? '<text class="wx-star" x="' + t.x + '" y="' + (t.y + R + 15) + '" text-anchor="middle">★</text>' : '');
-    var go = function () { set({ t: t.id }, true); };
+    var go = function () { set({ t: t.id }); };
     g.addEventListener('click', go);
     g.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); go(); } });
     $('wx-nodes').appendChild(g); nodes[t.id] = g;
   });
-  function map() {
-    var c = cat(S.c);
+  function chips(id, list, on, attr) {
+    var box = $(id);
+    box.innerHTML = list.map(function (k) { return '<button type="button" data-' + attr + '="' + k.id + '" aria-pressed="' + (on === k.id) + '">' + esc(k.label || k.name) + '</button>'; }).join('');
+    var b = box.querySelector('[aria-pressed=true]');
+    if (b) box.scrollLeft = Math.max(0, b.offsetLeft - box.clientWidth / 2 + b.clientWidth / 2);
+  }
+  function map(animate) {
+    var c = cat(S.c), used = {};
     D.towns.forEach(function (t) {
       var x = cell(t.id, S.c), g = nodes[t.id], shade = x.nf ? Math.round(3 * x.agree / x.nf) : 0;
+      used[shade] = 1;
       g.querySelector('.wx-dot').style.fill = FILL[shade];
       g.querySelector('.wx-n').textContent = x.agree;
       g.setAttribute('aria-pressed', S.t === t.id);
-      g.setAttribute('aria-label', t.name + ': ChatGPT also named ' + x.agree + ' of the ' + x.nf + ' ' + c.label.toLowerCase() + ' Google showed first. Show the names.');
+      g.setAttribute('aria-label', t.name + ': ChatGPT named ' + x.agree + ' of the ' + x.nf + ' ' + c.label.toLowerCase() + ' Google showed first. Show the names.');
     });
+    [].forEach.call($('wx-legend').children, function (s) { s.hidden = !used[s.getAttribute('data-n')]; });
     $('wx-what').textContent = c.label.toLowerCase();
-    $('wx-cats').innerHTML = D.cats.map(function (k) { return '<button type="button" data-c="' + k.id + '" aria-pressed="' + (S.c === k.id) + '">' + esc(k.label) + '</button>'; }).join('');
-    var on = $('wx-cats').querySelector('[aria-pressed=true]'), box = $('wx-cats');
-    if (on) box.scrollLeft = Math.max(0, on.offsetLeft - box.clientWidth / 2 + on.clientWidth / 2);
+    chips('wx-cats', D.cats, S.c, 'c');
+    /* the town panel beside the map */
+    var t = town(S.t), x = cell(S.t, S.c), a = x.agree, n = x.nf;
+    var h = '<p class="wx-tp__k">' + esc(c.label) + ' in</p><p class="wx-tp__t">' + esc(t.name) + '</p><ol>' + x.rows.map(function (r) {
+      return '<li><span class="wx-num">' + r.rank + '</span><span><b>' + esc(r.n) + '</b>' + (r.gpt ? '<em>ChatGPT named it too</em>' : '') + '</span></li>';
+    }).join('') + '</ol><p class="wx-tp__v">' + (a === n && n > 1 ? 'Google and ChatGPT gave the same ' + WORDS[n] + '.' : a === 0 ? 'ChatGPT gave different names.' : 'ChatGPT named ' + WORDS[a] + ' of Google&rsquo;s ' + WORDS[n] + '.') + '</p>' +
+      '<button type="button" class="btn btn--ghost" id="wx-tp-go">See the full answer</button>';
+    var el = $('wx-tp'); el.innerHTML = h;
+    if (animate) { el.classList.remove('is-in'); void el.offsetWidth; el.classList.add('is-in'); }
   }
   $('wx-cats').addEventListener('click', function (ev) { var b = ev.target.closest('button'); if (b) set({ c: b.getAttribute('data-c') }); });
+  $('wx-tp').addEventListener('click', function (ev) { if (ev.target.closest('#wx-tp-go')) $('wx-card').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
 
-  /* ---------- find a business by name ---------- */
-  var INDEX = [], seen = {};
-  Object.keys(D.cells).forEach(function (key) {
-    var p = key.split('/'), x = D.cells[key];
-    x.rows.concat(x.also).forEach(function (b) {
-      var id = b.n + '|' + key; if (seen[id]) return; seen[id] = 1;
-      INDEX.push({ k: b.n.toLowerCase(), label: b.n, kind: cat(p[1]).label + ', ' + town(p[0]).name, go: { t: p[0], c: p[1] } });
-    });
+  /* ---------- one town, twelve answers ---------- */
+  function sheet() {
+    var t = town(S.t);
+    $('wx-sheet-t').textContent = t.name;
+    chips('wx-towns', D.towns, S.t, 't');
+    $('wx-sheet').innerHTML = D.cats.map(function (c) {
+      var x = cell(S.t, c.id), g = x.rows[0] ? x.rows[0].n : '';
+      var inner = x.same1 ? '<span class="wx-sh__v"><em>Google and ChatGPT</em><b>' + esc(g) + '</b></span>' :
+        '<span class="wx-sh__v"><em>Google</em><b>' + esc(g) + '</b></span>' + (x.g1 ? '<span class="wx-sh__v"><em>ChatGPT</em><b>' + esc(x.g1) + '</b></span>' : '');
+      return '<button type="button" data-c="' + c.id + '"' + (x.same1 ? ' class="is-same"' : '') + '><span class="wx-sh__k">' + esc(c.label) + '</span>' + inner + '</button>';
+    }).join('');
+  }
+  $('wx-towns').addEventListener('click', function (ev) { var b = ev.target.closest('button'); if (b) set({ t: b.getAttribute('data-t') }); });
+  $('wx-sheet').addEventListener('click', function (ev) { var b = ev.target.closest('button'); if (b) set({ c: b.getAttribute('data-c') }, true); });
+  $('wx-share-t').addEventListener('click', function () {
+    var t = town(S.t), same = D.cats.filter(function (c) { return cell(S.t, c.id).same1; }).length;
+    send(this, 'Who shows up first in ' + t.name + '? Twelve kinds of business, asked of Google and ChatGPT. They had the same first pick for ' + same + ' of 12.', here('&at=town'));
   });
+
+  /* ---------- find a business by name: everywhere it showed up ---------- */
   var q = $('wx-q'), hits = $('wx-hits');
+  var place = function (key) { var p = key.split('/'); return cat(p[1]).label + ' in ' + town(p[0]).name; };
+  function open(i) {
+    var b = D.names[i];
+    hits.innerHTML = '<li class="wx-hits__h"><b>' + esc(b.n) + '</b> showed up in ' + b.w.length + ' of our searches on ' + DATE + ':</li>' + b.w.map(function (w) {
+      return '<li><button type="button" data-k="' + w[0] + '"><span>' + esc(place(w[0])) + '</span><em>' + esc(w[1]) + '</em></button></li>';
+    }).join('');
+  }
   q.addEventListener('input', function () {
     var s = q.value.trim().toLowerCase();
     if (s.length < 2) { hits.hidden = true; return; }
-    var words = s.split(/\s+/), res = INDEX.filter(function (i) { return words.every(function (w) { return i.k.indexOf(w) >= 0; }); }).slice(0, 8);
-    hits.innerHTML = res.length ? res.map(function (r) { return '<li><button type="button" data-i="' + INDEX.indexOf(r) + '"><span>' + esc(r.label) + '</span><em>' + esc(r.kind) + '</em></button></li>'; }).join('')
+    var words = s.split(/\s+/), res = [];
+    D.names.forEach(function (b, i) { var k = b.n.toLowerCase(); if (res.length < 8 && words.every(function (w) { return k.indexOf(w) >= 0; })) res.push(i); });
+    hits.innerHTML = res.length ? res.map(function (i) { var b = D.names[i]; return '<li><button type="button" data-i="' + i + '"><span>' + esc(b.n) + '</span><em>' + (b.w.length === 1 ? esc(place(b.w[0][0])) : b.w.length + ' searches') + '</em></button></li>'; }).join('')
       : '<li class="wx-nohit">We haven&rsquo;t run a search that covers that one yet. <a href="../ai-search-grand-rapids.html#start">Ask us to check it, free.</a></li>';
     hits.hidden = false;
   });
@@ -140,15 +181,19 @@
   });
   hits.addEventListener('click', function (ev) {
     var b = ev.target.closest('button'); if (!b) return;
-    q.value = ''; hits.hidden = true; set(INDEX[+b.getAttribute('data-i')].go, true);
+    var k = b.getAttribute('data-k'), i = b.getAttribute('data-i');
+    if (!k && D.names[+i].w.length > 1) { open(+i); return; }
+    if (!k) k = D.names[+i].w[0][0];
+    var p = k.split('/'); q.value = ''; hits.hidden = true; set({ t: p[0], c: p[1] }, true);
   });
   document.addEventListener('click', function (ev) { if (!ev.target.closest('.wx-find')) hits.hidden = true; });
 
   function draw(animate) {
     selC.value = S.c; selT.value = S.t; fit(selC); fit(selT);
-    card(animate); map();
+    card(animate); map(animate); sheet();
   }
   window.addEventListener('hashchange', function () { read(); draw(true); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fit(selC); fit(selT); });
   read(); draw(false);
+  if (jump) setTimeout(function () { $('town').scrollIntoView(); }, 60);
 })();

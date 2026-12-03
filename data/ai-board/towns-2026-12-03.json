@@ -145,7 +145,8 @@
    ],
    "agree": 3,
    "nf": 3,
-   "same1": false
+   "same1": false,
+   "g1": "Mr B's Plumbing LLC"
   },
   "sparta/hvac": {
    "src": "map",
@@ -195,7 +196,8 @@
    ],
    "agree": 3,
    "nf": 3,
-   "same1": true
+   "same1": true,
+   "g1": "Pure Comfort Heating and Cooling, LLC"
   },
   "sparta/roofer": {
    "src": "map",
@@ -246,16 +248,12 @@
      "n": "Veteran Roofing & Exteriors, LLC",
      "gai": false,
      "gpt": 4
-    },
-    {
-     "n": "Legacy Roofing & Restorations",
-     "gai": false,
-     "gpt": 5
     }
    ],
    "agree": 1,
    "nf": 3,
-   "same1": true
+   "same1": true,
+   "g1": "Imkamp Builders Roofing & Contracting Inc."
   },
   "sparta/auto": {
    "src": "map",
@@ -305,7 +303,8 @@
    ],
    "agree": 3,
    "nf": 3,
-   "same1": true
+   "same1": true,
+   "g1": "Alpine Auto Care LLC"
   },
   "sparta/dentist": {
    "src": "map",
@@ -344,7 +343,8 @@
    "also": [],
    "agree": 3,
    "nf": 3,
-   "same1": true
+   "same1": true,
+   "g1": "Sparta Dental Care"
   },
   "sparta/restaurant": {
    "src": "map",
@@ -394,7 +394,8 @@
    ],
    "agree": 0,
    "nf": 3,
-   "same1": false
+   "same1": false,
+   "g1": "Downtown Trini's & Margarita Joe's"
   },
   "sparta/pizza": {
    "src": "map",
@@ -444,7 +445,8 @@
    ],
    "agree": 2,
    "nf": 3,
-   "same1": true
+   "same1": true,
+   "g1": "Pizzeria Maria"
   },
   "sparta/brewery": {
    "src": "ai",
@@ -485,16 +487,12 @@
      "n": "Perrin Brewing Company",
      "gai": false,
      "gpt": 3
-    },
-    {
-     "n": "Third Nature Brewing Company",
-     "gai": false,
-     "gpt": 4
     }
    ],
    "agree": 2,
    "nf": 3,
-   "same1": true
+   "same1": true,
+   "g1": "Brick Haus Brews"
   },
   "sparta/salon": {
    "src": "map",
@@ -549,7 +547,8 @@
    ],
    "agree": 2,
    "nf": 3,
-   "same1": false
+   "same1": false,
+   "g1": "Sunrise Salon"
   },
   "sparta/gym": {
    "src": "ai",
@@ -567,11 +566,6 @@
    ],
    "also": [
     {
-     "n": "Max Fitness",
-     "gai": false,
-     "gpt": 2
-    },
-    {
      "n": "Elements Movement L.L.C.",
      "gai": false,
      "gpt": 3
@@ -579,7 +573,8 @@
    ],
    "agree": 1,
    "nf": 1,
-   "same1": true
+   "same1": true,
+   "g1": "Family Fitness Sparta"
   },
   "sparta/lawn": {
    "src": "map",
@@ -639,7 +634,8 @@
    ],
    "agree": 1,
    "nf": 3,
-   "same1": false
+   "same1": false,
+   "g1": "Freedom Pines Lawn Care LLC"
   },
   "sparta/snow": {
    "src": "ai",
@@ -685,16 +681,12 @@
      "n": "Better Than Before LawnCare & Landscaping",
      "gai": false,
      "gpt": 4
-    },
-    {
-     "n": "O'Dowd Lawncare & Snowplowing",
-     "gai": false,
-     "gpt": 5
     }
    ],
    "agree": 2,
    "nf": 3,
-   "same1": false
+   "same1": false,
+   "g1": "Freedom Pines Lawn Care LLC"
   },
   "rockford/plumber": {
    "src": "map",
@@ -744,7 +736,8 @@
    ],
    "agree": 3,
    "nf": 3,
-   "same1": false
+   "same1": false,
+   "g1": "Eyk Plumbing - Rockford"
   },
   "rockford/hvac": {
    "src": "map",
@@ -790,16 +783,12 @@
      "n": "Mark of the Z Heating & Boilers",
      "gai": false,
      "gpt": 2
-    },
-    {
-     "n": "Haisma Heating and Cooling",
-     "gai": false,
-     "gpt": 4
     }
    ],
    "agree": 2,
    "nf": 3,
-   "same1": false
+   "same1": false,
+   "g1": "Remmelts Mechanical"
   },
   "rockford/roofer": {
    "src": "map",
@@ -837,19 +826,9 @@
    ],
    "also": [
     {
-     "n": "Jobson Roofing",
-     "gai": false,
-     "gpt": 2
-    },
-    {
      "n": "Mitten Exteriors",
      "gai": true,
      "gpt": 3
-    },
-    {
-     "n": "Summit Point Roofing",
-     "gai": false,
-     "gpt": 4
     },
     {
      "n": "Smart Roofing Systems, Inc.",
@@ -859,7 +838,8 @@
    ],
    "agree": 1,
    "nf": 3,
-   "same1": true
+   "same1": true,
+   "g1": "Monson Construction Roofing & Exteriors"
   },
   "rockford/auto": {
    "src": "map",
@@ -919,7 +899,8 @@
    ],
    "agree": 1,
    "nf": 3,
-   "same1": false
+   "same1": false,
+   "g1": "Lakeside Car Company"
   },
   "rockford/dentist": {
    "src": "map",
@@ -974,7 +955,8 @@
    ],
    "agree": 2,
    "nf": 3,
-   "same1": false
+   "same1": false,
+   "g1": "Cannon Family Dentistry"
   },
   "rockford/restaurant": {
    "src": "map",
@@ -1034,7 +1016,8 @@
    ],
    "agree": 1,
    "nf": 3,
-   "same1": false
+   "same1": false,
+   "g1": "Grill One Eleven"
   },
   "rockford/pizza": {
    "src": "map",
@@ -1084,7 +1067,8 @@
    ],
    "agree": 3,
    "nf": 3,
-   "same1": true
+   "same1": true,
+   "g1": "Momma's Boy"
   },
   "rockford/brewery": {
    "src": "map",
@@ -1123,7 +1107,8 @@
    "also": [],
    "agree": 2,
    "nf": 3,
-   "same1": false
+   "same1": false,
+   "g1": "Rockford Brewing Company"
   },
   "rockford/salon": {
    "src": "map",
@@ -1183,7 +1168,8 @@
    ],
    "agree": 1,
    "nf": 3,
-   "same1": true
+   "same1": true,
+   "g1": "Meraki Salon"
   },
   "rockford/gym": {
    "src": "map",
@@ -1233,7 +1219,8 @@
    ],
    "agree": 3,
    "nf": 3,
-   "same1": true
+   "same1": true,
+   "g1": "MVP Athletic Club, Rockford"
   },
   "rockford/lawn": {
    "src": "map",
@@ -1269,21 +1256,11 @@
      "gpt": 1
     }
    ],
-   "also": [
-    {
-     "n": "All Season Lawn Care, Landscape, & Tree Care",
-     "gai": false,
-     "gpt": 2
-    },
-    {
-     "n": "Lawn Tech",
-     "gai": false,
-     "gpt": 4
-    }
-   ],
+   "also": [],
    "agree": 3,
    "nf": 3,
-   "same1": false
+   "same1": false,
+   "g1": "GS Lawn Care"
   },
   "rockford/snow": {
    "src": "ai",
@@ -1338,7 +1315,8 @@
    ],
    "agree": 3,
    "nf": 3,
-   "same1": false
+   "same1": false,
+   "g1": "Rockford Snow"
   },
   "jenison/plumber": {
    "src": "map",
@@ -1379,16 +1357,12 @@
      "n": "Kenowa Plumbing inc.",
      "gai": false,
      "gpt": 1
-    },
-    {
-     "n": "Ferrer Plumbing",
-     "gai": false,
-     "gpt": 4
     }
    ],
    "agree": 2,
    "nf": 3,
-   "same1": false
+   "same1": false,
+   "g1": "Kenowa Plumbing inc."
   },
   "jenison/hvac": {
    "src": "map",
@@ -1443,7 +1417,8 @@
    ],
    "agree": 2,
    "nf": 3,
-   "same1": false
+   "same1": false,
+   "g1": "Rx Comfort Heating & Air Conditioning"
   },
   "jenison/roofer": {
    "src": "map",
@@ -1498,7 +1473,8 @@
    ],
    "agree": 2,
    "nf": 3,
-   "same1": true
+   "same1": true,
+   "g1": "Melvin Belk Roofing"
   },
   "jenison/auto": {
    "src": "map",
@@ -1553,7 +1529,8 @@
    ],
    "agree": 2,
    "nf": 3,
-   "same1": true
+   "same1": true,
+   "g1": "J.S. Automotive Repair LLC"
   },
   "jenison/dentist": {
    "src": "map",
@@ -1608,7 +1585,8 @@
    ],
    "agree": 2,
    "nf": 3,
-   "same1": false
+   "same1": false,
+   "g1": "Georgetown Family & Cosmetic Dentistry"
   },
   "jenison/restaurant": {
    "src": "ai",
@@ -1658,7 +1636,8 @@
    ],
    "agree": 3,
    "nf": 3,
-   "same1": true
+   "same1": true,
+   "g1": "The Win Tavern 33"
   },
   "jenison/pizza": {
    "src": "map",
@@ -1696,11 +1675,6 @@
    ],
    "also": [
     {
-     "n": "Palermo Pizza",
-     "gai": false,
-     "gpt": 2
-    },
-    {
      "n": "Licari's Sicilian Pizza Kitchen-No.2",
      "gai": false,
      "gpt": 3
@@ -1708,7 +1682,8 @@
    ],
    "agree": 3,
    "nf": 3,
-   "same1": true
+   "same1": true,
+   "g1": "Lombardo’s Pizza of Jenison"
   },
   "jenison/brewery": {
    "src": "map",
@@ -1753,7 +1728,8 @@
    ],
    "agree": 3,
    "nf": 3,
-   "same1": false
+   "same1": false,
+   "g1": "Oakestown Brewery"
   },
   "jenison/salon": {
    "src": "map",
@@ -1808,7 +1784,8 @@
    ],
    "agree": 2,
    "nf": 3,
-   "same1": true
+   "same1": true,
+   "g1": "ELITE Full Service Salon & Spa"
   },
   "jenison/gym": {
    "src": "map",
@@ -1863,7 +1840,8 @@
    ],
    "agree": 2,
    "nf": 3,
-   "same1": false
+   "same1": false,
+   "g1": "FitStop24 – Jenison"
   },
   "jenison/lawn": {
    "src": "map",
@@ -1923,7 +1901,8 @@
    ],
    "agree": 1,
    "nf": 3,
-   "same1": false
+   "same1": false,
+   "g1": "Lawn Doctor of Hudsonville-Grandville"
   },
   "jenison/snow": {
    "src": "map",
@@ -1988,7 +1967,8 @@
    ],
    "agree": 0,
    "nf": 3,
-   "same1": false
+   "same1": false,
+   "g1": "Straight Edge Lawn Service LLC"
   },
   "holland/plumber": {
    "src": "map",
@@ -2043,7 +2023,8 @@
    ],
    "agree": 2,
    "nf": 3,
-   "same1": false
+   "same1": false,
+   "g1": "Pipe Monster Plumbing"
   },
   "holland/hvac": {
    "src": "map",
@@ -2103,7 +2084,8 @@
    ],
    "agree": 2,
    "nf": 3,
-   "same1": true
+   "same1": true,
+   "g1": "Vredevoogd Heating & Cooling"
   },
   "holland/roofer": {
    "src": "map",
@@ -2141,11 +2123,6 @@
    ],
    "also": [
     {
-     "n": "Werner Roofing",
-     "gai": false,
-     "gpt": 3
-    },
-    {
      "n": "Lake Michigan Construction & Roofing",
      "gai": false,
      "gpt": 4
@@ -2158,7 +2135,8 @@
    ],
    "agree": 2,
    "nf": 3,
-   "same1": false
+   "same1": false,
+   "g1": "Above Roofing"
   },
   "holland/auto": {
    "src": "map",
@@ -2213,7 +2191,8 @@
    ],
    "agree": 2,
    "nf": 3,
-   "same1": false
+   "same1": false,
+   "g1": "Bussies Blue Star Automotive"
   },
   "holland/dentist": {
    "src": "map",
@@ -2263,7 +2242,8 @@
    ],
    "agree": 3,
    "nf": 3,
-   "same1": false
+   "same1": false,
+   "g1": "Huisman Family Dentistry"
   },
   "holland/restaurant": {
    "src": "map",
@@ -2323,7 +2303,8 @@
    ],
    "agree": 1,
    "nf": 3,
-   "same1": false
+   "same1": false,
+   "g1": "Butch's Dry Dock"
   },
   "holland/pizza": {
    "src": "map",
@@ -2383,7 +2364,8 @@
    ],
    "agree": 1,
    "nf": 3,
-   "same1": false
+   "same1": false,
+   "g1": "Doebs Pizzeria & Pasta"
   },
   "holland/brewery": {
    "src": "map",
@@ -2428,7 +2410,8 @@
    ],
    "agree": 3,
    "nf": 3,
-   "same1": true
+   "same1": true,
+   "g1": "Big Lake Brewing"
   },
   "holland/salon": {
    "src": "map",
@@ -2483,7 +2466,8 @@
    ],
    "agree": 2,
    "nf": 3,
-   "same1": false
+   "same1": false,
+   "g1": "Bondi Salon"
   },
   "holland/gym": {
    "src": "map",
@@ -2538,7 +2522,8 @@
    ],
    "agree": 2,
    "nf": 3,
-   "same1": true
+   "same1": true,
+   "g1": "FLEX Fitness Center"
   },
   "holland/lawn": {
    "src": "map",
@@ -2598,7 +2583,8 @@
    ],
    "agree": 2,
    "nf": 3,
-   "same1": false
+   "same1": false,
+   "g1": "Dale's Mowing Services"
   },
   "holland/snow": {
    "src": "map",
@@ -2658,7 +2644,8 @@
    ],
    "agree": 2,
    "nf": 3,
-   "same1": false
+   "same1": false,
+   "g1": "Diemer's Property Services LLC"
   },
   "grand-rapids/plumber": {
    "src": "map",
@@ -2713,7 +2700,8 @@
    ],
    "agree": 2,
    "nf": 3,
-   "same1": false
+   "same1": false,
+   "g1": "Godwin Plumbing & Hardware"
   },
   "grand-rapids/hvac": {
    "src": "map",
@@ -2783,7 +2771,8 @@
    ],
    "agree": 1,
    "nf": 3,
-   "same1": false
+   "same1": false,
+   "g1": "Godwin Heating & Cooling"
   },
   "grand-rapids/roofer": {
    "src": "map",
@@ -2848,7 +2837,8 @@
    ],
    "agree": 1,
    "nf": 3,
-   "same1": false
+   "same1": false,
+   "g1": "Above Roofing"
   },
   "grand-rapids/auto": {
    "src": "map",
@@ -2913,7 +2903,8 @@
    ],
    "agree": 0,
    "nf": 3,
-   "same1": false
+   "same1": false,
+   "g1": "Northeast Automotive"
   },
   "grand-rapids/dentist": {
    "src": "map",
@@ -2978,7 +2969,8 @@
    ],
    "agree": 0,
    "nf": 3,
-   "same1": false
+   "same1": false,
+   "g1": "Posthumus Family Dentistry"
   },
   "grand-rapids/restaurant": {
    "src": "map",
@@ -3043,7 +3035,8 @@
    ],
    "agree": 0,
    "nf": 3,
-   "same1": false
+   "same1": false,
+   "g1": "The Chop House Grand Rapids"
   },
   "grand-rapids/pizza": {
    "src": "map",
@@ -3093,7 +3086,8 @@
    ],
    "agree": 3,
    "nf": 3,
-   "same1": true
+   "same1": true,
+   "g1": "Quarantino's"
   },
   "grand-rapids/brewery": {
    "src": "map",
@@ -3153,7 +3147,8 @@
    ],
    "agree": 1,
    "nf": 3,
-   "same1": false
+   "same1": false,
+   "g1": "Founders Brewing Co"
   },
   "grand-rapids/salon": {
    "src": "map",
@@ -3213,7 +3208,8 @@
    ],
    "agree": 1,
    "nf": 3,
-   "same1": false
+   "same1": false,
+   "g1": "Jeffrey Richard Salon"
   },
   "grand-rapids/gym": {
    "src": "map",
@@ -3268,7 +3264,8 @@
    ],
    "agree": 2,
    "nf": 3,
-   "same1": true
+   "same1": true,
+   "g1": "The Other Body Shop"
   },
   "grand-rapids/lawn": {
    "src": "map",
@@ -3323,7 +3320,8 @@
    ],
    "agree": 2,
    "nf": 3,
-   "same1": true
+   "same1": true,
+   "g1": "Lawn Tech"
   },
   "grand-rapids/snow": {
    "src": "map",
@@ -3378,7 +3376,8 @@
    ],
    "agree": 2,
    "nf": 3,
-   "same1": true
+   "same1": true,
+   "g1": "Scotts Snow Plowing LLC"
   },
   "muskegon/plumber": {
    "src": "map",
@@ -3438,7 +3437,8 @@
    ],
    "agree": 1,
    "nf": 3,
-   "same1": true
+   "same1": true,
+   "g1": "Lascko Services LLC - Plumbing, Heating and Cooling Services"
   },
   "muskegon/hvac": {
    "src": "map",
@@ -3489,16 +3489,12 @@
      "n": "TMC Mechanical",
      "gai": false,
      "gpt": 4
-    },
-    {
-     "n": "Amp Electric Heating & Air",
-     "gai": false,
-     "gpt": 5
     }
    ],
    "agree": 1,
    "nf": 3,
-   "same1": false
+   "same1": false,
+   "g1": "Cobb Family Heating & Cooling, Inc."
   },
   "muskegon/roofer": {
    "src": "map",
@@ -3543,7 +3539,8 @@
    ],
    "agree": 3,
    "nf": 3,
-   "same1": true
+   "same1": true,
+   "g1": "NorthView Roofing Company"
   },
   "muskegon/auto": {
    "src": "map",
@@ -3598,7 +3595,8 @@
    ],
    "agree": 2,
    "nf": 3,
-   "same1": false
+   "same1": false,
+   "g1": "Flannery's Service"
   },
   "muskegon/dentist": {
    "src": "map",
@@ -3653,7 +3651,8 @@
    ],
    "agree": 2,
    "nf": 3,
-   "same1": false
+   "same1": false,
+   "g1": "Thielbar Family Dental"
   },
   "muskegon/restaurant": {
    "src": "map",
@@ -3708,7 +3707,8 @@
    ],
    "agree": 2,
    "nf": 3,
-   "same1": false
+   "same1": false,
+   "g1": "Hearthstone Bistro"
   },
   "muskegon/pizza": {
    "src": "map",
@@ -3746,11 +3746,6 @@
    ],
    "also": [
     {
-     "n": "Mr. Scrib's Pizza",
-     "gai": false,
-     "gpt": 2
-    },
-    {
      "n": "Lombardo’s Sicilian Pizza",
      "gai": false,
      "gpt": 3
@@ -3768,7 +3763,8 @@
    ],
    "agree": 1,
    "nf": 3,
-   "same1": false
+   "same1": false,
+   "g1": "Bernie O's Pizza"
   },
   "muskegon/brewery": {
    "src": "map",
@@ -3813,7 +3809,8 @@
    ],
    "agree": 3,
    "nf": 3,
-   "same1": true
+   "same1": true,
+   "g1": "The Brewer's Lounge at Pigeon Hill"
   },
   "muskegon/salon": {
    "src": "map",
@@ -3868,7 +3865,8 @@
    ],
    "agree": 2,
    "nf": 3,
-   "same1": false
+   "same1": false,
+   "g1": "Rooted Hair Salon"
   },
   "muskegon/gym": {
    "src": "map",
@@ -3928,7 +3926,8 @@
    ],
    "agree": 1,
    "nf": 3,
-   "same1": true
+   "same1": true,
+   "g1": "Grand Iron Gym"
   },
   "muskegon/lawn": {
    "src": "map",
@@ -3988,7 +3987,8 @@
    ],
    "agree": 1,
    "nf": 3,
-   "same1": true
+   "same1": true,
+   "g1": "Top-Tier outdoor service's llc"
   },
   "muskegon/snow": {
    "src": "map",
@@ -4043,7 +4043,8 @@
    ],
    "agree": 2,
    "nf": 3,
-   "same1": false
+   "same1": false,
+   "g1": "Top-Tier outdoor service's llc"
   },
   "grand-haven/plumber": {
    "src": "map",
@@ -4091,11 +4092,6 @@
      "gpt": 2
     },
     {
-     "n": "Pipe Monster Plumbing",
-     "gai": false,
-     "gpt": 3
-    },
-    {
      "n": "Rapid Flush",
      "gai": false,
      "gpt": 5
@@ -4103,7 +4099,8 @@
    ],
    "agree": 1,
    "nf": 3,
-   "same1": false
+   "same1": false,
+   "g1": "Walt Bierman Plumbing LLC"
   },
   "grand-haven/hvac": {
    "src": "map",
@@ -4168,7 +4165,8 @@
    ],
    "agree": 1,
    "nf": 3,
-   "same1": true
+   "same1": true,
+   "g1": "Vredevoogd Heating & Cooling"
   },
   "grand-haven/roofer": {
    "src": "map",
@@ -4213,7 +4211,8 @@
    ],
    "agree": 3,
    "nf": 3,
-   "same1": false
+   "same1": false,
+   "g1": "Werner Roofing"
   },
   "grand-haven/auto": {
    "src": "map",
@@ -4268,7 +4267,8 @@
    ],
    "agree": 2,
    "nf": 3,
-   "same1": false
+   "same1": false,
+   "g1": "Global Autoworks"
   },
   "grand-haven/dentist": {
    "src": "map",
@@ -4318,7 +4318,8 @@
    ],
    "agree": 3,
    "nf": 3,
-   "same1": false
+   "same1": false,
+   "g1": "Grand Haven Family Dentistry"
   },
   "grand-haven/restaurant": {
    "src": "map",
@@ -4368,7 +4369,8 @@
    ],
    "agree": 3,
    "nf": 3,
-   "same1": true
+   "same1": true,
+   "g1": "The Unicorn Tavern"
   },
   "grand-haven/pizza": {
    "src": "map",
@@ -4418,7 +4420,8 @@
    ],
    "agree": 3,
    "nf": 3,
-   "same1": true
+   "same1": true,
+   "g1": "Fricano's Pizza Tavern"
   },
   "grand-haven/brewery": {
    "src": "map",
@@ -4463,7 +4466,8 @@
    ],
    "agree": 2,
    "nf": 3,
-   "same1": false
+   "same1": false,
+   "g1": "Odd Side Ales"
   },
   "grand-haven/salon": {
    "src": "map",
@@ -4518,7 +4522,8 @@
    ],
    "agree": 2,
    "nf": 3,
-   "same1": false
+   "same1": false,
+   "g1": "Urban Bluebird Hair Studio"
   },
   "grand-haven/gym": {
    "src": "map",
@@ -4573,7 +4578,8 @@
    ],
    "agree": 2,
    "nf": 3,
-   "same1": false
+   "same1": false,
+   "g1": "Powerhouse Gym"
   },
   "grand-haven/lawn": {
    "src": "map",
@@ -4643,7 +4649,8 @@
    ],
    "agree": 0,
    "nf": 3,
-   "same1": false
+   "same1": false,
+   "g1": "West Michigan Ground's Services"
   },
   "grand-haven/snow": {
    "src": "map",
@@ -4703,7 +4710,8 @@
    ],
    "agree": 0,
    "nf": 3,
-   "same1": false
+   "same1": false,
+   "g1": "West Michigan Ground's Services"
   },
   "lowell/plumber": {
    "src": "ai",
@@ -4758,7 +4766,8 @@
    ],
    "agree": 1,
    "nf": 3,
-   "same1": false
+   "same1": false,
+   "g1": "MAG Plumbing Service"
   },
   "lowell/hvac": {
    "src": "map",
@@ -4813,7 +4822,8 @@
    ],
    "agree": 1,
    "nf": 3,
-   "same1": false
+   "same1": false,
+   "g1": "Allied Cooling & Heating"
   },
   "lowell/roofer": {
    "src": "ai",
@@ -4843,7 +4853,8 @@
    ],
    "agree": 1,
    "nf": 1,
-   "same1": true
+   "same1": true,
+   "g1": "3 Peaks Roofing & Exteriors"
   },
   "lowell/auto": {
    "src": "map",
@@ -4893,7 +4904,8 @@
    ],
    "agree": 2,
    "nf": 3,
-   "same1": true
+   "same1": true,
+   "g1": "Ronda Auto Centers"
   },
   "lowell/dentist": {
    "src": "map",
@@ -4948,7 +4960,8 @@
    ],
    "agree": 2,
    "nf": 3,
-   "same1": true
+   "same1": true,
+   "g1": "Riverside Dentistry"
   },
   "lowell/restaurant": {
    "src": "map",
@@ -5003,7 +5016,8 @@
    ],
    "agree": 2,
    "nf": 3,
-   "same1": true
+   "same1": true,
+   "g1": "Flat River Grill"
   },
   "lowell/pizza": {
    "src": "map",
@@ -5058,7 +5072,8 @@
    ],
    "agree": 1,
    "nf": 3,
-   "same1": true
+   "same1": true,
+   "g1": "The Pizza Shop of Lowell"
   },
   "lowell/brewery": {
    "src": "ai",
@@ -5103,7 +5118,8 @@
    ],
    "agree": 1,
    "nf": 3,
-   "same1": true
+   "same1": true,
+   "g1": "New Union Brewery"
   },
   "lowell/salon": {
    "src": "map",
@@ -5153,7 +5169,8 @@
    ],
    "agree": 3,
    "nf": 3,
-   "same1": true
+   "same1": true,
+   "g1": "Strawberry Suites"
   },
   "lowell/gym": {
    "src": "map",
@@ -5198,7 +5215,8 @@
    ],
    "agree": 2,
    "nf": 3,
-   "same1": false
+   "same1": false,
+   "g1": "Litehouse Family YMCA"
   },
   "lowell/lawn": {
    "src": "ai",
@@ -5248,7 +5266,8 @@
    ],
    "agree": 2,
    "nf": 3,
-   "same1": true
+   "same1": true,
+   "g1": "Pro Cut Lawn Care & Landscape"
   },
   "lowell/snow": {
    "src": "map",
@@ -5308,7 +5327,8 @@
    ],
    "agree": 1,
    "nf": 3,
-   "same1": false
+   "same1": false,
+   "g1": "Ace Hardscaping LLC"
   },
   "cedar-springs/plumber": {
    "src": "map",
@@ -5353,7 +5373,8 @@
    ],
    "agree": 2,
    "nf": 3,
-   "same1": true
+   "same1": true,
+   "g1": "Kidder Plumbing LLC"
   },
   "cedar-springs/hvac": {
    "src": "map",
@@ -5398,7 +5419,8 @@
    ],
    "agree": 3,
    "nf": 3,
-   "same1": true
+   "same1": true,
+   "g1": "Robinson Heating & Cooling Inc"
   },
   "cedar-springs/roofer": {
    "src": "map",
@@ -5434,16 +5456,11 @@
      "gpt": 0
     }
    ],
-   "also": [
-    {
-     "n": "Monson Construction Roofing & Exteriors",
-     "gai": false,
-     "gpt": 3
-    }
-   ],
+   "also": [],
    "agree": 2,
    "nf": 3,
-   "same1": true
+   "same1": true,
+   "g1": "Melvin Belk Roofing"
   },
   "cedar-springs/auto": {
    "src": "map",
@@ -5493,7 +5510,8 @@
    ],
    "agree": 3,
    "nf": 3,
-   "same1": false
+   "same1": false,
+   "g1": "GORILLATECHS"
   },
   "cedar-springs/dentist": {
    "src": "map",
@@ -5528,7 +5546,8 @@
    ],
    "agree": 2,
    "nf": 2,
-   "same1": true
+   "same1": true,
+   "g1": "Cedar Springs Dental"
   },
   "cedar-springs/restaurant": {
    "src": "map",
@@ -5578,7 +5597,8 @@
    ],
    "agree": 3,
    "nf": 3,
-   "same1": false
+   "same1": false,
+   "g1": "Cedar Springs Brewing Company"
   },
   "cedar-springs/pizza": {
    "src": "map",
@@ -5623,7 +5643,8 @@
    ],
    "agree": 2,
    "nf": 3,
-   "same1": true
+   "same1": true,
+   "g1": "Nonno's Homestyle Italian & Pizzeria"
   },
   "cedar-springs/brewery": {
    "src": "ai",
@@ -5642,7 +5663,8 @@
    "also": [],
    "agree": 1,
    "nf": 1,
-   "same1": true
+   "same1": true,
+   "g1": "Cedar Springs Brewing Company"
   },
   "cedar-springs/salon": {
    "src": "map",
@@ -5697,7 +5719,8 @@
    ],
    "agree": 2,
    "nf": 3,
-   "same1": true
+   "same1": true,
+   "g1": "MJ Dalton Hair Design"
   },
   "cedar-springs/gym": {
    "src": "ai",
@@ -5733,21 +5756,11 @@
      "gpt": 0
     }
    ],
-   "also": [
-    {
-     "n": "Fresh Start Fitness",
-     "gai": false,
-     "gpt": 2
-    },
-    {
-     "n": "RockFit Fitness Center",
-     "gai": false,
-     "gpt": 3
-    }
-   ],
+   "also": [],
    "agree": 1,
    "nf": 3,
-   "same1": true
+   "same1": true,
+   "g1": "Max Fitness"
   },
   "cedar-springs/lawn": {
    "src": "map",
@@ -5797,7 +5810,8 @@
    ],
    "agree": 3,
    "nf": 3,
-   "same1": true
+   "same1": true,
+   "g1": "O'Dowd Lawncare & Snowplowing"
   },
   "cedar-springs/snow": {
    "src": "map",
@@ -5852,7 +5866,8 @@
    ],
    "agree": 3,
    "nf": 3,
-   "same1": true
+   "same1": true,
+   "g1": "O'Dowd Lawncare & Snowplowing"
   }
  }
 }
