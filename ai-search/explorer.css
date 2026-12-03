@@ -90,6 +90,7 @@
 .wx-node[aria-pressed=true] circle.wx-ring,.wx-node:focus-visible circle.wx-ring{opacity:1}
 .wx-node:hover circle.wx-dot{stroke-width:2.5}
 .wx-node text{font-family:var(--sans);fill:var(--warm-ink)}
+.wx-node text.wx-star{font-size:14px;fill:var(--amber-3);pointer-events:none}
 .wx-node text.wx-n{font-size:14px;font-weight:700;text-anchor:middle;pointer-events:none}
 .wx-node text.wx-lab{font-size:15px;font-weight:500;paint-order:stroke;stroke:#fffaf0;stroke-width:4px;stroke-linejoin:round}
 .wx-node[aria-pressed=true] text.wx-lab{font-weight:700}

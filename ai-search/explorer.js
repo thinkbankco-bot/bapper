@@ -91,10 +91,10 @@
     var g = document.createElementNS(NS, 'g'), R = 13;
     g.setAttribute('class', 'wx-node'); g.setAttribute('tabindex', '0'); g.setAttribute('role', 'button');
     var lx = t.x, ly = t.y + 5, anchor = 'start';
-    if (t.side === 'r') lx = t.x + R + 6; else if (t.side === 'l') { lx = t.x - R - 6; anchor = 'end'; } else { lx = t.x - 4; ly = t.y - R - 8; }
+    if (t.side === 'r') lx = t.x + R + 6; else if (t.side === 'l') { lx = t.x - R - 6; anchor = 'end'; } else if (t.side === 'tc') { ly = t.y - R - 8; anchor = 'middle'; } else { lx = t.x - 4; ly = t.y - R - 8; }
     g.innerHTML = '<circle class="wx-hit" cx="' + t.x + '" cy="' + t.y + '" r="26"/><circle class="wx-ring" cx="' + t.x + '" cy="' + t.y + '" r="' + (R + 4) + '"/>' +
       '<circle class="wx-dot" cx="' + t.x + '" cy="' + t.y + '" r="' + R + '"/><text class="wx-n" x="' + t.x + '" y="' + (t.y + 5) + '"></text>' +
-      '<text class="wx-lab" x="' + lx + '" y="' + ly + '" text-anchor="' + anchor + '">' + esc(t.name) + (t.id === 'sparta' ? ' ★' : '') + '</text>';
+      '<text class="wx-lab" x="' + lx + '" y="' + ly + '" text-anchor="' + anchor + '">' + esc(t.name) + '</text>' + (t.id === 'sparta' ? '<text class="wx-star" x="' + t.x + '" y="' + (t.y + R + 15) + '" text-anchor="middle">★</text>' : '');
     var go = function () { set({ t: t.id }, true); };
     g.addEventListener('click', go);
     g.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); go(); } });
