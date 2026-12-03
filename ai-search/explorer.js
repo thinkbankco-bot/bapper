@@ -51,7 +51,7 @@
       if (r.loc) facts.push('listed in ' + esc(r.loc));
       h += '<li><span class="wx-num">' + r.rank + '</span><div><span class="wx-name">' + esc(r.n) + '</span>' +
         (facts.length ? '<span class="wx-facts">' + facts.join(' &middot; ') + '</span>' : '') +
-        (r.gpt ? '<span class="wx-tag">' + (r.gpt === 1 ? 'ChatGPT&rsquo;s first pick too' : 'ChatGPT named it ' + ord(r.gpt)) + '</span>' : '') + '</div></li>';
+        (r.gpt ? '<span class="wx-tag">' + (r.gpt === 1 ? 'ChatGPT&rsquo;s first pick too' : 'ChatGPT named it too') + '</span>' : '') + '</div></li>';
     });
     h += '</ol>';
     var a = x.agree, n = x.nf, first = x.rows.some(function (r) { return r.gpt === 1; });
@@ -62,14 +62,13 @@
     if (x.also.length) {
       h += '<details class="wx-more"><summary>See ' + x.also.length + ' more ' + (x.also.length === 1 ? 'name' : 'names') + ' that came up</summary><ul class="wx-also">' + x.also.map(function (r) {
         var w = [];
-        if (r.gpt) w.push('ChatGPT named it ' + ord(r.gpt));
+        if (r.gpt) w.push(r.gpt === 1 ? 'ChatGPT&rsquo;s first pick' : 'ChatGPT named it');
         if (r.gai) w.push('in Google&rsquo;s AI answer');
         return '<li><span>' + esc(r.n) + '</span><em>' + w.join(' &middot; ') + '</em></li>';
       }).join('') + '</ul><p class="wx-fine">Names only ChatGPT gave are printed as it wrote them. We have not checked each one against a listing.</p></details>';
     }
     h += '<div class="wx-acts"><button type="button" class="btn btn--pri" id="wx-share">Send this to someone</button>' +
-      '<a class="btn btn--ghost" href="../ai-search-grand-rapids.html#start">Own a business? Check yours</a></div>' +
-      '<p class="wx-all"><a href="#town" id="wx-all">See all 12 kinds of business for ' + esc(t.name) + ' &darr;</a></p>' +
+      '<a class="btn btn--ghost" href="#town" id="wx-all">See all 12 for ' + esc(t.name) + '</a></div>' +
       '<p class="wx-fine">One search and one question, asked from Kent County. Answers change from day to day and place to place. This shows who showed up, not who is best. Nobody pays to appear.</p>';
     var el = $('wx-card'); el.innerHTML = h;
     if (animate) { el.classList.remove('is-in'); void el.offsetWidth; el.classList.add('is-in'); }
