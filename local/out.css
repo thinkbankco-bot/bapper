@@ -141,3 +141,5 @@ footer{background:#0e1d34;color:#fff}
 }
 @media(max-width:365px){.hero-actions{gap:9px}.button,.lasso{font-size:14px;gap:8px}.button{padding-inline:12px}.deck{font-size:15px}}
 @media(prefers-reduced-motion:reduce){.spot img{transition:none}}
+
+.quiet a{color:#fff3da;text-underline-offset:3px;font-weight:600}

@@ -47,22 +47,44 @@
   window.addEventListener('pageshow',refresh)
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()})
   const hoods=document.querySelector('.hoods')
-  if(hoods)hoods.addEventListener('click',evt=>{
-    const button=evt.target.closest('button')
-    if(!button)return
-    const id=button.dataset.hood
-    for(const b of hoods.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b===button))
-    for(const p of all('.place'))p.hidden=Boolean(id)&&p.dataset.area!==id
+  const family=document.getElementById('filter-kids')
+  let id='',kids=false
+  function refilter(){
+    const grouped=p=>!id||p.dataset.area===id
+    const candidates=all('.place').filter(p=>grouped(p)&&p.querySelector('[data-family]')).length
+    for(const svc of all('.svc'))svc.hidden=kids&&!svc.dataset.family
+    for(const p of all('.place'))p.hidden=!grouped(p)||(kids&&!p.querySelector('[data-family]'))
+    if(family){
+      family.setAttribute('aria-pressed',String(kids))
+      family.textContent=kids?'Show all places':'Show '+candidates+' family '+(candidates===1?'pick':'picks')
+      family.hidden=!candidates&&!kids
+      document.getElementById('kid-status').textContent=kids?(candidates?candidates+' with family tips':'No family tips for this neighborhood yet. Try another area.'):''
+    }
     for(const group of all('.group'))group.hidden=!group.querySelector('.place:not([hidden])')
     for(const pair of all('.pair'))pair.hidden=[...pair.querySelectorAll('a')].some(a=>!visible(document.getElementById(a.hash.slice(1))))
     const pairs=document.getElementById('pairs')
     if(pairs)pairs.hidden=!pairs.querySelector('.pair:not([hidden])')
-    for(const a of all('a[data-plan]'))a.href=id?a.dataset.plan+encodeURIComponent(id):a.dataset.all
+    for(const a of all('a[data-plan]'))a.href=(id?a.dataset.plan+encodeURIComponent(id):a.dataset.all)+(kids||a.hasAttribute('data-family-link')?'&family=1':'')
+    for(const a of all('.map-link')){
+      if(!a.dataset.source)a.dataset.source=a.href
+      a.href=(id?'/tonight-in-grand-rapids/?area='+encodeURIComponent(id)+'&map=1':a.dataset.source)+(kids?'&family=1':'')
+    }
     const landmarks=document.getElementById('landmarks')
-    if(landmarks)landmarks.hidden=Boolean(id)
-    document.getElementById('hoodStatus').textContent=all('.place:not([hidden])').length+' places showing'
+    if(landmarks)landmarks.hidden=Boolean(id)||kids
+    if(hoods)document.getElementById('hoodStatus').textContent=all('.place:not([hidden])').length+' places showing'
     sync()
+  }
+  if(hoods)hoods.addEventListener('click',evt=>{
+    const button=evt.target.closest('button')
+    if(!button)return
+    id=button.dataset.hood
+    for(const b of hoods.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b===button))
+    refilter()
   })
+  if(family){
+    family.hidden=false
+    family.addEventListener('click',()=>{kids=!kids;refilter()})
+  }
   const roll=document.getElementById('rollTown')
   if(roll)roll.onclick=()=>{
     const towns=JSON.parse(roll.dataset.towns)

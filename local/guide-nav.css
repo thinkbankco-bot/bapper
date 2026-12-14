@@ -40,3 +40,7 @@
 .book-list span{max-width:48ch;color:var(--muted)}
 .jump:not(:has(a:not([hidden]))){display:none}
 @media(max-width:640px){.book-list{grid-template-columns:1fr}.event-books{margin:28px 0 40px}}
+
+@media(max-width:405px){.bl-head nav{gap:13px}.bl-head img{width:min(33vw,132px)}}
+@media(max-width:365px){.bl-head nav{gap:9px}.bl-head img{width:100px}}
+@media(min-width:801px) and (max-width:885px){.bl-in{width:calc(100% - 48px)}.bl-head img{width:172px}.bl-head nav{gap:17px}.bl-head a{font-size:14px}}

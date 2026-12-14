@@ -241,3 +241,18 @@ h2 a { text-decoration-thickness: 2px; }
 .ev [href]{text-underline-offset:3px}
 .empty a{text-decoration:underline}
 @media(max-width:430px){.place h3{font-size:1.3rem}}
+
+.kid-bar{background:#e4efe7;border:1px solid #b7cfc1;border-radius:14px;margin:24px 0;padding:20px 23px;display:flex;justify-content:space-between;align-items:center;gap:12px 25px;flex-wrap:wrap}
+.kid-bar h2{font-size:24px;letter-spacing:-.035em;margin:0 0 6px}
+.kid-bar p,.kid-bar #kid-status{font-size:15px;margin:0;line-height:1.45;color:#25423b}
+.kid-bar #kid-status{flex-basis:100%}
+.kid-bar #kid-status:empty{display:none}
+.kid-bar a,.more-food,.parent-tip a{color:#104f4b;font-weight:650;text-underline-offset:3px}
+.kid-buttons{display:flex;gap:2px 18px;flex-wrap:wrap;align-items:center}
+.kid-buttons button,.kid-buttons a,.more-food{font:650 15px/1.25 Space,Arial,sans-serif;min-height:44px;display:inline-flex;align-items:center}
+.kid-buttons button[hidden],.svc[hidden]{display:none}
+.kid-buttons button{background:#fffdf7;color:var(--ink);border:1px solid #91af9c;border-radius:22px;padding:8px 17px;cursor:pointer}
+.kid-buttons button[aria-pressed=true],.kid-buttons button:hover{background:#115953;color:#fff}
+.svc .parent-tip{color:#1a4d48;border-left:2px solid #71ae9e;padding-left:11px;margin:10px 0;font-size:14px;line-height:1.48}
+.parent-tip strong{display:block;color:#114f4b}
+@media(max-width:600px){.kid-bar{padding:16px}.kid-buttons{gap:5px 12px}.kid-buttons button,.kid-buttons a{font-size:14px}.kid-buttons button{padding-inline:12px}}
