@@ -367,7 +367,7 @@
           const timer = setTimeout(resolve, 150);
           requestAnimationFrame(()=>setTimeout(()=>{ clearTimeout(timer); resolve(); },0));
         });
-        await import("./planner.js?v=e9eed52d49dd");
+        await import("./planner.js?v=1af2c06bd08d");
         document.getElementById("loadNotice").hidden = true;
         document.getElementById("form").hidden = false;
         document.getElementById("quickMode").disabled = false;
