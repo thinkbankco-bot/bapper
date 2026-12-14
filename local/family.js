@@ -39,8 +39,28 @@
   const openOnly = $("#now"),
     near = $("#nearby");
   let reordered = false;
-  function updateHours() {
-    if (!schedule) return;
+  const entry = $("#entry");
+  const guideLinks = new Map(
+    entry
+      ? cards.map((c) => {
+          const link = c.querySelector(".go a:last-child");
+          const filtered = new URL(link.href);
+          filtered.searchParams.set("entry", "1");
+          return [c, {
+            link, original: link.href, filtered: filtered.href,
+            note: c.querySelector(".entry-note"),
+          }];
+        })
+      : [],
+  );
+  const otherPlans = entry
+    ? [...document.querySelectorAll('a[href*="?family=1"]:not([href*="stop="])')].map((link) => {
+        const filtered = new URL(link.href);
+        filtered.searchParams.set("entry", "1");
+        return { link, original: link.href, filtered: filtered.href };
+      })
+    : [];
+  function localTime() {
     const current = new Intl.DateTimeFormat("en-US", {
       timeZone: "America/Detroit",
       hourCycle: "h23",
@@ -55,6 +75,11 @@
     );
     const date = year + "-" + month + "-" + day,
       clock = hour + ":" + minute;
+    return { date, clock };
+  }
+  function updateHours() {
+    if (!schedule) return;
+    const { date, clock } = localTime();
     const weekday = (new Date(date + "T12:00:00Z").getUTCDay() + 6) % 7;
     const active =
       date >= schedule.asof &&
@@ -88,7 +113,16 @@
   }
   function show() {
     const q = words(input.value.trim()).replace(/\s+/g, " ");
+    const required = entry?.checked;
+    const today = required ? localTime().date : "";
+    if (entry) $("#entry-intro").hidden = !required;
+    for (const { link, original, filtered, note } of [...guideLinks.values(), ...otherPlans]) {
+      const href = required ? filtered : original;
+      if (link.href !== href) link.href = href;
+      if (note) note.hidden = !required || today > note.dataset.through;
+    }
     const selectable = (c) =>
+      (!required || guideLinks.get(c).note?.hidden === false) &&
       (!topic || c.dataset.tags.split(" ").includes(topic)) &&
       !(left?.checked && visited.has(c.id)) &&
       (!openOnly?.checked || c.dataset.open === "yes");
@@ -130,6 +164,10 @@
       b.setAttribute("aria-pressed", String(b.dataset.filter === topic));
     report.textContent = n + " of " + cards.length;
     $(".none").hidden = !!n;
+    if (entry && !n)
+      $(".none p").textContent = required
+        ? "No current step-free entry notes match these filters. Try a different town or activity."
+        : "Nothing matches both your search and filter.";
     if (left && !n)
       $(".none p").textContent =
         left.checked && visited.size === cards.length
@@ -140,10 +178,29 @@
   }
   function all() {
     topic = "";
+    if (entry) {
+      entry.checked = false;
+      clearEntryLink();
+    }
     if (left) left.checked = false;
     if (openOnly) openOnly.checked = false;
     input.value = "";
     show();
+  }
+  function clearEntryLink() {
+    if (location.hash === "#step-free")
+      history.replaceState(history.state, "", "#browse");
+  }
+  if (entry) {
+    if (location.hash === "#step-free") entry.checked = true;
+    entry.addEventListener("change", () => {
+      if (!entry.checked) clearEntryLink();
+      show();
+    });
+    window.addEventListener("pageshow", show);
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden && entry.checked) show();
+    });
   }
   $(".search").hidden = false;
   $(".switch, .filters").hidden = false;

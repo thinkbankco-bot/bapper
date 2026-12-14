@@ -29,7 +29,7 @@
 <link rel="stylesheet" href="./guide.css">
 <link rel="stylesheet" href="./polish.css">
 <link rel="stylesheet" href="./leaflet.css">
-<link rel="stylesheet" href="./outings.css?v=d5e924e06440">
+<link rel="stylesheet" href="./outings.css?v=77331397b60b">
 <script defer src="/measure.js?v=10972243c7"></script>
 <noscript><style>#loadNotice,#holiday{display:none}</style></noscript>
 </head>
@@ -416,7 +416,7 @@
           const timer = setTimeout(resolve, 150);
           requestAnimationFrame(()=>setTimeout(()=>{ clearTimeout(timer); resolve(); },0));
         });
-        await import("./planner.js?v=d5e924e06440");
+        await import("./planner.js?v=77331397b60b");
         document.getElementById("loadNotice").hidden = true;
         document.getElementById("form").hidden = false;
         document.getElementById("quickMode").disabled = false;
