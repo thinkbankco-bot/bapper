@@ -307,6 +307,12 @@ async function init() {
     index = JSON.parse($("place-index")?.textContent || "null");
   } catch {}
   // Interactive before a single card arrives. Do not reset a typed query on response.
+  const example = $("clusters").hasAttribute("data-starter") && !location.search;
+  if (!example) {
+    $("clusters").hidden = true;
+    $("pair").hidden = true;
+    $("pair-text").replaceChildren();
+  }
   const early = index && !params.has("near") ? prepareFilters(index) : null;
   const [data, reviews] = await Promise.all([
     directoryData(index),
@@ -542,7 +548,8 @@ async function init() {
     if (pairs.length) {
       $("pair").hidden = false;
       $("clusters").hidden = false;
-      $("next-pair").hidden = pairs.length === 1;
+      $("next-pair").disabled = false;
+      $("next-pair").hidden = pairs.length === 1 && !example;
       // Shuffle once so successive clicks cycle through distinct pairs.
       for (let i = pairs.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
@@ -562,7 +569,8 @@ async function init() {
         pairIndex = (pairIndex + 1) % pairs.length;
       }
       $("next-pair").onclick = showPair;
-      showPair();
+      if (!example) showPair();
+      else if (pairs.length > 1 && $("pair-text").textContent.startsWith(pairs[0].food.name + " + " + pairs[0].activity.name)) pairIndex = 1;
     }
   }
   $("heading").textContent = near

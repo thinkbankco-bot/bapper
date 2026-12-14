@@ -155,6 +155,6 @@
 @media(max-width:560px){.dir-towns{grid-template-columns:1fr 1fr;gap:0 12px}.dir-towns a{font-size:.89rem;line-height:1.22;padding:6px 0}}
 /* The search form is usable while the cards are being fetched. */
 .places-loading:not(.places-near) #filters[hidden]{display:grid!important}
-.dir-pending,.places-loading [aria-label="Matching places"]{display:none}
+.places-loading.places-filtered #clusters,.dir-pending,.places-loading [aria-label="Matching places"]{display:none}
 .places-loading .dir-pending{display:block;min-height:80vh;color:#5a5147;margin-top:2rem}
 .places-loading .dir-pending::after{content:"";display:block;max-width:42rem;height:80px;margin-top:1.2rem;border-radius:12px;background:linear-gradient(#e8e3d9,#e8e3d9) 0 8px/53% 16px no-repeat,linear-gradient(#ece8df,#ece8df) 0 38px/86% 12px no-repeat,linear-gradient(#ece8df,#ece8df) 0 60px/62% 12px no-repeat}
