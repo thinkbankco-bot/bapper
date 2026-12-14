@@ -1,0 +1,42 @@
+/* Shared identity for the West Michigan guides and night planner. */
+.bl-head,.bl-head *{box-sizing:border-box}
+.bl-head{position:relative;z-index:6;background:#0e1d34;color:#fff;border:0;border-bottom:1px solid #ffffff26;font-family:Space,Arial,sans-serif}
+.bl-in,.bl-head nav,.bl-head a{display:flex;align-items:center}
+.bl-in{width:min(1160px,calc(100% - 72px));margin:auto;justify-content:space-between;gap:24px;min-height:69px}
+.bl-head nav{gap:clamp(20px,3vw,43px)}
+.bl-head a{font-size:15px;line-height:1.22;letter-spacing:-.015em;font-weight:600;min-height:46px;color:#e9f1ff;text-decoration:none;position:relative}
+.bl-head nav a:after{content:"";position:absolute;left:0;right:0;bottom:3px;height:2px;background:#ffa667;transform:scaleX(0);transition:transform .15s ease;transform-origin:left center}
+.bl-head nav a:hover:after,.bl-head nav a[aria-current]:after{transform:scaleX(1)}
+.bl-head nav a[aria-current],.bl-head a:hover{color:#fff}
+.bl-head img{display:block;width:196px;height:auto;max-width:100%}
+.bl-head a:focus-visible{outline:3px solid #ffb785;outline-offset:4px}
+.bl-mini{display:none}
+.ink-art .doodle,.starts .doodle{display:block;overflow:visible}
+:is(.ink-art,.starts) .doodle path{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+:is(.ink-art,.starts) .doodle .again{opacity:.5;stroke-width:1.1}
+:is(.ink-art,.starts) .doodle .fill{stroke:none;fill:#ff9a5e}
+@media(max-width:800px){
+ .bl-in{width:calc(100% - 38px);gap:15px;min-height:59px}
+ .bl-head img{width:164px}.bl-head nav{gap:19px}.bl-head a{font-size:14px}
+ .bl-head nav .bl-optional{display:none}
+}
+@media(max-width:580px){
+ .bl-in{width:calc(100% - 32px);gap:10px;min-height:56px}
+ .bl-head img{width:clamp(107px,34vw,153px)}
+ .bl-head nav{gap:clamp(12px,4vw,19px)}.bl-head a{font-size:13px}
+ .bl-mini{display:inline}.bl-wide{display:none}
+}
+@media(max-width:365px){
+ .bl-in{width:calc(100% - 24px);gap:8px}.bl-head a{font-size:12.5px}
+ .bl-head nav{gap:11px}.bl-head img{width:102px}
+}
+@media(prefers-reduced-motion:reduce){.bl-head nav a:after{transition:none}}
+.event-books{margin:38px 0 58px}
+.event-books h2{margin:0 0 16px}
+.book-list{display:grid;grid-template-columns:1fr 1fr;gap:0 42px}
+.book-list a{display:flex;flex-direction:column;border-top:1px solid var(--line);padding:20px 0 23px;text-decoration:none;gap:7px}
+.book-list strong{font-size:1.3rem;line-height:1.22;letter-spacing:-.035em}
+.book-list a:hover strong{text-decoration:underline;text-underline-offset:4px}
+.book-list span{max-width:48ch;color:var(--muted)}
+.jump:not(:has(a:not([hidden]))){display:none}
+@media(max-width:640px){.book-list{grid-template-columns:1fr}.event-books{margin:28px 0 40px}}

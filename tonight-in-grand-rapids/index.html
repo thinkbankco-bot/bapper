@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Tonight in Grand Rapids | Free Night Out Planner | Bapper Local</title>
+<meta name="description" content="Find things to do tonight in Grand Rapids. Plan dinner, games or a date with local stops, travel times and estimated costs, then share your itinerary for free.">
+<link rel="canonical" href="https://bapperlabs.com/tonight-in-grand-rapids/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#0e1d34">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bapper Local">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Tonight in Grand Rapids | Free Night Out Planner | Bapper Local">
+<meta property="og:description" content="Find things to do tonight in Grand Rapids. Plan dinner, games or a date with local stops, travel times and estimated costs, then share your itinerary for free.">
+<meta property="og:url" content="https://bapperlabs.com/tonight-in-grand-rapids/">
+<meta property="og:image" content="https://bapperlabs.com/tonight-in-grand-rapids/preview.jpg">
+<meta property="og:image:alt" content="Grand Rapids skyline over the Grand River at night">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Tonight in Grand Rapids | Free Night Out Planner | Bapper Local">
+<meta name="twitter:description" content="Find things to do tonight in Grand Rapids. Plan dinner, games or a date with local stops, travel times and estimated costs, then share your itinerary for free.">
+<meta name="twitter:image" content="https://bapperlabs.com/tonight-in-grand-rapids/preview.jpg">
+<link rel="icon" href="/favicon.png">
+<link rel="preload" href="/assets/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/local/guide-nav.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","url":"https://bapperlabs.com/tonight-in-grand-rapids/","name":"Tonight in Grand Rapids","applicationCategory":"LifestyleApplication","operatingSystem":"Any","inLanguage":"en-US","isAccessibleForFree":true,"description":"Find things to do tonight in Grand Rapids. Plan dinner, games or a date with local stops, travel times and estimated costs, then share your itinerary for free.","image":"https://bapperlabs.com/tonight-in-grand-rapids/preview.jpg","provider":{"@type":"Organization","name":"Bapper Labs","url":"https://bapperlabs.com/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Bapper Local","item":"https://bapperlabs.com/local/"},{"@type":"ListItem","position":2,"name":"Tonight in Grand Rapids","item":"https://bapperlabs.com/tonight-in-grand-rapids/"}]}]}</script>
+<link rel="preload" href="./skyline.webp" as="image" fetchpriority="high">
+<link rel="stylesheet" href="./guide.css">
+<link rel="stylesheet" href="./polish.css">
+<noscript><style>#loadNotice,#holiday{display:none}</style></noscript>
+</head>
+  <body data-planner-mode="quick">
+    <a class="skip" href="#preferences">Skip to planner</a>
+    <header class="bl-head"><div class="bl-in">
+<a class="bl-logo" href="/local/" aria-label="Bapper Local home"><img src="/assets/wordmark_local_white.png" alt="Bapper Local" width="1580" height="96"></a>
+<nav aria-label="Bapper Local"><a href="/tonight-in-grand-rapids/" class="" aria-current="page"><span class="bl-wide">Night planner</span><span class="bl-mini">Plan</span></a><a href="/things-to-do/" class=""><span class="bl-wide">Town guides</span><span class="bl-mini">Towns</span></a><a href="/things-to-do/this-week/" class="">This week</a><a href="/local/search-report/" class="bl-optional">Search report</a></nav></div></header>
+    <main>
+      <section class="hero" aria-labelledby="title">
+        <div class="wrap hero-in">
+          <div class="hero-tools"><div class="kicker">
+          <span></span>Free night planner <b id="editionTag">West Michigan</b></div>
+          <button type="button" id="holiday" aria-pressed="false" aria-label="Toggle holiday lights">✳ Lights</button></div>
+          <h1 id="title">Tonight in<br /> <em>Grand Rapids.</em></h1>
+          <a class="jump" href="#preferences">Plan a night <span>↓</span></a>
+          <div class="hero-foot">
+            <span>Grand River &nbsp; / &nbsp; Downtown</span
+            ><span>Michigan, USA</span>
+          </div>
+        </div>
+      </section>
+      <div class="wrap content">
+        <section id="preferences" tabindex="-1" aria-label="Plan your night">
+          <div class="intro">
+            <h2>Plan your night</h2>
+            <div class="planner-modes" hidden role="group" aria-label="Planner mode">
+              <button type="button" id="quickMode" aria-pressed="true" disabled>
+                Quick plan
+              </button>
+              <button type="button" id="advancedMode" aria-pressed="false" disabled>
+                Advanced planner
+              </button>
+            </div>
+            <p id="modeHint">
+              Get a route, time at each stop and an estimated cost per person.
+            </p>
+          </div>
+          <p id="loadNotice" role="status">Loading the planner…</p>
+
+          <form id="form" hidden>
+            <div id="kept"></div>
+            <div id="fields"></div><template id="initial-fields"><div class="grid quick-main"><label>Town or region<select name="area"><option value="ada" >Ada</option><option value="allendale" >Allendale</option><option value="beechwood" >Beechwood</option><option value="belmont" >Belmont</option><option value="bridge" >Bridge Street / West Side</option><option value="byron-center" >Byron Center</option><option value="caledonia" >Caledonia</option><option value="cascade" >Cascade</option><option value="cedar-springs" >Cedar Springs</option><option value="chester-ottawa" >Chester Township · Ottawa County</option><option value="comstock-park" >Comstock Park</option><option value="coopersville" >Coopersville</option><option value="creston" >Creston</option><option value="cutlerville" >Cutlerville</option><option value="douglas" >Douglas</option><option value="downtown" selected>Downtown Grand Rapids</option><option value="holland" >Downtown Holland</option><option value="rockford" >Downtown Rockford</option><option value="east-grand-rapids" >East Grand Rapids</option><option value="region-east" >East of GR</option><option value="eastown" >Eastown</option><option value="fennville" >Fennville</option><option value="fremont" >Fremont</option><option value="gobles" >Gobles</option><option value="grand-haven" >Grand Haven</option><option value="grandville" >Grandville</option><option value="greenville" >Greenville</option><option value="hastings" >Hastings</option><option value="holland-east" >Holland · East Side</option><option value="holland-south" >Holland · South Side</option><option value="holland-township" >Holland Township · James Street</option><option value="hudsonville" >Hudsonville</option><option value="ionia" >Ionia</option><option value="jenison" >Jenison</option><option value="kentwood" >Kentwood</option><option value="region-coast" >Lakeshore</option><option value="lowell" >Lowell</option><option value="midtown" >Midtown Grand Rapids</option><option value="muskegon" >Muskegon</option><option value="muskegon-township" >Muskegon Township</option><option value="newaygo" >Newaygo</option><option value="region-north" >North of GR</option><option value="gr-northeast" >Northeast Grand Rapids</option><option value="northview" >Northview</option><option value="otsego-twp" >Otsego Township · Cross Oaks</option><option value="park-township" >Park Township · Ottawa County</option><option value="paw-paw" >Paw Paw</option><option value="plainwell" >Plainwell</option><option value="portland" >Portland</option><option value="rockford-outskirts" >Rockford</option><option value="roosevelt-park" >Roosevelt Park</option><option value="saugatuck" >Saugatuck</option><option value="south-haven" >South Haven</option><option value="region-south" >South of GR</option><option value="gr-southeast" >Southeast Grand Rapids</option><option value="sparta" >Sparta</option><option value="spring-lake" >Spring Lake</option><option value="walker" >Walker / Standale</option><option value="wayland" >Wayland</option><option value="wealthy" >Wealthy Street / East Hills</option><option value="west-leonard" >West Leonard</option><option value="region-west" >West of GR</option><option value="west-olive" >West Olive</option><option value="wyoming" >Wyoming</option><option value="zeeland" >Zeeland</option></select></label><label>What sounds good?<select name="mood"><option value="" selected>Open to anything</option><option value="one-dinner" >Just dinner</option><option value="dinner-activity" >Dinner + activity</option><option value="bar-hop" >Bar hop</option><option value="dinner-date" >Dinner date</option><option value="one-stop" >One stop</option><option value="Dinner and Late-Night Food" >Dinner</option><option value="Games, Bowling and Entertainment" >Games &amp; bowling</option><option value="Date Night" >Date night</option><option value="Live Music" >Live music</option><option value="Comedy and a Bite" >Comedy &amp; a bite</option></select></label></div><small id="regionExamples" hidden></small><small id="hopHelp" hidden>Two or three bars for groups aged 21+. Walk between stops or choose a short rideshare below.</small><div id="nearbyActivityChoice" hidden><label class="check"><input type="checkbox" name="nearbyActivity" >Allow an activity up to 20 minutes from dinner, including nearby towns</label><details><summary>Pick a specific activity</summary><label>Activity<select name="activityKind"><option value="" >Any activity</option><option value="Bowling" >Bowling</option><option value="pool" >Pool / billiards</option><option value="pickleball" >Pickleball</option><option value="arcade" >Arcade / pinball</option><option value="tabletop" >Board games</option><option value="mini-golf" >Mini golf</option><option value="Movies" >Movie</option><option value="trivia" >Trivia</option><option value="skating" >Ice or roller skating</option><option value="trail" >Trail walk</option></select></label></details></div><div id="quickTiming"><div class="grid"><label>Date<input required name="date" type="date" value="" ></label><label>People<input required name="group" type="number" value="4" min="1" max="20"></label><label>Start time<input required name="start" type="time" value="18:00" ></label><label>Finish by<input required name="end" type="time" value="22:00" ></label></div><div class="day-row"><div role="group" aria-label="Choose a date" class="day-picks"><button type="button" data-day="0">Tonight</button><button type="button" data-day="1">Tomorrow</button><button type="button" data-day="friday">Friday</button></div><small id="quickWindow">Michigan time.</small></div></div><div class="grid quick-main"><label>Youngest in group<select name="age"><option value="0" selected>All ages</option><option value="6" >6 to 12</option><option value="13" >13 to 17</option><option value="18" >18 or older</option><option value="21" >21 or older</option></select></label><label>Budget each ($)<input required name="amount" type="number" value="60" min="0" max="100000" step=".01"></label><small id="ageNote">Bars are left out unless everyone is 21 or older.</small><label>Travel by<select name="mode"><option value="Walking" selected>Walking</option><option value="Rideshare" >Rideshare</option><option value="Designated driver" >Driving (own car)</option></select></label><label class="check"><input type="checkbox" name="access" >Require step-free entry</label></div><p id="quickCoverage" role="status"></p></template>
+            <div id="eventPicker"></div>
+            <button type="submit" class="primary" id="build">
+              Build my night <span>↗</span>
+            </button>
+            <button type="submit" id="surprise" hidden>Surprise us</button>
+          </form>
+          <p class="also"><a href="/things-to-do/grand-rapids/">Grand Rapids guide</a><a href="/things-to-do/this-week/">This week’s events</a><a href="/tonight-in-grand-rapids/places/">Browse all places</a></p>
+          <div id="feedback">
+            <p id="status" role="status" aria-live="polite" tabindex="-1"></p>
+            <div id="recovery"></div>
+            <div id="failureDetail"></div>
+          </div>
+        </section>
+        <aside id="guide" hidden>
+          <div class="pass">
+            <div class="pass-top">Bapper Labs <span>Night pass</span></div>
+            <div class="pass-main">
+              <i id="passCode">GR</i>
+              <div>
+                <span id="passCity">Grand Rapids</span><br /><b>Michigan</b>
+              </div>
+            </div>
+            <div class="pass-tear">
+              <span id="passDate">Tonight</span
+              ><span id="passGroup">Party of 4</span>
+            </div>
+          </div>
+          <p class="eyebrow">Field notes</p>
+          <h2>Before you head out</h2>
+          <details open>
+            <summary>What’s in the estimate?</summary>
+            <p>
+              Each stop includes a spending assumption. We split shared rentals
+              by group size, include modeled fees, tax and tip, and add a
+              transport reserve and contingency. Actual prices may differ.
+            </p>
+          </details>
+          <details>
+            <summary>Where can we go?</summary>
+            <p>
+              Pick a neighborhood or town, mix nearby areas, or opt into the
+              lakeshore. Some towns have one suitable stop. Choose public
+              starting and ending places to include outward and return travel.
+              All times are local to Michigan.
+            </p>
+          </details>
+          <details>
+            <summary>Where does the data come from?</summary>
+            <p>
+              We check menus, age rules and event times against venue and
+              organizer listings. Each stop links to its evidence. Walking and
+              driving estimates use the OpenStreetMap street network.
+            </p>
+          </details>
+          <section id="localNotes" aria-live="polite">
+          </section>
+        </aside>
+      </div>
+      <div class="wrap">
+        <section id="results" tabindex="-1" hidden></section>
+        <section id="localIdeas" aria-label="Local directory ideas" hidden></section>
+      </div>
+
+    <section class="starts" aria-labelledby="try-title"><div class="wrap">
+ <div class="try-top"><p class="eyebrow">Things to do tonight</p>
+ <h2 id="try-title">Two nights for two.</h2>
+ <p>Start with an idea. Change the date, group or budget and see what fits. Your stops may change with the time you choose.</p></div>
+ <div class="try-options">
+  <article>
+   <svg class="doodle " viewBox="0 0 120 120" width="96" height="96" aria-hidden="true"><path class="fill o" d="M18.2 43.6 Q40.3 42.6 62.4 40.1 Q65.4 62.1 66.1 84.3 Q44.3 88.1 22.2 87.8 Q21.2 65.8 18.4 43.9Z" transform="translate(2.4 2.4)"/><path d="M18.8 44.4 Q40 42.2 61.2 39.5 Q62.3 61.6 66.7 83.3 Q44.8 86.6 22.7 88.6 Q21.5 66.6 17.8 44.8"/><path class="again" d="M17.7 44.7 Q40 43.6 62.2 40.5 Q64.2 62.3 65.6 84.1 Q43.7 85.2 21.9 87.2 Q19.4 66 17.2 44.7"/><path d="M34.4 54.1 Q33.8 55.1 33.3 56.1 Q32.3 56.1 31.4 56.3 Q30.7 55.3 30.2 54.3 Q30.7 53.1 31.2 52 Q32.4 52.1 33.6 52.2 Q34.3 53.1 34.6 54.2"/><path class="again" d="M34.4 54.3 Q33.8 55.4 33.4 56.4 Q32.3 56.4 31.2 56.5 Q30.5 55.4 30.1 54.3 Q30.6 53.4 31.3 52.5 Q32.3 52.4 33.3 52.3 Q34 53.5 34.8 54.6"/><path d="M44.5 64.2 Q43.7 64.9 43 65.7 Q41.9 65.6 40.8 65.7 Q40.3 64.8 39.8 63.9 Q40.2 62.9 40.7 61.9 Q41.8 62.1 42.9 62.3 Q43.5 63.1 44.3 63.9"/><path class="again" d="M44.1 64 Q43.5 65.1 42.9 66.2 Q41.9 66.1 41 65.8 Q40.2 65.1 39.5 64.3 Q40.2 63.2 40.9 62.3 Q42.1 62.1 43.2 62 Q43.8 63 44.4 63.8"/><path d="M55.1 73.9 Q54.3 74.7 53.6 75.6 Q52.4 75.4 51.2 75.5 Q50.7 74.6 50.3 73.8 Q50.7 72.7 51.2 71.6 Q52.5 71.4 53.9 71.6 Q54.4 72.7 55.1 73.7"/><path class="again" d="M55 73.7 Q54.3 74.5 53.6 75.4 Q52.5 75.6 51.4 75.7 Q50.8 74.5 50.1 73.5 Q50.7 72.6 51.3 71.8 Q52.4 71.8 53.5 71.7 Q54.1 72.9 55 73.9"/><path d="M64.1 25.8 Q83.3 22.9 102.8 22.4 Q106.7 41.1 106.5 60.3 Q87.2 60.5 68.3 64.4 Q65.5 45.5 64 26.5"/><path class="again" d="M64 26.2 Q82.6 24.4 101.2 22.4 Q103.4 41.7 106.1 60.9 Q87.1 62 68.1 63.7 Q65.8 45.2 63.9 26.6"/><path d="M79.9 35.6 Q79.1 36.3 78.5 37.1 Q77.4 37.2 76.3 37.3 Q75.8 36.4 75.2 35.6 Q75.9 34.5 76.3 33.2 Q77.3 33.5 78.3 33.7 Q79 34.5 79.8 35.2"/><path class="again" d="M79.6 35.4 Q79 36.5 78.6 37.7 Q77.3 37.7 76.1 37.5 Q75.7 36.5 75.2 35.6 Q75.9 34.5 76.5 33.5 Q77.4 33.3 78.4 33.4 Q79.1 34.3 79.6 35.3"/><path d="M95.7 35.1 Q95.1 36.3 94.6 37.4 Q93.3 37.5 92 37.3 Q91.5 36.4 91.1 35.4 Q91.9 34.4 92.5 33.4 Q93.5 33.6 94.5 33.7 Q94.9 34.5 95.5 35.3"/><path class="again" d="M95.8 35.5 Q95.2 36.4 94.7 37.4 Q93.4 37.4 92.2 37.5 Q91.4 36.5 90.8 35.5 Q91.5 34.3 92.3 33.2 Q93.6 33.3 94.7 33.6 Q95.3 34.5 95.9 35.3"/><path d="M80.6 50.9 Q79.8 51.8 79.1 52.8 Q78.2 52.8 77.3 52.8 Q76.5 51.6 75.9 50.4 Q76.4 49.4 77 48.5 Q78.2 48.5 79.4 48.8 Q79.8 49.7 80.3 50.5"/><path class="again" d="M80.2 50.7 Q79.8 51.5 79.5 52.4 Q78.2 52.5 76.8 52.6 Q76.4 51.6 75.9 50.8 Q76.2 49.7 76.8 48.8 Q78 48.9 79.2 48.8 Q79.8 49.8 80.2 50.8"/><path d="M96.4 50.7 Q95.8 51.7 95 52.6 Q94 52.6 93.1 52.4 Q92.5 51.4 92.1 50.4 Q92.7 49.5 93.2 48.6 Q94.3 48.7 95.3 48.5 Q95.8 49.6 96.3 50.8"/><path class="again" d="M96.3 50.7 Q95.8 51.6 95.2 52.5 Q94.1 52.3 92.9 52.4 Q92.3 51.5 91.6 50.6 Q92.3 49.8 92.8 48.8 Q94 48.7 95.2 48.4 Q95.8 49.4 96.5 50.4"/><path d="M88.1 43.1 Q87.5 44 86.9 44.9 Q85.8 44.9 84.6 45 Q84.1 44 83.7 43 Q84.1 41.9 84.7 40.8 Q85.7 41.1 86.8 41.3 Q87.3 42.1 88.1 42.8"/><path class="again" d="M88.2 43.2 Q87.6 44.2 86.8 45.1 Q85.8 45.1 84.8 44.9 Q84 44.1 83.3 43.3 Q84.1 42.2 84.8 41.1 Q85.8 41 86.7 40.9 Q87.3 42 87.9 43.1"/><path d="M19.4 105.3 Q23.1 103.8 27.1 103.2 Q30.2 104.4 33.4 105.3 Q36.7 103.5 40.2 102.5 Q44.2 104.4 48.2 106.3 Q51.9 105.1 55.5 103.5 Q58.7 103.7 61.8 104.7 Q65.8 104.1 69.6 103.2 Q73.4 104 76.9 105.5 Q80.1 104 83.3 102.4 Q86.9 103.8 90.6 105.2 Q93.5 103.4 96.8 102.1 Q100.6 103.9 104.4 105.7"/><path class="again" d="M19.5 105.9 Q22.9 104.5 26.2 102.9 Q30.3 103.9 34.2 105.8 Q37.6 103.8 41.4 102.7 Q44.4 104.1 47.2 105.8 Q51.3 104.1 55.6 102.9 Q58.7 104 61.4 105.9 Q65 103.9 68.7 102.4 Q72.1 104.3 75.7 105.7 Q79.2 103.9 82.8 102.3 Q86.8 103.3 90.4 105.1 Q94 103.9 97.5 102.4 Q101.2 103.5 104.7 105.2"/></svg><p class="eyebrow">Downtown Grand Rapids</p>
+   <h3>Burgers &amp; board games</h3>
+   <p>Start on Commerce with a smashburger at <a href="https://www.stellaslounge.com/food-menu">Stella’s Lounge</a>. Walk south to <a href="https://houseruleslounge.com/pages/faqs">House Rules</a> on Ionia and ask the staff for a two-player game you can learn in five minutes.</p>
+   <p class="example">Two $14 burgers and an hour of games at $2.50 per seat come to $33 for two.</p>
+   <a class="idea" href="?idea=tabletop#preferences">Try Friday in Grand Rapids <span aria-hidden="true">↗</span></a>
+  </article>
+  <article>
+   <svg class="doodle " viewBox="0 0 120 120" width="96" height="96" aria-hidden="true"><path d="M20.5 98.7 Q22.3 86.6 26.8 75.2 Q60.3 77.7 93.8 76.7 Q98 86.7 100.8 97.2 Q60.5 98.1 20.1 98"/><path class="again" d="M19.1 97.5 Q21.1 86.2 25.5 75.7 Q60.1 75.5 94.7 75.9 Q96.2 87.6 100.2 98.7 Q60.2 100.4 20.2 98.5"/><path d="M50.7 76.1 Q54.4 59.5 56.5 42.6"/><path class="again" d="M50.9 75.3 Q55.5 58.7 56.5 41.5"/><path d="M57.2 76.6 Q57.8 60.1 62.2 44.2"/><path class="again" d="M58.8 75.3 Q59.6 59.9 62.6 44.6"/><path class="fill o" d="M72.7 31.6 Q72.2 35.3 70.9 38.9 Q68.4 41 66.2 43.5 Q63.3 44.7 60.2 45.2 Q57.1 43.8 53.9 43 Q51.6 40.4 48.9 38.4 Q47.9 35.1 47.3 31.7 Q47.9 28.7 48.8 25.7 Q51 22.8 53.7 20.4 Q56.7 20.2 59.7 19.3 Q62.9 20 66.1 20.9 Q68.8 23.3 71.5 25.7 Q72.3 28.6 72.7 31.6Z" transform="translate(2.4 2.4)"/><path d="M73.7 32.2 Q72.7 35.9 71.1 39.3 Q69.3 41.9 67 44 Q63 44.4 59.2 45 Q56.4 43.8 53.5 43 Q51.3 41.2 49.5 38.9 Q48.7 35.4 47.1 32.1 Q48.2 28.8 49.2 25.6 Q50.9 23.3 52.9 21.3 Q56.3 20.5 59.8 19.4 Q62.8 20 65.9 20.4 Q68.6 23 71 25.8 Q72.2 28.5 73.3 31.4"/><path class="again" d="M73.3 32.2 Q71.8 35.5 70.8 38.8 Q68.2 41.1 65.7 43.6 Q62.5 44.6 59.2 45.2 Q56.1 43.8 52.9 42.9 Q50.4 41 47.9 39.3 Q47 35.5 46.1 31.7 Q47.2 28.8 48.2 25.8 Q51.1 23.2 54.2 20.6 Q56.8 19.7 59.5 18.7 Q63 20.1 66.8 20.6 Q68.6 23.3 70.8 25.9 Q72.1 29.1 72.9 32.5"/><path class="fill o" d="M83.6 83.8 Q83.4 85.3 82.9 86.6 Q81.6 87.5 80.3 88.3 Q78.6 87.5 76.7 87.1 Q76.3 85.5 76 83.8 Q76.5 82.4 77.2 81 Q78.5 80.7 79.8 80.2 Q81.4 80.7 83.1 80.8 Q83.5 82.3 83.8 83.7Z" transform="translate(1 1)"/><path d="M83.1 83.3 Q83.3 84.8 83.1 86.2 Q81.4 86.7 79.9 87.6 Q78.6 86.9 77.2 86.2 Q76.7 84.8 76.3 83.4 Q76.8 82.6 77.4 81.8 Q78.7 80.6 80.1 79.5 Q81.6 79.9 83 80.6 Q83.7 81.8 84.3 83.1"/><path class="again" d="M83.8 84.1 Q83.9 85.7 83.7 87.3 Q81.7 87.7 79.6 87.7 Q78.8 87.7 77.9 87.6 Q77 86.1 76.3 84.5 Q76.4 82.6 76.8 80.8 Q78.3 80.5 79.8 80.5 Q81.1 81.1 82.2 82 Q83 82.6 83.8 83.2"/><path d="M38.8 86.8 Q38 87.7 37.2 88.5 Q36.2 89.4 35.1 90.2 Q34.2 89.2 33.2 88.5 Q32.9 86.7 32.6 84.9 Q33.9 84.3 35.3 84 Q36.4 84.5 37.4 84.9 Q37.7 85.7 38.2 86.4"/><path class="again" d="M38.3 87.3 Q37.8 88.5 37.2 89.6 Q36 90.2 34.8 90.8 Q34.1 89.6 33.6 88.4 Q33.6 87.5 33.5 86.5 Q34.1 85.5 34.7 84.5 Q35.9 84.5 37.2 84.7 Q38.6 85.8 39.8 87.1"/><path d="M84.9 24.8 Q87.7 21 91.2 17.7"/><path class="again" d="M83.8 24.4 Q87.9 21.2 91.7 17.5"/><path d="M85.4 34.5 Q90.4 33.4 95.5 33.3"/><path class="again" d="M86.7 33.1 Q91.4 34 96.2 34.4"/><path d="M12.9 99.2 Q60.1 97.5 107.3 99.9"/><path class="again" d="M12 100.2 Q60.4 101 108.7 100.1"/></svg><p class="eyebrow">Downtown Rockford</p>
+   <h3>Pizza &amp; pinball</h3>
+   <p>Split a 12-inch pizza at <a href="https://uccellos.com/menu/">Uccello’s</a> on Main. Head around the corner to <a href="https://pinball-land.com/">Pinball Land</a> on Courtland. Pick a machine, play best of three, then let the loser pick the next one.</p>
+   <p class="example">A $12.99 pizza and two $9 one-hour passes come to $30.99 for two.</p>
+   <a class="idea" href="?idea=pinball#preferences">Try Friday in Rockford <span aria-hidden="true">↗</span></a>
+  </article>
+ </div>
+ <p class="fine">Examples checked December 14, 2026, before tax, tip, drinks and travel. Confirm prices and entry rules with each venue.</p>
+ <section class="how" aria-label="How the planner works">
+ <h2>Before you go</h2>
+ <details><summary>What’s included in my budget?</summary><p>The planner adds estimated tax, tips and listed fees where they apply, shares group costs and leaves a little room for extras. Travel is an estimate. Your plan shows the assumptions behind each stop.</p></details>
+ <details><summary>Where can I go for free?</summary><p>Try a $0 walking plan for a library visit or a free event. For a Thursday evening downtown, check <a href="https://www.artmuseumgr.org/visit">Grand Rapids Art Museum’s free admission hours</a> and browse comics next door at <a href="https://www.vaultofmidnight.com/locations-grandrapids">Vault of Midnight</a>. Check special hours before leaving.</p></details>
+ <details><summary>Can I plan outside Grand Rapids?</summary><p>Choose a town or a region. Try <a href="/things-to-do/rockford/">Rockford</a>, <a href="/things-to-do/holland/">Holland</a> or <a href="/things-to-do/">browse the West Michigan guides</a>. If we can’t verify a timed route, we’ll show places you can check yourself.</p></details>
+ <details><summary>Can I send the plan to friends?</summary><p>Copy a link or make a night card after you build a route. Anyone with the link can see the saved plan. No sign-up is needed. The planner doesn’t book tables or buy tickets.</p></details>
+ </section>
+ </div></section>
+ </main>
+    <footer>
+      <div class="wrap">
+        <details id="failureHistory" hidden>
+          <summary>Recent planner reports</summary>
+          <p>
+            The last 12 reports are kept in this tab. Copy a report to share the
+            choices and checks behind it.
+          </p>
+          <div class="report-list"></div>
+          <button type="button" data-export>Download log</button>
+          <button type="button" data-clear>Clear reports</button>
+        </details>
+        <a href="/local/">Bapper Local</a> &nbsp;/&nbsp;
+        <a href="/things-to-do/">Things to do</a> &nbsp;·&nbsp;
+        <a href="/west-michigan.html">West Michigan</a> &nbsp;·&nbsp;
+        <a href="/grand-rapids.html">Grand Rapids</a> &nbsp;·&nbsp;
+        <a
+          href="mailto:hello@bapperlabs.com?subject=Tonight%20in%20Grand%20Rapids%20correction"
+          >Send a listing correction</a
+        >
+        <p>Travel estimates use <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. <a href="./places/sources.html">Place sources</a> · <a href="/privacy.html">Privacy</a></p><p>
+          Skyline photograph by
+          <a
+            href="https://commons.wikimedia.org/wiki/File:Grand_Rapids_Skyline,_night,_2009.jpg"
+            >Russell Sekeet</a
+          >, cropped and tinted under
+          <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>.
+        </p>
+      </div>
+    </footer>
+    <dialog id="cardStudio" aria-labelledby="cardStudioTitle">
+      <div class="studio-header">
+        <div>
+          <span class="studio-brand">Bapper Local</span>
+          <h2 id="cardStudioTitle">Make our night card</h2>
+        </div>
+        <button
+          id="cardClose"
+          type="button"
+          aria-label="Back to itinerary"
+        >
+          ← Back
+        </button>
+      </div>
+      <div class="studio-layout">
+        <section class="studio-settings" aria-label="Card settings">
+          <fieldset>
+            <legend>Choose a design</legend>
+            <div class="design-picker">
+              <label
+                ><input
+                  type="radio"
+                  name="cardTemplate"
+                  value="pass"
+                  checked
+                /><span class="swatch pass-swatch" aria-hidden="true">Aa</span
+                >Night Pass</label
+              >
+              <label
+                ><input type="radio" name="cardTemplate" value="dark" /><span
+                  class="swatch dark-swatch"
+                  aria-hidden="true"
+                  >Aa</span
+                >After Dark</label
+              >
+              <label
+                ><input type="radio" name="cardTemplate" value="guide" /><span
+                  class="swatch guide-swatch"
+                  aria-hidden="true"
+                  >Aa</span
+                >Local Guide</label
+              >
+            </div>
+          </fieldset>
+          <label class="studio-field"
+            >Format<select id="cardFormat">
+              <option value="overview">Entire night · one picture</option>
+              <option value="feed">Feed pages · 1080 × 1350</option>
+              <option value="story">Story pages · 1080 × 1920</option>
+              <option value="agenda">Detailed agenda · paginated PNGs</option>
+            </select></label
+          >
+          <label class="studio-field"
+            >Night title<input
+              id="cardTitle"
+              maxlength="72"
+              autocomplete="off"
+              type="text"
+          /></label>
+          <fieldset class="card-includes">
+            <legend>Include on the card</legend>
+            <label
+              ><input type="checkbox" id="cardGroup" checked /> Group
+              size</label
+            >
+            <label
+              ><input type="checkbox" id="cardCosts" checked /> Cost
+              estimates</label
+            >
+            <label
+              ><input type="checkbox" id="cardNotes" checked /> Practical
+              notes</label
+            >
+            <label
+              ><input type="checkbox" id="cardPhoto" /> Licensed skyline
+              photo</label
+            >
+          </fieldset>
+          <p id="photoCredit" hidden>
+            Grand Rapids skyline by Russell Sekeet, cropped and tinted.
+            <a
+              href="https://commons.wikimedia.org/wiki/File:Grand_Rapids_Skyline,_night,_2009.jpg"
+              >Original</a
+            >
+            ·
+            <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>
+          </p>
+          <p id="cardLocal" hidden>
+            Private preview. Public links and QR codes need the published planner.
+          </p>
+          <div class="studio-actions">
+            <button type="button" id="cardDownload" class="primary">
+              Download PNG</button
+            ><button type="button" id="cardAll" hidden>
+              Download all PNGs (.zip)</button
+            ><button type="button" id="cardNative">Share image</button
+            ><button type="button" id="cardLink">Copy link</button
+            ><button type="button" id="cardText">Copy agenda text</button>
+          </div>
+          <div id="cardCopyFallback"></div>
+          <p id="cardStatus" role="status" aria-live="polite"></p>
+        </section>
+        <section class="studio-preview" aria-label="Night card preview">
+          <div class="studio-stage" id="cardStage" aria-busy="false"></div>
+          <div class="card-pager">
+            <button id="cardPrev" type="button" aria-label="Previous card page">
+              ←</button
+            ><span id="cardPage" aria-live="polite"></span
+            ><button id="cardNext" type="button" aria-label="Next card page">
+              →
+            </button>
+          </div>
+          <details id="cardTranscript">
+            <summary>Read the itinerary as text</summary>
+            <div id="cardReading"></div>
+          </details>
+        </section>
+      </div>
+    </dialog>
+    <script>// Give visitors a usable quick form before the route catalog finishes loading.
+(() => {
+  if (location.search || location.hash.startsWith('#night=') || history.state?.bapper) {
+    // Only the application may populate linked, previously saved or restored forms.
+    document.getElementById('fields').replaceChildren();
+    return;
+  }
+  const form = document.getElementById('form');
+  document.getElementById('fields').append(document.getElementById('initial-fields').content.cloneNode(true));
+  const fields = form.elements;
+  const local = new Intl.DateTimeFormat('en-CA', {
+    timeZone:'America/Detroit',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'
+  });
+  const parts = time => Object.fromEntries(local.formatToParts(time).map(p=>[p.type,p.value]));
+  const day = p => [p.year,p.month,p.day].join('-');
+  const at = p => p.hour + ':' + p.minute;
+  const now = Date.now(), here = parts(now),soon = Math.ceil(now/900000)*900000;
+  const evening = Number(here.hour)>=4 && Number(here.hour)<18;
+  const next = parts(soon);
+  fields.date.value = day(evening ? here : next);
+  fields.start.value = evening ? '18:00' : at(next);
+  fields.end.value = evening ? '22:00' : at(parts(soon+14400000));
+  const today = Date.parse(day(here)+'T12:00:00Z');
+  const refresh = () => {
+    document.getElementById('nearbyActivityChoice').hidden = fields.mood.value!=='dinner-activity';
+    document.getElementById('hopHelp').hidden = fields.mood.value!=='bar-hop';
+    document.getElementById('ageNote').hidden = Number(fields.age.value)>=21;
+    for(const b of form.querySelectorAll('[data-day]')) {
+      const off = b.dataset.day === 'friday' ? (5-new Date(today).getUTCDay()+7)%7 : Number(b.dataset.day);
+      b.dataset.date = new Date(today+off*86400000).toISOString().slice(0,10);
+      b.hidden = b.dataset.day==='friday' && off<2;
+      b.setAttribute('aria-pressed', String(fields.date.value===b.dataset.date));
+    }
+  };
+  form.oninput=refresh;
+  form.onclick=e=>{
+    const b=e.target.closest('button[data-day]');
+    if (b){fields.date.value=b.dataset.date;refresh();}
+  };
+  form.onsubmit=e=>e.preventDefault();
+  form.setAttribute('data-initial','');
+  document.getElementById('build').disabled=true;
+  document.getElementById('quickCoverage').textContent='Checking local places…';
+  document.getElementById('loadNotice').hidden=true;
+  refresh();
+  form.hidden=false;
+})();
+</script>
+    <script type="module">
+      try {
+        // Let the small, editable form paint before processing the larger catalog.
+        if(document.visibilityState === "visible") await new Promise(resolve=>{
+          const timer = setTimeout(resolve, 150);
+          requestAnimationFrame(()=>setTimeout(()=>{ clearTimeout(timer); resolve(); },0));
+        });
+        await import("./planner.js?v=e9eed52d49dd");
+        document.getElementById("loadNotice").hidden = true;
+        document.getElementById("form").hidden = false;
+        document.getElementById("quickMode").disabled = false;
+        document.getElementById("advancedMode").disabled = false;
+      } catch (error) {
+        const notice = document.getElementById("loadNotice");
+        notice.hidden=false;
+        document.getElementById("form").hidden=true;
+        notice.textContent = "The planner couldn’t start. ";
+        const retry = document.createElement("button");
+        retry.type = "button";
+        retry.textContent = "Reload planner";
+        retry.onclick = () => location.reload();
+        const details = document.createElement("details");
+        const title = document.createElement("summary");
+        title.textContent = "Startup report";
+        const info = document.createElement("p");
+        info.textContent =
+          "planner-startup · " +
+          new Date().toISOString() +
+          " · " +
+          error.name +
+          " · " +
+          String(error.message).split("#")[0];
+        details.append(title, info);
+        notice.after(retry, details);
+      }
+    </script>
+  </body>
+</html>

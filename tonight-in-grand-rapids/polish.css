@@ -1,0 +1,134 @@
+/* The skyline is shared with older night cards. Keep the type legible over its brightest parts. */
+.bl-head {position:relative;top:auto}
+.hero-tools{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.kicker{font-size:12px;letter-spacing:.095em}
+#editionTag:before{content:"/";padding-right:10px}
+#holiday{min-height:36px;padding:5px 15px;font-size:14px;line-height:1.2;background:#0e1d34a1;color:#fff6e8;border:1px solid #fff9;border-radius:24px}
+#holiday:focus-visible,#holiday[aria-pressed=true],#holiday:hover{background:#ffe3ba;color:#101c32}
+#holiday:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.hero h1 em{letter-spacing:-.058em;overflow-wrap:anywhere;max-width:100%}
+.hero h1.long-title em{font-size:.78em}
+body[data-planner-mode="quick"] .hero-in{padding-top:14px;padding-bottom:22px}
+body[data-planner-mode="quick"] .hero h1{margin:3px 0 4px;font-size:clamp(52px,5.8vw,78px)}
+.hero:after{background:linear-gradient(90deg,#08172ef5,#0e1c34bf 35%,#14162a19 82%),linear-gradient(0deg,#0b172a8c,transparent 48%)}
+body[data-planner-mode="quick"] .content,.starts>.wrap{max-width:930px}
+body[data-planner-mode="quick"] .content{padding-block:24px 30px}
+#preferences{scroll-margin-top:15px;outline:none}
+.sr-route{position:absolute;clip-path:inset(50%);overflow:hidden;width:1px;height:1px;padding:0;margin:-1px;white-space:nowrap}
+#form[data-initial] #quickCoverage{min-height:22px}
+#form[data-initial] #build{opacity:.7;cursor:wait}
+#form[data-initial] .day-picks button:disabled{cursor:wait}
+@media(min-width:780px){body[data-planner-mode="quick"] .content{padding-top:19px}#preferences .intro h2{font-size:38px}}
+@media(max-width:620px){body[data-planner-mode="quick"] #build{box-shadow:0 3px 0 #0e1d3490}#fields :is(input,button,select,summary){scroll-margin-bottom:38px}}
+@media(max-width:345px){#form input[type="date"]{font-size:14px}}
+#preferences .intro h2{font-size:clamp(32px,3.7vw,45px);letter-spacing:-.059em;line-height:1.03;margin:0 0 7px}
+#preferences .intro{margin:0 0 18px}
+#modeHint{font-size:16px;line-height:1.4}
+body[data-planner-mode="quick"] #form{padding:20px 26px 22px}
+body[data-planner-mode="quick"] #fields{display:block}
+#fields .grid label{min-width:0}
+#fields .quick-main > label{overflow:visible;font-size:14px;line-height:1.38}
+#fields .quick-main .check{align-items:center;gap:8px;align-self:end;min-height:45px;cursor:pointer;font-weight:500;font-size:14px}
+.quick-main .check input,#nearbyActivityChoice input{width:18px;height:18px;min-width:18px;flex:none;margin:0 2px}
+#form select,#form input:not([type="checkbox"]){min-height:45px;font-size:16px;border-radius:7px;border-color:#969487;font-weight:500;line-height:1.2;text-overflow:ellipsis}
+#form select{padding-right:22px}
+#form input:hover,#form select:hover{border-color:#52617c}
+#form :is(input,button,select,summary):focus-visible,.starts a:focus-visible{outline:3px solid #175db5;outline-offset:2px}
+#ageNote,#regionExamples,#quickWindow,#hopHelp{font-size:13px;line-height:1.4}
+#hopHelp,#regionExamples{display:block;margin:7px 0}
+#nearbyActivityChoice{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 24px;font-size:14px;margin-top:14px}
+#nearbyActivityChoice .check{display:flex;align-items:center;gap:8px}
+#nearbyActivityChoice details{padding:0}
+#nearbyActivityChoice details[open]{min-width:min(310px,100%)}
+#nearbyActivityChoice summary{font-weight:600;text-decoration:underline;text-underline-offset:4px}
+#nearbyActivityChoice label:not(.check){display:block;margin-top:12px}
+#quickTiming{padding-block:11px;margin-block:13px}
+#quickTiming .grid label{font-size:14px;line-height:1.38}
+.day-row,.day-picks{display:flex;align-items:center;flex-wrap:wrap}
+.day-row{justify-content:space-between;gap:8px;margin-top:10px}
+.day-picks{gap:6px}
+.day-picks button{background:#fffdf9;font-size:13px;padding:6px 13px;border-radius:24px;min-height:34px;line-height:1.2;font-weight:600}
+.day-picks button:hover{background:#faebd6}
+.day-picks button[aria-pressed=true]{color:#fff;background:var(--ink);border-color:var(--ink)}
+#quickTiming small{margin:0}
+#quickCoverage{color:#344457;line-height:1.48;font-size:15px;margin:15px 0 10px}
+#build{border-radius:8px;font-weight:700;font-size:18px;min-height:52px;transition:background .12s}
+#build:hover{background:#ffae7e;color:var(--ink)}
+#loadNotice{min-height:400px;font-size:18px;border-block:1px solid var(--line);padding:20px 0}
+#loadNotice:has(+ button){min-height:auto}
+.also{display:flex;gap:5px 24px;flex-wrap:wrap;margin:15px 0 0;font-size:14px;line-height:1.6;font-weight:500}
+.also a{display:inline-flex;align-items:center;min-height:34px}
+.starts{padding:46px 0;background:#f2ebdb;border-top:1px solid var(--line)}
+body:has(#results:not([hidden])) .starts,body:has(#localIdeas:not([hidden])) .starts{display:none}
+.starts .eyebrow{color:var(--rust);line-height:1.6;margin:0 0 6px;letter-spacing:.1em;font-weight:700;font-size:12px}
+.starts h2{font-size:clamp(36px,4.3vw,54px);letter-spacing:-.06em;line-height:1.05;margin:0 0 10px}
+.try-top>p:last-child{max-width:65ch;margin:0}
+.try-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px;margin:30px 0 18px}
+.try-options article{display:flex;flex-direction:column;border-block:1px solid #c8bfae;padding:20px 0 22px}
+.try-options h3{font-size:clamp(25px,3vw,33px);letter-spacing:-.052em;line-height:1.05;margin:0 0 13px}
+.try-options p{margin:0 0 12px;line-height:1.5}
+.try-options .example{font-size:15px;margin-bottom:20px;color:#424b59}
+.try-options .idea{margin-top:auto;display:inline-flex;align-items:center;gap:12px;align-self:flex-start;min-height:44px;text-decoration:none;font-weight:600;font-size:16px;border-bottom:2px solid #e37942}
+.try-options .idea:hover{color:#873612}
+.try-options .doodle{width:86px;height:86px;margin:0 0 8px;color:#172b44}
+.starts .fine{font-size:14px;color:#495465;margin:0 0 40px}
+.starts .how h2{font-size:clamp(30px,3.5vw,38px);margin-bottom:22px}
+.how details{padding:0;border-top:1px solid #cbc1ad}
+.how summary{font-size:17px;font-weight:600;line-height:1.4;cursor:pointer;padding-block:16px}
+.how details p{margin:0 0 18px;max-width:70ch}
+footer p{line-height:1.5}
+@media(min-width:780px){
+ #quickTiming .grid,#quickTiming+.grid.quick-main{grid-template-columns:1.1fr .95fr 1.03fr 1fr;gap:12px 16px}
+ #ageNote{grid-row:2}
+ #quickTiming+.grid.quick-main label{justify-content:end}
+}
+@media(max-width:779px){
+ .wrap{width:calc(100% - 38px)}
+ body[data-planner-mode="quick"] #form{padding:16px}
+ #fields>.quick-main:first-child{grid-template-columns:1fr}
+ .quick-main .check{align-self:end}
+ body[data-planner-mode="quick"] .hero h1{font-size:clamp(42px,11.6vw,68px)}
+ .try-options{gap:28px}
+}
+@media(max-width:620px){
+ .wrap{width:calc(100% - 32px)}
+ .hero:after{background:linear-gradient(90deg,#0b172af7,#0e1c3499 57%,#15122045),linear-gradient(0deg,#0b172a99,transparent 60%)}
+ body[data-planner-mode="quick"] .hero-in{padding-block:10px 18px}
+ .kicker{font-size:11px;letter-spacing:.08em;gap:9px}
+ .kicker span{width:18px}
+ #editionTag{display:none}
+ #holiday{min-height:34px;font-size:13px;padding:5px 12px}
+ body[data-planner-mode="quick"] .content{padding:18px 0 22px}
+ #preferences .intro{margin-bottom:14px}
+ #preferences .intro h2{font-size:32px;margin-bottom:6px}
+ #modeHint{font-size:15px}
+ body[data-planner-mode="quick"] #form{padding:15px 14px}
+ body[data-planner-mode="quick"] #fields .grid{gap:12px 10px}
+ #fields .quick-main>label,#fields .quick-main .check,#quickTiming .grid label{font-size:13px}
+ #form select,#form input:not([type="checkbox"]){padding-inline:8px 3px}
+ #quickTiming{margin:12px 0;padding:12px 0}
+ .day-row{margin-top:12px;gap:7px}
+ .day-picks{gap:6px}
+ .day-picks button{padding-inline:12px;min-height:36px}
+ #ageNote,#quickWindow{font-size:12.5px}
+ .also{gap:3px 16px;font-size:14px}
+ .starts{padding:30px 0 24px}
+ .try-options{grid-template-columns:1fr;gap:0;margin:20px 0 14px}
+ .try-options article{padding-block:16px}
+ .try-options article+article{border-top:0}
+ .try-options h3{font-size:29px}
+ .try-options .doodle{width:76px;height:76px}
+ .starts .fine{margin-bottom:30px}
+ .how summary{font-size:16px}
+ #loadNotice{min-height:610px}
+}
+@media(max-width:365px){
+ .wrap{width:calc(100% - 24px)}
+ body[data-planner-mode="quick"] #form{padding:12px 10px}
+ #fields .quick-main>label,#quickTiming .grid label{font-size:12.5px}
+ .day-picks button{padding-inline:10px}
+ .day-picks{gap:5px}
+ #quickTiming .grid{grid-template-columns:1.12fr 1fr}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+@media print{.bl-head,.hero-tools,.starts,.also{display:none}}

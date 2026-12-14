@@ -1,0 +1,141 @@
+.places-page main {
+  max-width: 1010px;
+  padding-block: clamp(30px, 6vw, 72px);
+}
+.places-page h1 {
+  font-size: clamp(2.3rem, 6vw, 4.3rem);
+  letter-spacing: -0.055em;
+  line-height: 1;
+  margin: 0;
+}
+.places-page h2 {
+  font-size: clamp(1.3rem, 3vw, 1.65rem);
+  margin: 0 0 0.5rem;
+}
+.places-page .lead {
+  color: var(--muted);
+  margin: 12px 0 24px;
+}
+#filters {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr auto;
+  gap: 12px;
+  align-items: end;
+}
+#change-search { margin-top: 16px; }
+#change-search summary { font-weight: 600; }
+#change-search[open] form { margin-top: 12px; }
+#filters label,
+#near-panel label {
+  color: var(--ink);
+  font-size: 0.89rem;
+  font-weight: 600;
+}
+#filters input,
+#filters select,
+#near-panel select {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 10px;
+  margin: 4px 0 0;
+  border: 1px solid #817e76;
+  border-radius: 5px;
+  background: white;
+  font-size: 1rem;
+}
+#filters .primary {
+  margin: 0;
+  width: auto;
+  min-height: 46px;
+}
+#near-panel,
+#clusters {
+  margin-top: 24px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--soft);
+}
+#center-info {
+  margin: 4px 0 12px;
+}
+#near-panel label {
+  display: inline-block;
+  margin-right: 16px;
+}
+#near-panel select {
+  display: inline;
+  width: auto;
+}
+#cluster-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
+#pair p {
+  margin: 6px 0 10px;
+}
+#pair:not([hidden]) + #cluster-links:not(:empty) {
+  margin-top: 14px;
+}
+.places-page section[aria-label] {
+  margin-top: 30px;
+}
+#status {
+  color: var(--muted);
+  margin: 4px 0 14px;
+}
+#list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+#list li {
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+#list h3 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+#list p {
+  margin: 4px 0;
+}
+#list .details {
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin: 5px 0;
+}
+.actions a {
+  padding-block: 4px;
+}
+.places-page footer p {
+  margin: 8px 0;
+}
+@media (max-width: 760px) {
+  #filters {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 480px) {
+  #filters {
+    grid-template-columns: 1fr;
+  }
+  .places-page .wrap {
+    width: calc(100% - 36px);
+  }
+  .places-page .mast {
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .places-page .mast img {
+    width: 110px;
+  }
+}
