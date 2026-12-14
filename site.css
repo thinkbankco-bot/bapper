@@ -657,3 +657,10 @@ a.way:hover{border-color:var(--accent-on-band);transform:translateY(-3px);backgr
   .hero__scroll,.ping,.cta__rings{display:none}
   .flow circle{display:none}
 }
+/* Bapper Local navigation */
+.nav__links .nav__local,.nav__menu .nav__local{color:#ffbd91}
+.nav__links .nav__local:hover{color:#fff}
+@media(min-width:1000px) and (max-width:1279px){
+ .nav__links{gap:clamp(14px,1.6vw,21px);font-size:14px}
+ .nav__in{gap:clamp(12px,1.4vw,18px)}
+}

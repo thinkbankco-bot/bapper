@@ -139,3 +139,22 @@
     width: 110px;
   }
 }
+.dir-town {position:relative;min-width:0}
+.dir-town label{display:block;margin:0 0 5px}
+#town-list{position:absolute;z-index:10;inset:calc(100% + 4px) 0 auto;background:#fffef9;max-height:min(16rem,38dvh);overflow:auto;border:1px solid #c8c0ae;border-radius:13px;box-shadow:0 9px 28px #0e1d3426;padding:5px;overscroll-behavior:contain}
+#town-list [role=option]{display:flex;align-items:center;cursor:pointer;min-height:44px;font-weight:570;font-size:1rem;line-height:1.28;padding:8px 12px;border-radius:8px;color:#0e1d34}
+#town-list [role=option]:hover{background:#ffebd7}
+#town-list [aria-selected=true],#town-list [aria-selected=true]:hover{background:#10223a;color:white}
+#town-help{font-size:.9rem;color:#763b1e}
+.town-index{border-top:1px solid #d5cdbc;margin:2.3rem 0 0;padding:2.4rem 0 0}
+.town-index .overline{font:700 .8rem/1.3 monospace;text-transform:uppercase;color:#873a18}
+.town-index p{max-width:48rem;line-height:1.55}
+.dir-towns{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(194px,100%),1fr));margin:20px 0 33px;gap:0 20px}
+.dir-towns a{display:flex;align-items:center;justify-content:space-between;gap:6px;color:#0e1d34;min-height:46px;font-weight:620;border-top:1px solid #d5cdbc;text-decoration:none}
+.dir-towns a:is(:hover,:focus){color:#883a1c;text-decoration:underline}
+@media(max-width:560px){.dir-towns{grid-template-columns:1fr 1fr;gap:0 12px}.dir-towns a{font-size:.89rem;line-height:1.22;padding:6px 0}}
+/* The search form is usable while the cards are being fetched. */
+.places-loading:not(.places-near) #filters[hidden]{display:grid!important}
+.dir-pending,.places-loading [aria-label="Matching places"]{display:none}
+.places-loading .dir-pending{display:block;min-height:80vh;color:#5a5147;margin-top:2rem}
+.places-loading .dir-pending::after{content:"";display:block;max-width:42rem;height:80px;margin-top:1.2rem;border-radius:12px;background:linear-gradient(#e8e3d9,#e8e3d9) 0 8px/53% 16px no-repeat,linear-gradient(#ece8df,#ece8df) 0 38px/86% 12px no-repeat,linear-gradient(#ece8df,#ece8df) 0 60px/62% 12px no-repeat}

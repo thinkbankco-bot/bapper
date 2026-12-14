@@ -2,6 +2,13 @@ const $ = (id) => document.getElementById(id);
 const allTowns = "All areas";
 const everything = "Everything";
 const pageSize = 24;
+// License records remain searchable. Prefer visitor-facing names for examples.
+const canFeature = (p) =>
+  p &&
+  !p.operatingNotice &&
+  !/\b(?:LLC|Inc\.?|Corp\.?|holdings|management|corporation|enterprises|ventures|food service|catering|investments|partners)\b/i.test(
+    p.name,
+  );
 const params = new URLSearchParams(location.search);
 const clean = (text) =>
   text
@@ -9,6 +16,133 @@ const clean = (text) =>
     .replace(/\p{Mark}/gu, "")
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "");
+// Keep the typed value usable with or without a pointer. Only render the
+// short, ranked list currently on screen, even as the directory grows.
+function attachTownSearch(names) {
+  const field = $("town"),
+    panel = $("town-list"),
+    status = $("town-help");
+  const sorted = [
+    allTowns,
+    ...names
+      .filter((n) => !/not defined/i.test(n))
+      .sort((a, b) => a.localeCompare(b, "en")),
+  ];
+  const entries = sorted.map((name) => ({ name, key: clean(name) }));
+  let index = -1,
+    shown = [];
+  function move(next) {
+    if (!shown.length) return;
+    index = (next + shown.length) % shown.length;
+    [...panel.children].forEach((opt, j) =>
+      opt.setAttribute("aria-selected", String(j === index)),
+    );
+    const item = panel.children[index];
+    item.scrollIntoView({ block: "nearest" });
+    field.setAttribute("aria-activedescendant", item.id);
+  }
+  function close() {
+    panel.hidden = true;
+    field.setAttribute("aria-expanded", "false");
+    field.removeAttribute("aria-activedescendant");
+    status.textContent = "";
+    index = -1;
+  }
+  function show(filter) {
+    const term = clean(filter);
+    index = -1;
+    field.removeAttribute("aria-activedescendant");
+    const sorted = term
+      ? entries
+          .filter((x) => x.key.includes(term))
+          .sort(
+            (a, b) =>
+              Number(b.key === term) - Number(a.key === term) ||
+              a.key.indexOf(term) - b.key.indexOf(term),
+          )
+      : [
+          "All areas",
+          "Grand Rapids",
+          "Rockford",
+          "Sparta",
+          "Holland",
+          "Grand Haven",
+          "Muskegon",
+          "Kentwood",
+        ]
+          .map((n) => entries.find((x) => x.name === n))
+          .filter(Boolean);
+    shown = sorted.slice(0, 12);
+    panel.replaceChildren(
+      ...shown.map((x, i) => {
+        const node = el("div", x.name);
+        node.id = "town-pick-" + i;
+        node.setAttribute("role", "option");
+        node.setAttribute("aria-selected", "false");
+        node.addEventListener("mousedown", (e) => e.preventDefault());
+        node.onclick = () => select(x.name);
+        return node;
+      }),
+    );
+    panel.hidden = !shown.length;
+    field.setAttribute("aria-expanded", String(!panel.hidden));
+    status.textContent = shown.length
+      ? ""
+      : "Try a shorter name or choose All areas.";
+  }
+  function select(name) {
+    field.value = name;
+    field.setCustomValidity("");
+    close();
+  }
+  field.addEventListener("focus", () => {
+    field.select();
+    show("");
+  });
+  field.addEventListener("click", () => {
+    if (panel.hidden) {
+      field.select();
+      show("");
+    }
+  });
+  field.addEventListener("input", () => show(field.value));
+  field.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !panel.hidden) {
+      e.preventDefault();
+      close();
+    }
+    if (["ArrowDown", "ArrowUp"].includes(e.key)) {
+      e.preventDefault();
+      if (panel.hidden) show(field.value);
+      move(
+        index < 0
+          ? e.key === "ArrowDown"
+            ? 0
+            : shown.length - 1
+          : index + (e.key === "ArrowDown" ? 1 : -1),
+      );
+    }
+    if (
+      e.key === "Enter" &&
+      !panel.hidden &&
+      (index >= 0 ||
+        (shown.length === 1 && clean(shown[0].name) !== clean(field.value)))
+    ) {
+      e.preventDefault();
+      select(shown[Math.max(0, index)].name);
+    }
+    if (e.key === "Tab" && !panel.hidden && index >= 0)
+      select(shown[index].name);
+  });
+  field.addEventListener("blur", () =>
+    setTimeout(() => {
+      if (!field.matches(":focus")) close();
+    }, 180),
+  );
+  document.addEventListener("pointerdown", (e) => {
+    if (!e.target.closest(".dir-town")) close();
+  });
+}
 function distance(a, b) {
   const rad = Math.PI / 180;
   const halfLat = ((b.lat - a.lat) * rad) / 2;
@@ -65,24 +199,50 @@ function mapLink(p) {
     p.lon
   );
 }
-async function init() {
-  const [response,reviews] = await Promise.all([
-    fetch("./inventory.json"),
-    fetch("./reviews.json").then(r=>r.ok?r.json():null).catch(()=>null),
-  ]);
-  if (!response.ok) throw Error("Inventory unavailable");
-  const { meta, towns, places, clusters } = await response.json();
-  for (const p of places) {
-    const review=reviews?.[p.id];
-    if (review?.operatingNotice) p.operatingNotice=review.operatingNotice;
-    if (review?.facts) p.kinds=[...new Set([...p.kinds,...review.facts.flatMap(f=>f.kinds || [])])];
+// The full download is reserved for distance searches and All areas. A failed
+// or mismatched town bundle falls back to that same canonical inventory.
+async function directoryData(index) {
+  if (index && !params.has("near")) {
+    const wanted = params.get("town") || "Grand Rapids";
+    const key = Object.hasOwn(index.towns, wanted)
+      ? wanted
+      : Object.keys(index.towns).findLast(
+          (k) => clean(index.towns[k]) === clean(wanted),
+        );
+    const files = index.files[key];
+    if (files?.length) {
+      try {
+        const parts = await Promise.all(
+          files.map(async (file) => {
+            const r = await fetch("./towns/" + file + ".json?v=" + index.rev);
+            if (!r.ok) throw Error("Try complete inventory");
+            const data = await r.json();
+            if (
+              data.rev !== index.rev ||
+              !Array.isArray(data.places) ||
+              !Array.isArray(data.clusters)
+            )
+              throw Error("Mixed versions");
+            return data;
+          }),
+        );
+        return {
+          meta: index.meta,
+          towns: index.towns,
+          places: parts.flatMap((d) => d.places),
+          clusters: parts.flatMap((d) => d.clusters),
+        };
+      } catch {}
+    }
   }
-  const byId = new Map(places.map((p) => [p.id, p]));
+  const response = await fetch("./inventory.json");
+  if (!response.ok) throw Error("Inventory unavailable");
+  return response.json();
+}
+const nearbyUrl = (p,r) => url({near: p.officialId||p.id, radius: r});
+function prepareFilters({ towns, meta }, near) {
   const byName = new Map(
     Object.entries(towns).map(([key, name]) => [clean(name), key]),
-  );
-  const aliases = new Map(
-    places.flatMap((p) => [p.officialId, ...(p.also || [])].filter(Boolean).map(id => [id, p])),
   );
   const families = [...new Set(Object.values(meta.categoryFamilies))].sort();
   const options = [
@@ -91,10 +251,8 @@ async function init() {
       .filter((k) => !families.includes(k))
       .sort(),
   ];
-  for (const name of [allTowns, ...Object.values(towns)])
-    $("town-list").append(new Option(name, name));
+  attachTownSearch([...byName.values()].map(key=>towns[key]));
   for (const name of options) $("kind").add(new Option(name, name));
-  const near = byId.get(params.get("near")) || aliases.get(params.get("near"));
   const requested = params.get("town") || "Grand Rapids";
   const key =
     near?.town ||
@@ -102,21 +260,6 @@ async function init() {
     (Object.hasOwn(towns, requested) ? requested : null);
   const regional = !near && requested === allTowns;
   const townName = towns[key] || (regional ? allTowns : requested);
-  if (key && (!params.has("near") || near)) {
-    fetch("./planner-areas.json")
-      .then(response => response.ok ? response.json() : {})
-      .then(areas => {
-        const planner = $("planner-link");
-        if (!Object.hasOwn(areas, townName)) {
-          planner.href = "../?town=" + encodeURIComponent(key) + "#preferences";
-          planner.textContent = "Find ideas in " + townName;
-          return;
-        }
-        planner.href = "../?area=" + encodeURIComponent(areas[townName]) + "#preferences";
-        planner.textContent = "Plan in " + townName;
-      })
-      .catch(() => {});
-  }
   const kind = options.includes(params.get("kind"))
     ? params.get("kind")
     : everything;
@@ -129,7 +272,6 @@ async function init() {
   $("kind").value = kind;
   $("query").value = q;
   $("radius").value = radius;
-  const nearbyUrl = (p, r) => url({ near: p.officialId || p.id, radius: r });
   function applyFilters(event) {
     event?.preventDefault();
     const typed = $("town").value.trim();
@@ -157,34 +299,104 @@ async function init() {
   $("town").oninput = () => $("town").setCustomValidity("");
   $("filters").onsubmit = applyFilters;
   $("radius").onchange = applyFilters;
+  return { key, townName, regional, kind, q, radius };
+}
+async function init() {
+  let index = null;
+  try {
+    index = JSON.parse($("place-index")?.textContent || "null");
+  } catch {}
+  // Interactive before a single card arrives. Do not reset a typed query on response.
+  const early = index && !params.has("near") ? prepareFilters(index) : null;
+  const [data, reviews] = await Promise.all([
+    directoryData(index),
+    fetch("./reviews.json")
+      .then((r) => (r.ok ? r.json() : null))
+      .catch(() => null),
+  ]);
+  const { meta, towns, places, clusters } = data;
+  for (const p of places) {
+    const review = reviews?.[p.id];
+    if (review?.operatingNotice) p.operatingNotice = review.operatingNotice;
+    if (review?.website) p.website = review.website;
+    if (review?.facts)
+      p.kinds = [
+        ...new Set([...p.kinds, ...review.facts.flatMap((f) => f.kinds || [])]),
+      ];
+  }
+  const byId = new Map(places.map((p) => [p.id, p]));
+  const aliases = new Map(
+    places.flatMap((p) =>
+      [p.officialId, ...(p.also || [])].filter(Boolean).map((id) => [id, p]),
+    ),
+  );
+  const near = byId.get(params.get("near")) || aliases.get(params.get("near"));
+  const { key, townName, regional, kind, q, radius } =
+    early || prepareFilters(data, near);
+  if (key && (!params.has("near") || near)) {
+    fetch("./planner-areas.json")
+      .then((response) => (response.ok ? response.json() : {}))
+      .then((areas) => {
+        const planner = $("planner-link");
+        if (!Object.hasOwn(areas, townName)) {
+          planner.href = "../?town=" + encodeURIComponent(key) + "#preferences";
+          planner.textContent = "Find ideas in " + townName;
+          return;
+        }
+        planner.href =
+          "../?area=" + encodeURIComponent(areas[townName]) + "#preferences";
+        planner.textContent = "Plan in " + townName;
+      })
+      .catch(() => {});
+  }
   if ((!key && !regional) || (params.has("near") && !near)) {
     $("status").textContent =
       "This area or place was not found. Choose a town above to search again.";
     return;
   }
+  const sizeOf = (c) => c.size ?? c.members.length;
   function sourceLine(parent, p) {
     if (p.operatingNotice) {
       const notice = el("p", p.operatingNotice.message + " ");
-      notice.append(link(p.operatingNotice.replacementId?"Relocation source":"Source", http(p.operatingNotice.source)));
-      if (byId.has(p.operatingNotice.replacementId))
-        notice.append(" · ",link("Current location",nearbyUrl(byId.get(p.operatingNotice.replacementId),"2")));
+      notice.append(
+        link(
+          p.operatingNotice.replacementId ? "Relocation source" : "Source",
+          http(p.operatingNotice.source),
+        ),
+      );
+      const replacement = p.operatingNotice.replacementId;
+      if (replacement)
+        notice.append(
+          " · ",
+          link(
+            "Current location",
+            nearbyUrl(byId.get(replacement) || { id: replacement }, "2"),
+          ),
+        );
       parent.append(notice);
       return;
     }
-    const review=reviews?.[p.id];
-    const line=el("p");
+    const review = reviews?.[p.id];
+    const line = el("p");
     if (review?.offers?.length) {
-      const offer=review.offers[0];
-      line.append("Planner-reviewed offering · ",http(offer.url) ? link(offer.service,http(offer.url)) : offer.service," · checked "+offer.checked);
+      const offer = review.offers[0];
+      line.append(
+        "Planner-reviewed offering · ",
+        http(offer.url) ? link(offer.service, http(offer.url)) : offer.service,
+        " · checked " + offer.checked,
+      );
     } else if (review?.facts?.length) {
-      line.textContent="Business details checked";
+      line.textContent = "Business details checked";
     } else {
-      line.textContent=reviews ? "Directory listing · check hours and prices" : "Review details unavailable · check with the venue";
+      line.textContent = reviews
+        ? "Directory listing · check hours and prices"
+        : "Review details unavailable · check with the venue";
     }
     parent.append(line);
     for (const fact of review?.facts || []) {
-      const entry=el("p",fact.text+" ");
-      if (http(fact.source)) entry.append(link("Source · "+fact.checked,http(fact.source)));
+      const entry = el("p", fact.text + " ");
+      if (http(fact.source))
+        entry.append(link("Source · " + fact.checked, http(fact.source)));
       parent.append(entry);
     }
     if (http(p.directorySource) && p.directorySource !== p.offerSource) {
@@ -194,7 +406,13 @@ async function init() {
     }
     if (review?.offers?.length || p.reviewedArea) {
       const action = el("p");
-      action.append(link("Open this area in the planner", "../?area=" + encodeURIComponent(review?.offers?.[0].area || p.reviewedArea)));
+      action.append(
+        link(
+          "Open this area in the planner",
+          "../?area=" +
+            encodeURIComponent(review?.offers?.[0].area || p.reviewedArea),
+        ),
+      );
       parent.append(action);
     }
     if (p.offer && http(p.offerSource)) {
@@ -206,7 +424,12 @@ async function init() {
   if (near) {
     const search = el("details");
     search.id = "change-search";
-    const toggle = el("summary", ["Change town or filters",kind === everything ? "" : kind,q].filter(Boolean).join(" · "));
+    const toggle = el(
+      "summary",
+      ["Change town or filters", kind === everything ? "" : kind, q]
+        .filter(Boolean)
+        .join(" · "),
+    );
     toggle.id = "search-toggle";
     $("filters").before(search);
     search.append(toggle, $("filters"));
@@ -225,29 +448,39 @@ async function init() {
       actions.append(link("Venue info", http(near.website)));
     $("center-info").append(actions);
     $("back-town").href = url({ town: townName });
-    const back = link("← Back", url({town:townName}));
+    const back = link("← Back", url({ town: townName }));
     back.id = "place-back";
     const ref = document.referrer ? new URL(document.referrer) : null;
-    if (ref?.origin === location.origin && ref.pathname.startsWith(new URL("../",location.href).pathname) && history.length > 1)
-      back.onclick = e => { e.preventDefault(); history.back(); };
+    if (
+      ref?.origin === location.origin &&
+      ref.pathname.startsWith(new URL("../", location.href).pathname) &&
+      history.length > 1
+    )
+      back.onclick = (e) => {
+        e.preventDefault();
+        history.back();
+      };
     $("near-panel").prepend(back);
   } else if (!regional && kind === everything && !q) {
     const group = clusters
       .filter(
         (c) =>
-          !byId.get(c.anchor).operatingNotice && (c.town === key || byId.get(c.anchor).townshipId === key) &&
+          canFeature(byId.get(c.anchor)) &&
+          (c.town === key || byId.get(c.anchor).townshipId === key) &&
           c.families.length > 1,
       )
       .sort(
         (a, b) =>
-          b.families.length - a.families.length ||
-          b.members.length - a.members.length,
+          b.families.length - a.families.length || sizeOf(b) - sizeOf(a),
       )
       .slice(0, 3);
     for (const c of group) {
       const p = byId.get(c.anchor);
       $("cluster-links").append(
-        link(p.name + " · group of " + c.members.length, nearbyUrl(p, "0.5")),
+        link(
+          "Near " + p.name + " · " + sizeOf(c) + " places",
+          nearbyUrl(p, "0.5"),
+        ),
       );
     }
     $("clusters").hidden = group.length === 0;
@@ -267,7 +500,7 @@ async function init() {
       continue;
     const words = [p.name, ...p.kinds];
     if (p.kinds.includes("Billiards")) words.push("pool hall", "shoot pool");
-    if (query && !words.some(word => clean(word).includes(query))) continue;
+    if (query && !words.some((word) => clean(word).includes(query))) continue;
     const miles = near ? distance(near, p) : null;
     if (near && miles > Number(radius)) continue;
     matches.push({ p, miles });
@@ -282,7 +515,7 @@ async function init() {
     const pool = near
       ? [near, ...matches.map((row) => row.p)]
       : matches.map((row) => row.p);
-    const available = pool.filter((p) => !p.operatingNotice);
+    const available = pool.filter(canFeature);
     const dining = available.filter((p) => p.kinds.includes("Restaurant"));
     const activities = available.filter((p) =>
       p.kinds.some(
@@ -364,8 +597,7 @@ async function init() {
         link("Explore nearby", nearbyUrl(p, "2")),
         link("Map", mapLink(p)),
       );
-      if (http(p.website))
-        actions.append(link("Venue info", http(p.website)));
+      if (http(p.website)) actions.append(link("Venue info", http(p.website)));
       card.append(actions);
       $("list").append(card);
       visible++;
@@ -377,9 +609,11 @@ async function init() {
   $("more").onclick = more;
   more();
 }
-init().catch(() => {
-  $("status").replaceChildren(
-    "The place list could not load. ",
-    link("Reload this page", location.href),
-  );
-});
+init()
+  .catch(() => {
+    $("status").replaceChildren(
+      "The place list could not load. ",
+      link("Reload this page", location.href),
+    );
+  })
+  .finally(() => document.documentElement.classList.remove("places-loading"));

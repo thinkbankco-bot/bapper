@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Bapper Local site measurement</title>
+</head><body style="min-height:2000px">
+<script>
+(() => {
+  "use strict";
+  const home="https://bapperlabs.com";
+  if (location.origin!==home || window===window.top || location.search || location.hash) return;
+  const permitted=new Set([
+    "local_open_planner","local_open_guide","local_source_click",
+    "outing_build","outing_reviewed","outing_partial","outing_flexible","outing_extension",
+    "outing_alternate","outing_suggested","outing_other_window","outing_use_suggestion","outing_backup","outing_area_drawn","outing_area_picked","outing_unavailable",
+    "outing_error","outing_detail_error","outing_input_error","outing_copy","outing_share",
+    "outing_download","outing_saved_open","outing_apple_maps","outing_google_maps","outing_calendar"
+  ]);
+  const id="G-FCJD9TQ3E5";
+  const gtag=window.gtag=function(){(window.dataLayer ||= []).push(arguments);};
+  let fields;
+  window.addEventListener("message",e=>{
+    if(e.origin!==home || e.source!==window.parent || !e.data)return;
+    const m=e.data;
+    if(m.kind==="page" && !fields && typeof m.url==="string" && m.url.startsWith(home+"/") &&
+       typeof m.title==="string" && typeof m.ref==="string" && !/[?#]/.test(m.url+m.ref)) {
+      fields={page_location:m.url,page_title:m.title,page_referrer:m.ref};
+      // Give automatic page measurement only the clean, public path and title.
+      history.replaceState(null, "", m.url);
+      document.title = m.title;
+      gtag("js",new Date());
+      const options={...fields,allow_google_signals:false,allow_ad_personalization_signals:false};
+      gtag("set",options);
+      gtag("config",id,options);
+      // The Google tag already sends the page view. A second event would double counts.
+      const loader=document.createElement("script");
+      loader.async=true;
+      loader.src="https://www.googletagmanager.com/gtag/js?id="+id;
+      document.head.append(loader);
+    } else if (fields && m.kind==="count" && permitted.has(m.name))gtag("event",m.name,fields);
+  });
+  window.parent.postMessage("local-ready",home);
+})();
+</script></body></html>
