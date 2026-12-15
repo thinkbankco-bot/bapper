@@ -222,3 +222,5 @@
   .wx-chips button{transition:transform .15s,background .2s}
   .wx-chips button:hover{transform:translateY(-2px)}
 }
+.wx-card .wx-tag--new{background:var(--amber);color:var(--navy);font-weight:500}
+.wx-card .wx-tag--new::before{background:var(--navy)}

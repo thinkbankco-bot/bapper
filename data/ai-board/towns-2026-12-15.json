@@ -1,0 +1,6166 @@
+{
+ "date": "2026-12-15",
+ "method": "One Google search and one ChatGPT question per town and kind of business, both worded \"best <term> in <town> mi\". Google: Chrome, signed in, from Kent County, Michigan. ChatGPT: temporary chat set to Unpersonalized, model Latest, Medium thinking. rows = the three businesses Google showed first (its map block, or the first three in its AI answer when it showed no map). gai = also named in Google's AI answer. gpt = position in ChatGPT's answer (first five), 0 otherwise.",
+ "cats": [
+  {
+   "id": "plumber",
+   "label": "Plumbers",
+   "term": "plumber"
+  },
+  {
+   "id": "hvac",
+   "label": "Furnace repair",
+   "term": "furnace repair"
+  },
+  {
+   "id": "roofer",
+   "label": "Roofers",
+   "term": "roofer"
+  },
+  {
+   "id": "auto",
+   "label": "Auto repair",
+   "term": "auto repair"
+  },
+  {
+   "id": "dentist",
+   "label": "Dentists",
+   "term": "dentist"
+  },
+  {
+   "id": "restaurant",
+   "label": "Restaurants",
+   "term": "restaurant"
+  },
+  {
+   "id": "pizza",
+   "label": "Pizza",
+   "term": "pizza"
+  },
+  {
+   "id": "brewery",
+   "label": "Breweries",
+   "term": "brewery"
+  },
+  {
+   "id": "salon",
+   "label": "Hair salons",
+   "term": "hair salon"
+  },
+  {
+   "id": "gym",
+   "label": "Gyms",
+   "term": "gym"
+  },
+  {
+   "id": "lawn",
+   "label": "Lawn care",
+   "term": "lawn care"
+  },
+  {
+   "id": "snow",
+   "label": "Snow plowing",
+   "term": "snow plowing"
+  }
+ ],
+ "towns": [
+  {
+   "id": "grand-rapids",
+   "name": "Grand Rapids"
+  },
+  {
+   "id": "holland",
+   "name": "Holland"
+  },
+  {
+   "id": "muskegon",
+   "name": "Muskegon"
+  },
+  {
+   "id": "grand-haven",
+   "name": "Grand Haven"
+  },
+  {
+   "id": "rockford",
+   "name": "Rockford"
+  },
+  {
+   "id": "sparta",
+   "name": "Sparta"
+  },
+  {
+   "id": "jenison",
+   "name": "Jenison"
+  },
+  {
+   "id": "lowell",
+   "name": "Lowell"
+  },
+  {
+   "id": "cedar-springs",
+   "name": "Cedar Springs"
+  }
+ ],
+ "cells": {
+  "grand-rapids/plumber": {
+   "src": "map",
+   "rows": [
+    {
+     "n": "Bergsma Plumbing LLC",
+     "r": 4.9,
+     "cs": "2.5K",
+     "loc": "Comstock Park",
+     "rank": 1,
+     "map": true,
+     "gai": true,
+     "gpt": 2,
+     "new": false
+    },
+    {
+     "n": "Ferrer Plumbing",
+     "r": 5.0,
+     "cs": "254",
+     "loc": "",
+     "rank": 2,
+     "map": true,
+     "gai": true,
+     "gpt": 1,
+     "new": false
+    },
+    {
+     "n": "McDonald Plumbing",
+     "r": 4.9,
+     "cs": "1.6K",
+     "loc": "",
+     "rank": 3,
+     "map": true,
+     "gai": true,
+     "gpt": 0,
+     "new": false
+    }
+   ],
+   "also": [
+    {
+     "n": "Windmill Plumbing",
+     "gai": false,
+     "gpt": 3
+    },
+    {
+     "n": "Trout Plumbing",
+     "gai": false,
+     "gpt": 4
+    },
+    {
+     "n": "All-Flo Plumbing LLC",
+     "gai": false,
+     "gpt": 5
+    }
+   ],
+   "agree": 2,
+   "nf": 3,
+   "same1": false,
+   "g1": "Ferrer Plumbing"
+  },
+  "grand-rapids/hvac": {
+   "src": "map",
+   "rows": [
+    {
+     "n": "Schaafsma Heating & Cooling",
+     "r": 4.9,
+     "cs": "3.9K",
+     "loc": "Comstock Park",
+     "rank": 1,
+     "map": true,
+     "gai": true,
+     "gpt": 0,
+     "new": false
+    },
+    {
+     "n": "Simple Heating and Air",
+     "r": 5.0,
+     "cs": "758",
+     "loc": "Belmont",
+     "rank": 2,
+     "map": true,
+     "gai": false,
+     "gpt": 1,
+     "new": false
+    },
+    {
+     "n": "Pro-Tech Heating & Cooling",
+     "r": 4.9,
+     "cs": "1.4K",
+     "loc": "",
+     "rank": 3,
+     "map": true,
+     "gai": true,
+     "gpt": 0,
+     "new": false
+    }
+   ],
+   "also": [
+    {
+     "n": "Godwin Heating & Cooling",
+     "gai": false,
+     "gpt": 2
+    },
+    {
+     "n": "Delta T Heating & Cooling",
+     "gai": false,
+     "gpt": 3
+    },
+    {
+     "n": "Haisma Heating and Cooling",
+     "gai": false,
+     "gpt": 4
+    },
+    {
+     "n": "A-1 Mechanical",
+     "gai": false,
+     "gpt": 5
+    }
+   ],
+   "agree": 1,
+   "nf": 3,
+   "same1": false,
+   "g1": "Simple Heating and Air"
+  },
+  "grand-rapids/roofer": {
+   "src": "map",
+   "rows": [
+    {
+     "n": "Premier Roofing & Exteriors",
+     "r": 4.9,
+     "cs": "1.4K",
+     "loc": "Grandville",
+     "rank": 1,
+     "map": true,
+     "gai": true,
+     "gpt": 1,
+     "new": false
+    },
+    {
+     "n": "Sherriff Goslin Roofing Grand Rapids",
+     "r": 4.8,
+     "cs": "233",
+     "loc": "Comstock Park",
+     "rank": 2,
+     "map": true,
+     "gai": true,
+     "gpt": 0,
+     "new": true
+    },
+    {
+     "n": "Stellar Roofing Company",
+     "r": 5.0,
+     "cs": "202",
+     "loc": "Kentwood",
+     "rank": 3,
+     "map": true,
+     "gai": true,
+     "gpt": 0,
+     "new": false
+    }
+   ],
+   "also": [
+    {
+     "n": "Skyline Exteriors, LLC",
+     "gai": false,
+     "gpt": 2
+    },
+    {
+     "n": "Above Roofing",
+     "gai": false,
+     "gpt": 3
+    },
+    {
+     "n": "Summit Point Roofing",
+     "gai": false,
+     "gpt": 4
+    },
+    {
+     "n": "Jobson Roofing",
+     "gai": false,
+     "gpt": 5
+    }
+   ],
+   "agree": 1,
+   "nf": 3,
+   "same1": true,
+   "g1": "Premier Roofing & Exteriors"
+  },
+  "grand-rapids/auto": {
+   "src": "map",
+   "rows": [
+    {
+     "n": "Alpine Auto Care LLC",
+     "r": 4.9,
+     "cs": "365",
+     "loc": "Sparta",
+     "rank": 1,
+     "map": true,
+     "gai": true,
+     "gpt": 0,
+     "new": true
+    },
+    {
+     "n": "616 Auto Repair",
+     "r": 4.8,
+     "cs": "267",
+     "loc": "",
+     "rank": 2,
+     "map": true,
+     "gai": true,
+     "gpt": 4,
+     "new": true
+    },
+    {
+     "n": "Leo and Eds",
+     "r": 4.8,
+     "cs": "291",
+     "loc": "",
+     "rank": 3,
+     "map": true,
+     "gai": true,
+     "gpt": 0,
+     "new": false
+    }
+   ],
+   "also": [
+    {
+     "n": "Russ's Service Garage",
+     "gai": false,
+     "gpt": 1
+    },
+    {
+     "n": "Coit Auto Care",
+     "gai": false,
+     "gpt": 2
+    },
+    {
+     "n": "Grand Rapids Motorcar",
+     "gai": false,
+     "gpt": 3
+    },
+    {
+     "n": "Auto Centric",
+     "gai": false,
+     "gpt": 5
+    }
+   ],
+   "agree": 1,
+   "nf": 3,
+   "same1": false,
+   "g1": "Russ's Service Garage"
+  },
+  "grand-rapids/dentist": {
+   "src": "map",
+   "rows": [
+    {
+     "n": "Great Lakes Dental Care",
+     "r": 4.8,
+     "cs": "1.6K",
+     "loc": "",
+     "rank": 1,
+     "map": true,
+     "gai": true,
+     "gpt": 0,
+     "new": false
+    },
+    {
+     "n": "NorthPointe Dental & Implant Center",
+     "r": 4.9,
+     "cs": "856",
+     "loc": "",
+     "rank": 2,
+     "map": true,
+     "gai": true,
+     "gpt": 0,
+     "new": true
+    },
+    {
+     "n": "Grand Ridge Family Dentistry",
+     "r": 5.0,
+     "cs": "404",
+     "loc": "",
+     "rank": 3,
+     "map": true,
+     "gai": true,
+     "gpt": 0,
+     "new": false
+    }
+   ],
+   "also": [
+    {
+     "n": "Grand Rapids Family Dentistry",
+     "gai": false,
+     "gpt": 1
+    },
+    {
+     "n": "Brian S. Nylaan D.D.S., P.C.",
+     "gai": false,
+     "gpt": 2
+    },
+    {
+     "n": "Posthumus Family Dentistry",
+     "gai": false,
+     "gpt": 3
+    },
+    {
+     "n": "Precision Family Dental",
+     "gai": false,
+     "gpt": 4
+    },
+    {
+     "n": "Carroll Family and Cosmetic Dentistry",
+     "gai": false,
+     "gpt": 5
+    }
+   ],
+   "agree": 0,
+   "nf": 3,
+   "same1": false,
+   "g1": "Grand Rapids Family Dentistry"
+  },
+  "grand-rapids/restaurant": {
+   "src": "map",
+   "rows": [
+    {
+     "n": "Garden District",
+     "r": 4.7,
+     "cs": "472",
+     "loc": "",
+     "rank": 1,
+     "map": true,
+     "gai": true,
+     "gpt": 0,
+     "new": false
+    },
+    {
+     "n": "The Old Goat",
+     "r": 4.5,
+     "cs": "3.5K",
+     "loc": "",
+     "rank": 2,
+     "map": true,
+     "gai": true,
+     "gpt": 0,
+     "new": false
+    },
+    {
+     "n": "Rose's",
+     "r": 4.6,
+     "cs": "3.3K",
+     "loc": "East Grand Rapids",
+     "rank": 3,
+     "map": true,
+     "gai": true,
+     "gpt": 0,
+     "new": true
+    }
+   ],
+   "also": [
+    {
+     "n": "grove",
+     "gai": false,
+     "gpt": 1
+    },
+    {
+     "n": "Butcher's Union",
+     "gai": false,
+     "gpt": 2
+    },
+    {
+     "n": "MDRD",
+     "gai": false,
+     "gpt": 3
+    },
+    {
+     "n": "The Chop House Grand Rapids",
+     "gai": false,
+     "gpt": 4
+    },
+    {
+     "n": "Leo's Seafood Restaurant & Bar",
+     "gai": false,
+     "gpt": 5
+    }
+   ],
+   "agree": 0,
+   "nf": 3,
+   "same1": false,
+   "g1": "grove"
+  },
+  "grand-rapids/pizza": {
+   "src": "map",
+   "rows": [
+    {
+     "n": "Quarantino's",
+     "r": 4.9,
+     "cs": "825",
+     "loc": "",
+     "rank": 1,
+     "map": true,
+     "gai": true,
+     "gpt": 1,
+     "new": false
+    },
+    {
+     "n": "Licari's Sicilian Pizza Kitchen-No.1",
+     "r": 4.6,
+     "cs": "1.8K",
+     "loc": "",
+     "rank": 2,
+     "map": true,
+     "gai": true,
+     "gpt": 4,
+     "new": false
+    },
+    {
+     "n": "Arcane Pizza",
+     "r": 4.9,
+     "cs": "243",
+     "loc": "",
+     "rank": 3,
+     "map": true,
+     "gai": true,
+     "gpt": 2,
+     "new": false
+    }
+   ],
+   "also": [
+    {
+     "n": "The Mitten Brewing Company",
+     "gai": false,
+     "gpt": 3
+    },
+    {
+     "n": "Martha's Pizza",
+     "gai": false,
+     "gpt": 5
+    }
+   ],
+   "agree": 3,
+   "nf": 3,
+   "same1": true,
+   "g1": "Quarantino's"
+  },
+  "grand-rapids/brewery": {
+   "src": "map",
+   "rows": [
+    {
+     "n": "The Mitten Brewing Company",
+     "r": 4.6,
+     "cs": "1.8K",
+     "loc": "",
+     "rank": 1,
+     "map": true,
+     "gai": true,
+     "gpt": 3,
+     "new": false
+    },
+    {
+     "n": "Archival Brewing",
+     "r": 4.6,
+     "cs": "1.9K",
+     "loc": "Belmont",
+     "rank": 2,
+     "map": true,
+     "gai": true,
+     "gpt": 0,
+     "new": false
+    },
+    {
+     "n": "City Built Brewing Company",
+     "r": 4.6,
+     "cs": "1K",
+     "loc": "",
+     "rank": 3,
+     "map": true,
+     "gai": true,
+     "gpt": 4,
+     "new": true
+    }
+   ],
+   "also": [
+    {
+     "n": "Founders Brewing Co",
+     "gai": false,
+     "gpt": 1
+    },
+    {
+     "n": "Vivant Brewery & Spirits",
+     "gai": false,
+     "gpt": 2
+    },
+    {
+     "n": "Brass Ring Brewing",
+     "gai": false,
+     "gpt": 5
+    }
+   ],
+   "agree": 2,
+   "nf": 3,
+   "same1": false,
+   "g1": "Founders Brewing Co"
+  },
+  "grand-rapids/salon": {
+   "src": "map",
+   "rows": [
+    {
+     "n": "Sul the Studio",
+     "r": 4.9,
+     "cs": "297",
+     "loc": "",
+     "rank": 1,
+     "map": true,
+     "gai": true,
+     "gpt": 4,
+     "new": false
+    },
+    {
+     "n": "Palace Flophouse Salon",
+     "r": 4.9,
+     "cs": "298",
+     "loc": "",
+     "rank": 2,
+     "map": true,
+     "gai": true,
+     "gpt": 5,
+     "new": false
+    },
+    {
+     "n": "Echo Salon Downtown Grand Rapids",
+     "r": 4.8,
+     "cs": "351",
+     "loc": "",
+     "rank": 3,
+     "map": true,
+     "gai": true,
+     "gpt": 0,
+     "new": false
+    }
+   ],
+   "also": [
+    {
+     "n": "Salon Citrene",
+     "gai": false,
+     "gpt": 1
+    },
+    {
+     "n": "Jeffrey Richard Salon",
+     "gai": false,
+     "gpt": 2
+    },
+    {
+     "n": "Cheeky Strut Downtown",
+     "gai": false,
+     "gpt": 3
+    }
+   ],
+   "agree": 2,
+   "nf": 3,
+   "same1": false,
+   "g1": "Salon Citrene"
+  },
+  "grand-rapids/gym": {
+   "src": "map",
+   "rows": [
+    {
+     "n": "The Other Body Shop",
+     "r": 4.9,
+     "cs": "290",
+     "loc": "",
+     "rank": 1,
+     "map": true,
+     "gai": true,
+     "gpt": 1,
+     "new": false
+    },
+    {
+     "n": "GR Strength Underground",
+     "r": 5.0,
+     "cs": "16",
+     "loc": "",
+     "rank": 2,
+     "map": true,
+     "gai": true,
+     "gpt": 0,
+     "new": false
+    },
+    {
+     "n": "Endurance Fitness Center of Kentwood",
+     "r": 4.9,
+     "cs": "460",
+     "loc": "Kentwood",
+     "rank": 3,
+     "map": true,
+     "gai": true,
+     "gpt": 3,
+     "new": false
+    }
+   ],
+   "also": [
+    {
+     "n": "Grand Rapids City Gym",
+     "gai": false,
+     "gpt": 2
+    },
+    {
+     "n": "MVP Metro Club",
+     "gai": false,
+     "gpt": 4
+    },
+    {
+     "n": "Maximus Fitness",
+     "gai": false,
+     "gpt": 5
+    }
+   ],
+   "agree": 2,
+   "nf": 3,
+   "same1": true,
+   "g1": "The Other Body Shop"
+  },
+  "grand-rapids/lawn": {
+   "src": "map",
+   "rows": [
+    {
+     "n": "All Season Lawn Care, Landscape, & Tree Care",
+     "r": 4.9,
+     "cs": "133",
+     "loc": "Comstock Park",
+     "rank": 1,
+     "map": true,
+     "gai": true,
+     "gpt": 2,
+     "new": false
+    },
+    {
+     "n": "Lawn Tech",
+     "r": 4.9,
+     "cs": "250",
+     "loc": "",
+     "rank": 2,
+     "map": true,
+     "gai": true,
+     "gpt": 1,
+     "new": false
+    },
+    {
+     "n": "Fresh Cuts Lawn Care and Landscaping LLC",
+     "r": 4.9,
+     "cs": "117",
+     "loc": "",
+     "rank": 3,
+     "map": true,
+     "gai": false,
+     "gpt": 0,
+     "new": true
+    }
+   ],
+   "also": [
+    {
+     "n": "Perfection Lawn and Pest Control",
+     "gai": false,
+     "gpt": 3
+    },
+    {
+     "n": "Clean Air Lawn Care Grand Rapids",
+     "gai": false,
+     "gpt": 4
+    },
+    {
+     "n": "Green Grass Fertilization & Pest Control",
+     "gai": false,
+     "gpt": 5
+    }
+   ],
+   "agree": 2,
+   "nf": 3,
+   "same1": false,
+   "g1": "Lawn Tech"
+  },
+  "grand-rapids/snow": {
+   "src": "map",
+   "rows": [
+    {
+     "n": "Scotts Snow Plowing LLC",
+     "r": 5.0,
+     "cs": "44",
+     "loc": "",
+     "rank": 1,
+     "map": true,
+     "gai": true,
+     "gpt": 1,
+     "new": false
+    },
+    {
+     "n": "Rockford Snow",
+     "r": 5.0,
+     "cs": "8",
+     "loc": "Rockford",
+     "rank": 2,
+     "map": true,
+     "gai": false,
+     "gpt": 0,
+     "new": false
+    },
+    {
+     "n": "Mr Bill's",
+     "r": 4.9,
+     "cs": "48",
+     "loc": "",
+     "rank": 3,
+     "map": true,
+     "gai": true,
+     "gpt": 5,
+     "new": true
+    }
+   ],
+   "also": [
+    {
+     "n": "MI Lawn and Landscape",
+     "gai": false,
+     "gpt": 2
+    },
+    {
+     "n": "Mark's Professional Tree Service LLC",
+     "gai": false,
+     "gpt": 3
+    },
+    {
+     "n": "Parker's Lawn Maintenance LLC",
+     "gai": false,
+     "gpt": 4
+    }
+   ],
+   "agree": 2,
+   "nf": 3,
+   "same1": true,
+   "g1": "Scotts Snow Plowing LLC"
+  },
+  "holland/plumber": {
+   "src": "map",
+   "rows": [
+    {
+     "n": "Great Lakes Plumbing Services, LLC",
+     "r": 4.9,
+     "cs": "574",
+     "loc": "",
+     "rank": 1,
+     "map": true,
+     "gai": true,
+     "gpt": 0,
+     "new": false
+    },
+    {
+     "n": "Ottagan Plumbing Incorporated",
+     "r": 4.8,
+     "cs": "1.7K",
+     "loc": "",
+     "rank": 2,
+     "map": true,
+     "gai": true,
+     "gpt": 0,
+     "new": false
+    },
+    {
+     "n": "Pipe Monster Plumbing",
+     "r": 5.0,
+     "cs": "272",
+     "loc": "",
+     "rank": 3,
+     "map": true,
+     "gai": true,
+     "gpt": 1,
+     "new": false
+    }
+   ],
+   "also": [
+    {
+     "n": "CL Plumbing Inc",
+     "gai": false,
+     "gpt": 2
+    },
+    {
+     "n": "Vredevoogd Heating & Cooling",
+     "gai": false,
+     "gpt": 3
+    },
+    {
+     "n": "Macatawa Plumbing Inc.",
+     "gai": false,
+     "gpt": 4
+    },
+    {
+     "n": "Essenburg Plumbing",
+     "gai": false,
+     "gpt": 5
+    }
+   ],
+   "agree": 1,
+   "nf": 3,
+   "same1": false,
+   "g1": "Pipe Monster Plumbing"
+  },
+  "holland/hvac": {
+   "src": "map",
+   "rows": [
+    {
+     "n": "Vredevoogd Heating & Cooling",
+     "r": 5.0,
+     "cs": "1.2K",
+     "loc": "",
+     "rank": 1,
+     "map": true,
+     "gai": true,
+     "gpt": 1,
+     "new": false
+    },
+    {
+     "n": "Northern Heating & Cooling",
+     "r": 4.9,
+     "cs": "236",
+     "loc": "",
+     "rank": 2,
+     "map": true,
+     "gai": true,
+     "gpt": 0,
+     "new": false
+    },
+    {
+     "n": "Mast Heating & Cooling",
+     "r": 4.9,
+     "cs": "352",
+     "loc": "Zeeland",
+     "rank": 3,
+     "map": true,
+     "gai": true,
+     "gpt": 0,
+     "new": false
+    }
+   ],
+   "also": [
+    {
+     "n": "Lawrence Heating and Cooling",
+     "gai": false,
+     "gpt": 2
+    },
+    {
+     "n": "Home Heating & Cooling",
+     "gai": false,
+     "gpt": 3
+    },
+    {
+     "n": "ClimateGuys",
+     "gai": false,
+     "gpt": 4
+    },
+    {
+     "n": "Redmon Heating & Cooling",
+     "gai": false,
+     "gpt": 5
+    }
+   ],
+   "agree": 1,
+   "nf": 3,
+   "same1": true,
+   "g1": "Vredevoogd Heating & Cooling"
+  },
+  "holland/roofer": {
+   "src": "map",
+   "rows": [
+    {
+     "n": "Sharp Roofing",
+     "r": 5.0,
+     "cs": "620",
+     "loc": "",
+     "rank": 1,
+     "map": true,
+     "gai": true,
+     "gpt": 1,
+     "new": false
+    },
+    {
+     "n": "Johnson’s Roofing LLC",
+     "r": 5.0,
+     "cs": "119",
+     "loc": "",
+     "rank": 2,
+     "map": true,
+     "gai": true,
+     "gpt": 3,
+     "new": false
+    },
+    {
+     "n": "Above Roofing",
+     "r": 5.0,
+     "cs": "102",
+     "loc": "",
+     "rank": 3,
+     "map": true,
+     "gai": true,
+     "gpt": 2,
+     "new": false
+    }
+   ],
+   "also": [
+    {
+     "n": "Werner Roofing",
+     "gai": false,
+     "gpt": 4
+    },
+    {
+     "n": "Horizon Roofing",
+     "gai": false,
+     "gpt": 5
+    }
+   ],
+   "agree": 3,
+   "nf": 3,
+   "same1": true,
+   "g1": "Sharp Roofing"
+  },
+  "holland/auto": {
+   "src": "map",
+   "rows": [
+    {
+     "n": "Maplewood Auto Inc.",
+     "r": 4.9,
+     "cs": "619",
+     "loc": "",
+     "rank": 1,
+     "map": true,
+     "gai": true,
+     "gpt": 0,
+     "new": false
+    },
+    {
+     "n": "Platinum Auto Repair",
+     "r": 4.9,
+     "cs": "377",
+     "loc": "",
+     "rank": 2,
+     "map": true,
+     "gai": true,
+     "gpt": 0,
+     "new": false
+    },
+    {
+     "n": "D's Auto & Truck Repair",
+     "r": 4.9,
+     "cs": "530",
+     "loc": "",
+     "rank": 3,
+     "map": true,
+     "gai": true,
+     "gpt": 4,
+     "new": false
+    }
+   ],
+   "also": [
+    {
+     "n": "Bussies Blue Star Automotive",
+     "gai": false,
+     "gpt": 1
+    },
+    {
+     "n": "Karfix Holland",
+     "gai": false,
+     "gpt": 2
+    },
+    {
+     "n": "Westside Service - Holland MI Auto Repair Service",
+     "gai": false,
+     "gpt": 3
+    },
+    {
+     "n": "Mike's Mobil Inc",
+     "gai": false,
+     "gpt": 5
+    }
+   ],
+   "agree": 1,
+   "nf": 3,
+   "same1": false,
+   "g1": "Bussies Blue Star Automotive"
+  },
+  "holland/dentist": {
+   "src": "map",
+   "rows": [
+    {
+     "n": "Lakeshore Dentistry & Implant Center",
+     "r": 4.9,
+     "cs": "1.1K",
+     "loc": "",
+     "rank": 1,
+     "map": true,
+     "gai": true,
+     "gpt": 0,
+     "new": false
+    },
+    {
+     "n": "Gordon and Prince Family Dentistry",
+     "r": 4.9,
+     "cs": "916",
+     "loc": "",
+     "rank": 2,
+     "map": true,
+     "gai": true,
+     "gpt": 0,
+     "new": false
+    },
+    {
+     "n": "Huisman Family Dentistry",
+     "r": 4.9,
+     "cs": "421",
+     "loc": "",
+     "rank": 3,
+     "map": true,
+     "gai": true,
+     "gpt": 1,
+     "new": false
+    }
+   ],
+   "also": [
+    {
+     "n": "VanSlambrouck Family Dentistry - Dr Scott VanSlambrouck DDS",
+     "gai": false,
+     "gpt": 2
+    },
+    {
+     "n": "Anderson Family and Cosmetic Dentistry",
+     "gai": false,
+     "gpt": 3
+    },
+    {
+     "n": "Strikwerda & Gardner Family Dentistry",
+     "gai": false,
+     "gpt": 4
+    },
+    {
+     "n": "Macatawa Smiles",
+     "gai": false,
+     "gpt": 5
+    }
+   ],
+   "agree": 1,
+   "nf": 3,
+   "same1": false,
+   "g1": "Huisman Family Dentistry"
+  },
+  "holland/restaurant": {
+   "src": "map",
+   "rows": [
+    {
+     "n": "RESERVOIR",
+     "r": 4.4,
+     "cs": "521",
+     "loc": "",
+     "rank": 1,
+     "map": true,
+     "gai": true,
+     "gpt": 0,
+     "new": false
+    },
+    {
+     "n": "Boatwerks Waterfront Restaurant",
+     "r": 4.4,
+     "cs": "5.2K",
+     "loc": "",
+     "rank": 2,
+     "map": true,
+     "gai": true,
+     "gpt": 5,
+     "new": false
+    },
+    {
+     "n": "Salt & Pepper Savory Grill and Pub",
+     "r": 4.6,
+     "cs": "2.4K",
+     "loc": "",
+     "rank": 3,
+     "map": true,
+     "gai": true,
+     "gpt": 0,
+     "new": true
+    }
+   ],
+   "also": [
+    {
+     "n": "Butch's Dry Dock",
+     "gai": false,
+     "gpt": 1
+    },
+    {
+     "n": "Chop Shop Primehouse",
+     "gai": false,
+     "gpt": 2
+    },
+    {
+     "n": "Seventy-Six",
+     "gai": false,
+     "gpt": 3
+    },
+    {
+     "n": "Crazy Horse Steak House",
+     "gai": false,
+     "gpt": 4
+    }
+   ],
+   "agree": 1,
+   "nf": 3,
+   "same1": false,
+   "g1": "Butch's Dry Dock"
+  },
+  "holland/pizza": {
+   "src": "map",
+   "rows": [
+    {
+     "n": "Doebs Pizzeria & Pasta",
+     "r": 4.8,
+     "cs": "402",
+     "loc": "",
+     "rank": 1,
+     "map": true,
+     "gai": true,
+     "gpt": 1,
+     "new": false
+    },
+    {
+     "n": "Don Petrino’s Pizza",
+     "r": 4.7,
+     "cs": "827",
+     "loc": "",
+     "rank": 2,
+     "map": true,
+     "gai": true,
+     "gpt": 0,
+     "new": false
+    },
+    {
+     "n": "Paolo's Pizza",
+     "r": 4.8,
+     "cs": "97",
+     "loc": "",
+     "rank": 3,
+     "map": true,
+     "gai": true,
+     "gpt": 0,
+     "new": false
+    }
+   ],
+   "also": [
+    {
+     "n": "Crust 54",
+     "gai": false,
+     "gpt": 2
+    },
+    {
+     "n": "Skiles Tavern Inc",
+     "gai": false,
+     "gpt": 3
+    },
+    {
+     "n": "Hops at 84 East",
+     "gai": false,
+     "gpt": 4
+    },
+    {
+     "n": "Sluggo's Pizzeria",
+     "gai": false,
+     "gpt": 5
+    }
+   ],
+   "agree": 1,
+   "nf": 3,
+   "same1": true,
+   "g1": "Doebs Pizzeria & Pasta"
+  },
+  "holland/brewery": {
+   "src": "map",
+   "rows": [
+    {
+     "n": "Big Lake Brewing",
+     "r": 4.6,
+     "cs": "2.1K",
+     "loc": "",
+     "rank": 1,
+     "map": true,
+     "gai": true,
+     "gpt": 2,
+     "new": false
+    },
+    {
+     "n": "New Holland Brewing - Holland Brewpub",
+     "r": 4.5,
+     "cs": "2K",
+     "loc": "",
+     "rank": 2,
+     "map": true,
+     "gai": true,
+     "gpt": 1,
+     "new": false
+    },
+    {
+     "n": "Brewery 4 Two 4",
+     "r": 4.9,
+     "cs": "274",
+     "loc": "",
+     "rank": 3,
+     "map": true,
+     "gai": true,
+     "gpt": 3,
+     "new": false
+    }
+   ],
+   "also": [
+    {
+     "n": "Our Brewing Company",
+     "gai": false,
+     "gpt": 4
+    }
+   ],
+   "agree": 3,
+   "nf": 3,
+   "same1": false,
+   "g1": "New Holland Brewing - Holland Brewpub"
+  },
+  "holland/salon": {
+   "src": "map",
+   "rows": [
+    {
+     "n": "Bombshell Salon & Spa",
+     "r": 4.8,
+     "cs": "785",
+     "loc": "",
+     "rank": 1,
+     "map": true,
+     "gai": true,
+     "gpt": 0,
+     "new": false
+    },
+    {
+     "n": "Bondi Salon",
+     "r": 4.9,
+     "cs": "323",
+     "loc": "",
+     "rank": 2,
+     "map": true,
+     "gai": true,
+     "gpt": 1,
+     "new": false
+    },
+    {
+     "n": "Quinn Vise Hair Design & Co.",
+     "r": 4.9,
+     "cs": "676",
+     "loc": "",
+     "rank": 3,
+     "map": true,
+     "gai": true,
+     "gpt": 3,
+     "new": true
+    }
+   ],
+   "also": [
+    {
+     "n": "Bennu Salon",
+     "gai": false,
+     "gpt": 2
+    },
+    {
+     "n": "Be Still Salon & Day Spa",
+     "gai": false,
+     "gpt": 4
+    },
+    {
+     "n": "Engedi Salon",
+     "gai": false,
+     "gpt": 5
+    }
+   ],
+   "agree": 2,
+   "nf": 3,
+   "same1": false,
+   "g1": "Bondi Salon"
+  },
+  "holland/gym": {
+   "src": "map",
+   "rows": [
+    {
+     "n": "FLEX Fitness Center",
+     "r": 4.9,
+     "cs": "149",
+     "loc": "",
+     "rank": 1,
+     "map": true,
+     "gai": true,
+     "gpt": 1,
+     "new": false
+    },
+    {
+     "n": "Iron Lab Fitness",
+     "r": 4.7,
+     "cs": "138",
+     "loc": "",
+     "rank": 2,
+     "map": true,
+     "gai": true,
+     "gpt": 3,
+     "new": false
+    },
+    {
+     "n": "FITIN24 Gym and Fitness Center of Holland",
+     "r": 4.8,
+     "cs": "300",
+     "loc": "",
+     "rank": 3,
+     "map": true,
+     "gai": true,
+     "gpt": 0,
+     "new": false
+    }
+   ],
+   "also": [
+    {
+     "n": "MVP Athletic Club, Holland",
+     "gai": false,
+     "gpt": 2
+    },
+    {
+     "n": "Planet Fitness",
+     "gai": false,
+     "gpt": 4
+    },
+    {
+     "n": "The Yard Gym Holland",
+     "gai": false,
+     "gpt": 5
+    }
+   ],
+   "agree": 2,
+   "nf": 3,
+   "same1": true,
+   "g1": "FLEX Fitness Center"
+  },
+  "holland/lawn": {
+   "src": "map",
+   "rows": [
+    {
+     "n": "The Grounds Guys of Holland, MI",
+     "r": 5.0,
+     "cs": "49",
+     "loc": "",
+     "rank": 1,
+     "map": true,
+     "gai": true,
+     "gpt": 2,
+     "new": false
+    },
+    {
+     "n": "Hollandia Outdoors",
+     "r": 4.9,
+     "cs": "331",
+     "loc": "",
+     "rank": 2,
+     "map": true,
+     "gai": true,
+     "gpt": 0,
+     "new": false
+    },
+    {
+     "n": "Dale's Mowing Services",
+     "r": 5.0,
+     "cs": "51",
+     "loc": "",
+     "rank": 3,
+     "map": true,
+     "gai": true,
+     "gpt": 1,
+     "new": false
+    }
+   ],
+   "also": [
+    {
+     "n": "Diemer's Property Services LLC",
+     "gai": false,
+     "gpt": 3
+    },
+    {
+     "n": "Excellawn & Landscape Inc",
+     "gai": false,
+     "gpt": 4
+    },
+    {
+     "n": "Holland Lawn, LLC",
+     "gai": false,
+     "gpt": 5
+    }
+   ],
+   "agree": 2,
+   "nf": 3,
+   "same1": false,
+   "g1": "Dale's Mowing Services"
+  },
+  "holland/snow": {
+   "src": "map",
+   "rows": [
+    {
+     "n": "Hollandia Outdoors",
+     "r": 4.9,
+     "cs": "331",
+     "loc": "",
+     "rank": 1,
+     "map": true,
+     "gai": true,
+     "gpt": 0,
+     "new": false
+    },
+    {
+     "n": "The Grounds Guys of Holland, MI",
+     "r": 5.0,
+     "cs": "49",
+     "loc": "",
+     "rank": 2,
+     "map": true,
+     "gai": true,
+     "gpt": 0,
+     "new": false
+    },
+    {
+     "n": "Diemer's Property Services LLC",
+     "r": 5.0,
+     "cs": "45",
+     "loc": "",
+     "rank": 3,
+     "map": true,
+     "gai": true,
+     "gpt": 1,
+     "new": false
+    }
+   ],
+   "also": [
+    {
+     "n": "Dale's Mowing Services",
+     "gai": false,
+     "gpt": 2
+    },
+    {
+     "n": "PRINCE Facility Services",
+     "gai": false,
+     "gpt": 3
+    },
+    {
+     "n": "MSR LLC- Asphalt Services",
+     "gai": false,
+     "gpt": 4
+    },
+    {
+     "n": "Refresh Property Maintenance Services",
+     "gai": false,
+     "gpt": 5
+    }
+   ],
+   "agree": 1,
+   "nf": 3,
+   "same1": false,
+   "g1": "Diemer's Property Services LLC"
+  },
+  "muskegon/plumber": {
+   "src": "map",
+   "rows": [
+    {
+     "n": "Lascko Services LLC - Plumbing, Heating and Cooling Services",
+     "r": 4.9,
+     "cs": "3.1K",
+     "loc": "",
+     "rank": 1,
+     "map": true,
+     "gai": true,
+     "gpt": 1,
+     "new": false
+    },
+    {
+     "n": "Andy’s Plumbing",
+     "r": 4.8,
+     "cs": "29",
+     "loc": "",
+     "rank": 2,
+     "map": true,
+     "gai": true,
+     "gpt": 0,
+     "new": false
+    },
+    {
+     "n": "Barrett Plumbing Inc",
+     "r": 4.9,
+     "cs": "32",
+     "loc": "Fruitport",
+     "rank": 3,
+     "map": true,
+     "gai": true,
+     "gpt": 0,
+     "new": false
+    }
+   ],
+   "also": [
+    {
+     "n": "West Michigan Septic Sewer and Drain",
+     "gai": false,
+     "gpt": 2
+    },
+    {
+     "n": "Ted Douglas & Sons",
+     "gai": false,
+     "gpt": 3
+    },
+    {
+     "n": "Bulldog Sewer & Drain, LLC",
+     "gai": false,
+     "gpt": 4
+    },
+    {
+     "n": "Bret Noordhoff Plumbing Inc.",
+     "gai": false,
+     "gpt": 5
+    }
+   ],
+   "agree": 1,
+   "nf": 3,
+   "same1": true,
+   "g1": "Lascko Services LLC - Plumbing, Heating and Cooling Services"
+  },
+  "muskegon/hvac": {
+   "src": "map",
+   "rows": [
+    {
+     "n": "Lascko Services LLC - Plumbing, Heating and Cooling Services",
+     "r": 4.9,
+     "cs": "3.1K",
+     "loc": "",
+     "rank": 1,
+     "map": true,
+     "gai": true,
+     "gpt": 0,
+     "new": false
+    },
+    {
+     "n": "Vredevoogd Heating & Cooling",
+     "r": 5.0,
+     "cs": "241",
+     "loc": "",
+     "rank": 2,
+     "map": true,
+     "gai": true,
+     "gpt": 1,
+     "new": false
+    },
+    {
+     "n": "Jewett Heating & Cooling LLC",
+     "r": 4.9,
+     "cs": "116",
+     "loc": "",
+     "rank": 3,
+     "map": true,
+     "gai": false,
+     "gpt": 0,
+     "new": false
+    }
+   ],
+   "also": [
+    {
+     "n": "Cobb Family Heating & Cooling, Inc.",
+     "gai": false,
+     "gpt": 2
+    },
+    {
+     "n": "Carmichael Heating & Air Conditioning",
+     "gai": false,
+     "gpt": 3
+    },
+    {
+     "n": "Tmc Mechanical",
+     "gai": false,
+     "gpt": 4
+    },
+    {
+     "n": "Northside Heating Cooling and Refrigeration",
+     "gai": false,
+     "gpt": 5
+    }
+   ],
+   "agree": 1,
+   "nf": 3,
+   "same1": false,
+   "g1": "Vredevoogd Heating & Cooling"
+  },
+  "muskegon/roofer": {
+   "src": "map",
+   "rows": [
+    {
+     "n": "NorthView Roofing Company",
+     "r": 5.0,
+     "cs": "141",
+     "loc": "",
+     "rank": 1,
+     "map": true,
+     "gai": true,
+     "gpt": 1,
+     "new": false
+    },
+    {
+     "n": "Werner Roofing",
+     "r": 4.9,
+     "cs": "851",
+     "loc": "Grand Haven",
+     "rank": 2,
+     "map": true,
+     "gai": true,
+     "gpt": 2,
+     "new": false
+    },
+    {
+     "n": "Shoreline Roofing & Gutters LLC",
+     "r": 4.9,
+     "cs": "86",
+     "loc": "",
+     "rank": 3,
+     "map": true,
+     "gai": true,
+     "gpt": 3,
+     "new": false
+    }
+   ],
+   "also": [
+    {
+     "n": "High Point Roofing & Construction, LLC",
+     "gai": false,
+     "gpt": 4
+    }
+   ],
+   "agree": 3,
+   "nf": 3,
+   "same1": true,
+   "g1": "NorthView Roofing Company"
+  },
+  "muskegon/auto": {
+   "src": "map",
+   "rows": [
+    {
+     "n": "The Garage MKG",
+     "r": 4.8,
+     "cs": "233",
+     "loc": "",
+     "rank": 1,
+     "map": true,
+     "gai": true,
+     "gpt": 2,
+     "new": false
+    },
+    {
+     "n": "24 Karat Automotive",
+     "r": 5.0,
+     "cs": "34",
+     "loc": "",
+     "rank": 2,
+     "map": true,
+     "gai": true,
+     "gpt": 0,
+     "new": false
+    },
+    {
+     "n": "Integrity Auto Repair LLC",
+     "r": 5.0,
+     "cs": "128",
+     "loc": "Twin Lake",
+     "rank": 3,
+     "map": true,
+     "gai": true,
+     "gpt": 0,
+     "new": false
+    }
+   ],
+   "also": [
+    {
+     "n": "Flannery's Service",
+     "gai": false,
+     "gpt": 1
+    },
+    {
+     "n": "Forton Service",
+     "gai": false,
+     "gpt": 3
+    },
+    {
+     "n": "Den & Don's Services",
+     "gai": false,
+     "gpt": 4
+    },
+    {
+     "n": "Gomery's Automotive",
+     "gai": false,
+     "gpt": 5
+    }
+   ],
+   "agree": 1,
+   "nf": 3,
+   "same1": false,
+   "g1": "Flannery's Service"
+  },
+  "muskegon/dentist": {
+   "src": "map",
+   "rows": [
+    {
+     "n": "Laketown Family Dental",
+     "r": 5.0,
+     "cs": "908",
+     "loc": "Norton Shores",
+     "rank": 1,
+     "map": true,
+     "gai": true,
+     "gpt": 0,
+     "new": false
+    },
+    {
+     "n": "Great Lakes Dental Excellence",
+     "r": 4.8,
+     "cs": "1.8K",
+     "loc": "",
+     "rank": 2,
+     "map": true,
+     "gai": true,
+     "gpt": 0,
+     "new": false
+    },
+    {
+     "n": "Infinity Dental Norton Shores",
+     "r": 4.8,
+     "cs": "732",
+     "loc": "",
+     "rank": 3,
+     "map": true,
+     "gai": true,
+     "gpt": 0,
+     "new": true
+    }
+   ],
+   "also": [
+    {
+     "n": "Thielbar Family Dental",
+     "gai": false,
+     "gpt": 1
+    },
+    {
+     "n": "Evanoff Dental",
+     "gai": false,
+     "gpt": 2
+    },
+    {
+     "n": "Fischer Family Dentistry of Norton Shores",
+     "gai": false,
+     "gpt": 3
+    },
+    {
+     "n": "Sanford Susanne M DDS",
+     "gai": false,
+     "gpt": 4
+    },
+    {
+     "n": "Norton Shores Family Dentistry",
+     "gai": false,
+     "gpt": 5
+    }
+   ],
+   "agree": 0,
+   "nf": 3,
+   "same1": false,
+   "g1": "Thielbar Family Dental"
+  },
+  "muskegon/restaurant": {
+   "src": "map",
+   "rows": [
+    {
+     "n": "The Foundry Grill MKG",
+     "r": 4.5,
+     "cs": "47",
+     "loc": "",
+     "rank": 1,
+     "map": true,
+     "gai": true,
+     "gpt": 0,
+     "new": true
+    },
+    {
+     "n": "Hearthstone Bistro",
+     "r": 4.7,
+     "cs": "1.5K",
+     "loc": "",
+     "rank": 2,
+     "map": true,
+     "gai": true,
+     "gpt": 1,
+     "new": false
+    },
+    {
+     "n": "Lumberman's Vault",
+     "r": 4.6,
+     "cs": "61",
+     "loc": "",
+     "rank": 3,
+     "map": true,
+     "gai": true,
+     "gpt": 0,
+     "new": false
+    }
+   ],
+   "also": [
+    {
+     "n": "The Lake House Waterfront Grille",
+     "gai": false,
+     "gpt": 2
+    },
+    {
+     "n": "Capone’s Speakeasy and Restaurant",
+     "gai": false,
+     "gpt": 3
+    },
+    {
+     "n": "The Station Grill",
+     "gai": false,
+     "gpt": 4
+    },
+    {
+     "n": "The Western Reserve",
+     "gai": false,
+     "gpt": 5
+    }
+   ],
+   "agree": 1,
+   "nf": 3,
+   "same1": false,
+   "g1": "Hearthstone Bistro"
+  },
+  "muskegon/pizza": {
+   "src": "map",
+   "rows": [
+    {
+     "n": "Nico's Pizzeria",
+     "r": 4.6,
+     "cs": "77",
+     "loc": "",
+     "rank": 1,
+     "map": true,
+     "gai": true,
+     "gpt": 0,
+     "new": false
+    },
+    {
+     "n": "Lombardo’s Sicilian Pizza",
+     "r": 4.6,
+     "cs": "578",
+     "loc": "",
+     "rank": 2,
+     "map": true,
+     "gai": true,
+     "gpt": 3,
+     "new": true
+    },
+    {
+     "n": "Lakeside Pizza Company",
+     "r": 4.7,
+     "cs": "114",
+     "loc": "",
+     "rank": 3,
+     "map": true,
+     "gai": true,
+     "gpt": 0,
+     "new": false
+    }
+   ],
+   "also": [
+    {
+     "n": "Bernie O's Pizza",
+     "gai": false,
+     "gpt": 1
+    },
+    {
+     "n": "Mr. Scrib's Pizza",
+     "gai": false,
+     "gpt": 2
+    },
+    {
+     "n": "Capone’s Speakeasy and Restaurant",
+     "gai": false,
+     "gpt": 4
+    },
+    {
+     "n": "Third Coast Pizza Co",
+     "gai": false,
+     "gpt": 5
+    }
+   ],
+   "agree": 1,
+   "nf": 3,
+   "same1": false,
+   "g1": "Bernie O's Pizza"
+  },
+  "muskegon/brewery": {
+   "src": "map",
+   "rows": [
+    {
+     "n": "Unruly Brewing Company",
+     "r": 4.5,
+     "cs": "565",
+     "loc": "",
+     "rank": 1,
+     "map": true,
+     "gai": true,
+     "gpt": 2,
+     "new": false
+    },
+    {
+     "n": "The Brewer's Lounge at Pigeon Hill",
+     "r": 4.7,
+     "cs": "558",
+     "loc": "",
+     "rank": 2,
+     "map": true,
+     "gai": true,
+     "gpt": 1,
+     "new": false
+    },
+    {
+     "n": "Rake Beer Project",
+     "r": 4.6,
+     "cs": "186",
+     "loc": "",
+     "rank": 3,
+     "map": true,
+     "gai": true,
+     "gpt": 3,
+     "new": false
+    }
+   ],
+   "also": [],
+   "agree": 3,
+   "nf": 3,
+   "same1": false,
+   "g1": "The Brewer's Lounge at Pigeon Hill"
+  },
+  "muskegon/salon": {
+   "src": "map",
+   "rows": [
+    {
+     "n": "Alchemy Salon by The Barber's Daughter",
+     "r": 4.9,
+     "cs": "264",
+     "loc": "",
+     "rank": 1,
+     "map": true,
+     "gai": true,
+     "gpt": 2,
+     "new": false
+    },
+    {
+     "n": "The Finishing Touch Salon",
+     "r": 4.9,
+     "cs": "289",
+     "loc": "",
+     "rank": 2,
+     "map": true,
+     "gai": true,
+     "gpt": 0,
+     "new": false
+    },
+    {
+     "n": "JW&CO Hair Studio",
+     "r": 4.9,
+     "cs": "186",
+     "loc": "",
+     "rank": 3,
+     "map": true,
+     "gai": true,
+     "gpt": 3,
+     "new": true
+    }
+   ],
+   "also": [
+    {
+     "n": "Rooted Hair Salon",
+     "gai": false,
+     "gpt": 1
+    },
+    {
+     "n": "Salon Gramer",
+     "gai": false,
+     "gpt": 4
+    },
+    {
+     "n": "Dockside Salon & Day Spa",
+     "gai": false,
+     "gpt": 5
+    }
+   ],
+   "agree": 2,
+   "nf": 3,
+   "same1": false,
+   "g1": "Rooted Hair Salon"
+  },
+  "muskegon/gym": {
+   "src": "map",
+   "rows": [
+    {
+     "n": "Grand Iron Gym",
+     "r": 5.0,
+     "cs": "34",
+     "loc": "",
+     "rank": 1,
+     "map": true,
+     "gai": true,
+     "gpt": 1,
+     "new": false
+    },
+    {
+     "n": "Train Muskegon Gym",
+     "r": 5.0,
+     "cs": "37",
+     "loc": "Norton Shores",
+     "rank": 2,
+     "map": true,
+     "gai": true,
+     "gpt": 0,
+     "new": false
+    },
+    {
+     "n": "SportHouse Athletic Center",
+     "r": 4.3,
+     "cs": "281",
+     "loc": "Norton Shores",
+     "rank": 3,
+     "map": true,
+     "gai": true,
+     "gpt": 0,
+     "new": false
+    }
+   ],
+   "also": [
+    {
+     "n": "Neal Fitness Center",
+     "gai": false,
+     "gpt": 2
+    },
+    {
+     "n": "The Rec Room Gym",
+     "gai": false,
+     "gpt": 3
+    },
+    {
+     "n": "Muskegon CrossFit",
+     "gai": false,
+     "gpt": 4
+    },
+    {
+     "n": "Planet Fitness",
+     "gai": false,
+     "gpt": 5
+    }
+   ],
+   "agree": 1,
+   "nf": 3,
+   "same1": true,
+   "g1": "Grand Iron Gym"
+  },
+  "muskegon/lawn": {
+   "src": "map",
+   "rows": [
+    {
+     "n": "Top-Tier outdoor service's llc",
+     "r": 5.0,
+     "cs": "20",
+     "loc": "",
+     "rank": 1,
+     "map": true,
+     "gai": true,
+     "gpt": 1,
+     "new": false
+    },
+    {
+     "n": "Hildman Quality Lawn Care",
+     "r": 5.0,
+     "cs": "29",
+     "loc": "",
+     "rank": 2,
+     "map": true,
+     "gai": true,
+     "gpt": 0,
+     "new": true
+    },
+    {
+     "n": "Cleaner cuts LLC",
+     "r": 4.8,
+     "cs": "36",
+     "loc": "",
+     "rank": 3,
+     "map": true,
+     "gai": true,
+     "gpt": 2,
+     "new": false
+    }
+   ],
+   "also": [
+    {
+     "n": "Affordable Landscape Improvements LLC",
+     "gai": false,
+     "gpt": 3
+    },
+    {
+     "n": "MKM Property Care & snowremoval4you",
+     "gai": false,
+     "gpt": 4
+    },
+    {
+     "n": "Straight Edge Lawn Maintenance,LLC",
+     "gai": false,
+     "gpt": 5
+    }
+   ],
+   "agree": 2,
+   "nf": 3,
+   "same1": true,
+   "g1": "Top-Tier outdoor service's llc"
+  },
+  "muskegon/snow": {
+   "src": "map",
+   "rows": [
+    {
+     "n": "MKM Property Care & snowremoval4you",
+     "r": 5.0,
+     "cs": "20",
+     "loc": "",
+     "rank": 1,
+     "map": true,
+     "gai": true,
+     "gpt": 1,
+     "new": false
+    },
+    {
+     "n": "Top-Tier outdoor service's llc",
+     "r": 5.0,
+     "cs": "20",
+     "loc": "",
+     "rank": 2,
+     "map": true,
+     "gai": true,
+     "gpt": 0,
+     "new": false
+    },
+    {
+     "n": "Weihl SnowPlowing",
+     "r": null,
+     "cs": "0",
+     "loc": "Muskegon Heights",
+     "rank": 3,
+     "map": true,
+     "gai": false,
+     "gpt": 0,
+     "new": true
+    }
+   ],
+   "also": [
+    {
+     "n": "Cleaner cuts LLC",
+     "gai": false,
+     "gpt": 2
+    },
+    {
+     "n": "Straight Edge Lawn Maintenance,LLC",
+     "gai": false,
+     "gpt": 3
+    },
+    {
+     "n": "DLH lawn care & Snow removal",
+     "gai": false,
+     "gpt": 4
+    },
+    {
+     "n": "Preferred Lawn Care & Snowplowing",
+     "gai": false,
+     "gpt": 5
+    }
+   ],
+   "agree": 1,
+   "nf": 3,
+   "same1": true,
+   "g1": "MKM Property Care & snowremoval4you"
+  },
+  "grand-haven/plumber": {
+   "src": "map",
+   "rows": [
+    {
+     "n": "Vredevoogd Heating & Cooling",
+     "r": 5.0,
+     "cs": "872",
+     "loc": "Spring Lake",
+     "rank": 1,
+     "map": true,
+     "gai": false,
+     "gpt": 0,
+     "new": false
+    },
+    {
+     "n": "Frank's Plumbing & Heating",
+     "r": 4.3,
+     "cs": "77",
+     "loc": "",
+     "rank": 2,
+     "map": true,
+     "gai": true,
+     "gpt": 4,
+     "new": false
+    },
+    {
+     "n": "Barrett Plumbing Inc",
+     "r": 4.9,
+     "cs": "32",
+     "loc": "Fruitport",
+     "rank": 3,
+     "map": true,
+     "gai": false,
+     "gpt": 0,
+     "new": false
+    }
+   ],
+   "also": [
+    {
+     "n": "Clint Melcher Plumbing",
+     "gai": false,
+     "gpt": 1
+    },
+    {
+     "n": "Walt Bierman Plumbing LLC",
+     "gai": false,
+     "gpt": 2
+    },
+    {
+     "n": "Pipe Monster Plumbing",
+     "gai": false,
+     "gpt": 3
+    },
+    {
+     "n": "Port Sheldon Plumbing Inc",
+     "gai": false,
+     "gpt": 5
+    }
+   ],
+   "agree": 1,
+   "nf": 3,
+   "same1": false,
+   "g1": "Clint Melcher Plumbing"
+  },
+  "grand-haven/hvac": {
+   "src": "map",
+   "rows": [
+    {
+     "n": "Vredevoogd Heating & Cooling",
+     "r": 5.0,
+     "cs": "872",
+     "loc": "Spring Lake",
+     "rank": 1,
+     "map": true,
+     "gai": true,
+     "gpt": 5,
+     "new": false
+    },
+    {
+     "n": "Westshore Mechanical",
+     "r": 4.8,
+     "cs": "558",
+     "loc": "Spring Lake",
+     "rank": 2,
+     "map": true,
+     "gai": true,
+     "gpt": 0,
+     "new": false
+    },
+    {
+     "n": "French Heating & Cooling Inc.",
+     "r": 4.8,
+     "cs": "79",
+     "loc": "",
+     "rank": 3,
+     "map": true,
+     "gai": true,
+     "gpt": 3,
+     "new": true
+    }
+   ],
+   "also": [
+    {
+     "n": "Glockzin HVAC Inc.",
+     "gai": false,
+     "gpt": 1
+    },
+    {
+     "n": "Wolverine Heating and Cooling, Inc",
+     "gai": false,
+     "gpt": 2
+    },
+    {
+     "n": "Cobb Family Heating & Cooling, Inc.",
+     "gai": false,
+     "gpt": 4
+    }
+   ],
+   "agree": 2,
+   "nf": 3,
+   "same1": false,
+   "g1": "Glockzin HVAC Inc."
+  },
+  "grand-haven/roofer": {
+   "src": "map",
+   "rows": [
+    {
+     "n": "Werner Roofing",
+     "r": 4.9,
+     "cs": "851",
+     "loc": "",
+     "rank": 1,
+     "map": true,
+     "gai": true,
+     "gpt": 1,
+     "new": false
+    },
+    {
+     "n": "Lakeside Roofing Company",
+     "r": 4.9,
+     "cs": "112",
+     "loc": "",
+     "rank": 2,
+     "map": true,
+     "gai": true,
+     "gpt": 2,
+     "new": false
+    },
+    {
+     "n": "Legacy Roofing & Restorations",
+     "r": 5.0,
+     "cs": "50",
+     "loc": "",
+     "rank": 3,
+     "map": true,
+     "gai": true,
+     "gpt": 3,
+     "new": false
+    }
+   ],
+   "also": [
+    {
+     "n": "Dynasty Exteriors - Roofing Company",
+     "gai": false,
+     "gpt": 4
+    }
+   ],
+   "agree": 3,
+   "nf": 3,
+   "same1": true,
+   "g1": "Werner Roofing"
+  },
+  "grand-haven/auto": {
+   "src": "map",
+   "rows": [
+    {
+     "n": "Haven Automotive (Formerly Thompson's Automotive)",
+     "r": 4.9,
+     "cs": "154",
+     "loc": "",
+     "rank": 1,
+     "map": true,
+     "gai": true,
+     "gpt": 0,
+     "new": false
+    },
+    {
+     "n": "Floyd's Tire & Auto Repair",
+     "r": 4.9,
+     "cs": "272",
+     "loc": "",
+     "rank": 2,
+     "map": true,
+     "gai": true,
+     "gpt": 5,
+     "new": false
+    },
+    {
+     "n": "Global Autoworks",
+     "r": 4.8,
+     "cs": "356",
+     "loc": "",
+     "rank": 3,
+     "map": true,
+     "gai": true,
+     "gpt": 1,
+     "new": false
+    }
+   ],
+   "also": [
+    {
+     "n": "Rademaker Auto Repair",
+     "gai": false,
+     "gpt": 2
+    },
+    {
+     "n": "Krohn's Auto Service",
+     "gai": false,
+     "gpt": 3
+    },
+    {
+     "n": "T&J Auto Works",
+     "gai": false,
+     "gpt": 4
+    }
+   ],
+   "agree": 2,
+   "nf": 3,
+   "same1": false,
+   "g1": "Global Autoworks"
+  },
+  "grand-haven/dentist": {
+   "src": "map",
+   "rows": [
+    {
+     "n": "Drs. Mountford and Ruszkowski Family Dentistry",
+     "r": 5.0,
+     "cs": "407",
+     "loc": "",
+     "rank": 1,
+     "map": true,
+     "gai": true,
+     "gpt": 4,
+     "new": false
+    },
+    {
+     "n": "Thornley and Reinhardt DDS",
+     "r": 5.0,
+     "cs": "693",
+     "loc": "",
+     "rank": 2,
+     "map": true,
+     "gai": true,
+     "gpt": 2,
+     "new": false
+    },
+    {
+     "n": "Grand Haven Family Dentistry",
+     "r": 5.0,
+     "cs": "87",
+     "loc": "",
+     "rank": 3,
+     "map": true,
+     "gai": true,
+     "gpt": 1,
+     "new": false
+    }
+   ],
+   "also": [
+    {
+     "n": "David H Swain, DDS Harbortown Dental",
+     "gai": false,
+     "gpt": 3
+    },
+    {
+     "n": "Harbor Lights Dental Care",
+     "gai": false,
+     "gpt": 5
+    }
+   ],
+   "agree": 3,
+   "nf": 3,
+   "same1": false,
+   "g1": "Grand Haven Family Dentistry"
+  },
+  "grand-haven/restaurant": {
+   "src": "map",
+   "rows": [
+    {
+     "n": "The Unicorn Tavern",
+     "r": 4.7,
+     "cs": "1.6K",
+     "loc": "",
+     "rank": 1,
+     "map": true,
+     "gai": true,
+     "gpt": 1,
+     "new": false
+    },
+    {
+     "n": "Snug Harbor",
+     "r": 4.5,
+     "cs": "4.2K",
+     "loc": "",
+     "rank": 2,
+     "map": true,
+     "gai": true,
+     "gpt": 4,
+     "new": false
+    },
+    {
+     "n": "JW's Food & Spirits",
+     "r": 4.6,
+     "cs": "1.3K",
+     "loc": "",
+     "rank": 3,
+     "map": true,
+     "gai": true,
+     "gpt": 3,
+     "new": true
+    }
+   ],
+   "also": [
+    {
+     "n": "1873",
+     "gai": false,
+     "gpt": 2
+    },
+    {
+     "n": "Righteous Cuisine",
+     "gai": false,
+     "gpt": 5
+    }
+   ],
+   "agree": 3,
+   "nf": 3,
+   "same1": true,
+   "g1": "The Unicorn Tavern"
+  },
+  "grand-haven/pizza": {
+   "src": "map",
+   "rows": [
+    {
+     "n": "Lombardo’s 7th Street Pizza",
+     "r": 4.6,
+     "cs": "270",
+     "loc": "",
+     "rank": 1,
+     "map": true,
+     "gai": true,
+     "gpt": 2,
+     "new": false
+    },
+    {
+     "n": "Fricano's Pizza Tavern",
+     "r": 4.5,
+     "cs": "1.4K",
+     "loc": "",
+     "rank": 2,
+     "map": true,
+     "gai": true,
+     "gpt": 1,
+     "new": false
+    },
+    {
+     "n": "The Slice Shoppe",
+     "r": 4.7,
+     "cs": "64",
+     "loc": "",
+     "rank": 3,
+     "map": true,
+     "gai": true,
+     "gpt": 3,
+     "new": false
+    }
+   ],
+   "also": [
+    {
+     "n": "Mr Scrib's Pizza",
+     "gai": false,
+     "gpt": 4
+    },
+    {
+     "n": "Clover Bar",
+     "gai": false,
+     "gpt": 5
+    }
+   ],
+   "agree": 3,
+   "nf": 3,
+   "same1": false,
+   "g1": "Fricano's Pizza Tavern"
+  },
+  "grand-haven/brewery": {
+   "src": "map",
+   "rows": [
+    {
+     "n": "Odd Side Ales",
+     "r": 4.6,
+     "cs": "937",
+     "loc": "",
+     "rank": 1,
+     "map": true,
+     "gai": true,
+     "gpt": 1,
+     "new": false
+    },
+    {
+     "n": "Burzurk Brewing Co.",
+     "r": 4.8,
+     "cs": "209",
+     "loc": "",
+     "rank": 2,
+     "map": true,
+     "gai": true,
+     "gpt": 3,
+     "new": false
+    },
+    {
+     "n": "Off The Chain Brewstillery",
+     "r": 4.9,
+     "cs": "88",
+     "loc": "",
+     "rank": 3,
+     "map": true,
+     "gai": true,
+     "gpt": 0,
+     "new": false
+    }
+   ],
+   "also": [
+    {
+     "n": "Grand Armory Brewing Company",
+     "gai": false,
+     "gpt": 2
+    }
+   ],
+   "agree": 2,
+   "nf": 3,
+   "same1": true,
+   "g1": "Odd Side Ales"
+  },
+  "grand-haven/salon": {
+   "src": "map",
+   "rows": [
+    {
+     "n": "Wild Roots Hair Lounge",
+     "r": 4.9,
+     "cs": "61",
+     "loc": "",
+     "rank": 1,
+     "map": true,
+     "gai": true,
+     "gpt": 3,
+     "new": false
+    },
+    {
+     "n": "Ardor+Grit by Sarah Huff",
+     "r": 4.9,
+     "cs": "237",
+     "loc": "",
+     "rank": 2,
+     "map": true,
+     "gai": true,
+     "gpt": 0,
+     "new": false
+    },
+    {
+     "n": "Acquario Salon | Grand Haven Hair Salon",
+     "r": 4.8,
+     "cs": "98",
+     "loc": "",
+     "rank": 3,
+     "map": true,
+     "gai": true,
+     "gpt": 0,
+     "new": false
+    }
+   ],
+   "also": [
+    {
+     "n": "Glamour By Ginger-Sarah Ritchie",
+     "gai": false,
+     "gpt": 1
+    },
+    {
+     "n": "Urban Bluebird Hair Studio",
+     "gai": false,
+     "gpt": 2
+    },
+    {
+     "n": "J Renee Salon & Spa",
+     "gai": false,
+     "gpt": 4
+    },
+    {
+     "n": "CoLab Hair Salon",
+     "gai": false,
+     "gpt": 5
+    }
+   ],
+   "agree": 1,
+   "nf": 3,
+   "same1": false,
+   "g1": "Glamour By Ginger-Sarah Ritchie"
+  },
+  "grand-haven/gym": {
+   "src": "map",
+   "rows": [
+    {
+     "n": "The Yard Gym Grand Haven",
+     "r": 4.9,
+     "cs": "67",
+     "loc": "",
+     "rank": 1,
+     "map": true,
+     "gai": true,
+     "gpt": 2,
+     "new": false
+    },
+    {
+     "n": "Powerhouse Gym",
+     "r": 4.3,
+     "cs": "53",
+     "loc": "",
+     "rank": 2,
+     "map": true,
+     "gai": true,
+     "gpt": 1,
+     "new": false
+    },
+    {
+     "n": "Grand Iron Gym",
+     "r": 5.0,
+     "cs": "34",
+     "loc": "Muskegon",
+     "rank": 3,
+     "map": true,
+     "gai": true,
+     "gpt": 0,
+     "new": false
+    }
+   ],
+   "also": [
+    {
+     "n": "Planet Fitness",
+     "gai": false,
+     "gpt": 3
+    },
+    {
+     "n": "321 Wellness – Mishigami CrossFit",
+     "gai": false,
+     "gpt": 4
+    },
+    {
+     "n": "Tri-Cities Family YMCA",
+     "gai": false,
+     "gpt": 5
+    }
+   ],
+   "agree": 2,
+   "nf": 3,
+   "same1": false,
+   "g1": "Powerhouse Gym"
+  },
+  "grand-haven/lawn": {
+   "src": "map",
+   "rows": [
+    {
+     "n": "5 Star Landscaping SL LLC",
+     "r": 4.9,
+     "cs": "58",
+     "loc": "",
+     "rank": 1,
+     "map": true,
+     "gai": true,
+     "gpt": 0,
+     "new": false
+    },
+    {
+     "n": "Groot Lawn Care",
+     "r": 5.0,
+     "cs": "50",
+     "loc": "Allendale",
+     "rank": 2,
+     "map": true,
+     "gai": true,
+     "gpt": 0,
+     "new": false
+    },
+    {
+     "n": "TJ's Lawn Service",
+     "r": 5.0,
+     "cs": "3",
+     "loc": "",
+     "rank": 3,
+     "map": true,
+     "gai": true,
+     "gpt": 5,
+     "new": false
+    }
+   ],
+   "also": [
+    {
+     "n": "Jakes Outdoor Services",
+     "gai": false,
+     "gpt": 1
+    },
+    {
+     "n": "West Michigan Ground's Services",
+     "gai": false,
+     "gpt": 2
+    },
+    {
+     "n": "Platinum Lawn Care",
+     "gai": false,
+     "gpt": 3
+    },
+    {
+     "n": "TruGreen Lawn Care",
+     "gai": false,
+     "gpt": 4
+    }
+   ],
+   "agree": 1,
+   "nf": 3,
+   "same1": false,
+   "g1": "Jakes Outdoor Services"
+  },
+  "grand-haven/snow": {
+   "src": "map",
+   "rows": [
+    {
+     "n": "Parker's Lawn Maintenance LLC",
+     "r": 5.0,
+     "cs": "40",
+     "loc": "",
+     "rank": 1,
+     "map": true,
+     "gai": false,
+     "gpt": 0,
+     "new": true
+    },
+    {
+     "n": "Royalty Lawn and Snow",
+     "r": 4.8,
+     "cs": "33",
+     "loc": "Allendale",
+     "rank": 2,
+     "map": true,
+     "gai": false,
+     "gpt": 0,
+     "new": true
+    },
+    {
+     "n": "5 Star Landscaping SL LLC",
+     "r": 4.9,
+     "cs": "58",
+     "loc": "",
+     "rank": 3,
+     "map": true,
+     "gai": true,
+     "gpt": 1,
+     "new": false
+    }
+   ],
+   "also": [
+    {
+     "n": "Mike Rose Landscape & Irrigation",
+     "gai": false,
+     "gpt": 2
+    },
+    {
+     "n": "West Michigan Ground's Services",
+     "gai": false,
+     "gpt": 3
+    },
+    {
+     "n": "Platinum Lawn Care",
+     "gai": false,
+     "gpt": 4
+    },
+    {
+     "n": "Preferred Lawn Care & Snowplowing",
+     "gai": false,
+     "gpt": 5
+    }
+   ],
+   "agree": 1,
+   "nf": 3,
+   "same1": false,
+   "g1": "5 Star Landscaping SL LLC"
+  },
+  "rockford/plumber": {
+   "src": "map",
+   "rows": [
+    {
+     "n": "Kellermeier Plumbing Inc",
+     "r": 4.8,
+     "cs": "311",
+     "loc": "",
+     "rank": 1,
+     "map": true,
+     "gai": true,
+     "gpt": 2,
+     "new": false
+    },
+    {
+     "n": "Eyk Plumbing - Rockford",
+     "r": 4.9,
+     "cs": "89",
+     "loc": "",
+     "rank": 2,
+     "map": true,
+     "gai": true,
+     "gpt": 1,
+     "new": false
+    },
+    {
+     "n": "Steele and Sons Plumbing Inc.",
+     "r": 5.0,
+     "cs": "20",
+     "loc": "",
+     "rank": 3,
+     "map": true,
+     "gai": true,
+     "gpt": 5,
+     "new": true
+    }
+   ],
+   "also": [
+    {
+     "n": "Blakeslee & Son Inc.",
+     "gai": false,
+     "gpt": 3
+    },
+    {
+     "n": "Bergsma Plumbing LLC",
+     "gai": false,
+     "gpt": 4
+    }
+   ],
+   "agree": 3,
+   "nf": 3,
+   "same1": false,
+   "g1": "Eyk Plumbing - Rockford"
+  },
+  "rockford/hvac": {
+   "src": "map",
+   "rows": [
+    {
+     "n": "Kellermeier Heating & Cooling",
+     "r": 5.0,
+     "cs": "137",
+     "loc": "",
+     "rank": 1,
+     "map": true,
+     "gai": true,
+     "gpt": 0,
+     "new": false
+    },
+    {
+     "n": "Blakeslee & Son Inc.",
+     "r": 4.8,
+     "cs": "608",
+     "loc": "",
+     "rank": 2,
+     "map": true,
+     "gai": true,
+     "gpt": 3,
+     "new": false
+    },
+    {
+     "n": "Simple Heating and Air",
+     "r": 5.0,
+     "cs": "758",
+     "loc": "Belmont",
+     "rank": 3,
+     "map": true,
+     "gai": true,
+     "gpt": 1,
+     "new": false
+    }
+   ],
+   "also": [
+    {
+     "n": "Remmelts Mechanical",
+     "gai": false,
+     "gpt": 2
+    },
+    {
+     "n": "Mark of the Z Heating & Boilers",
+     "gai": false,
+     "gpt": 4
+    }
+   ],
+   "agree": 2,
+   "nf": 3,
+   "same1": false,
+   "g1": "Simple Heating and Air"
+  },
+  "rockford/roofer": {
+   "src": "ai",
+   "rows": [
+    {
+     "n": "Above Roofing",
+     "r": null,
+     "cs": "",
+     "loc": "",
+     "rank": 1,
+     "map": false,
+     "gai": true,
+     "gpt": 4
+    },
+    {
+     "n": "Monson Construction Roofing & Exteriors",
+     "r": null,
+     "cs": "",
+     "loc": "",
+     "rank": 2,
+     "map": false,
+     "gai": true,
+     "gpt": 1
+    },
+    {
+     "n": "Melvin Belk Roofing",
+     "r": null,
+     "cs": "",
+     "loc": "",
+     "rank": 3,
+     "map": false,
+     "gai": true,
+     "gpt": 0
+    }
+   ],
+   "also": [
+    {
+     "n": "Jobson Roofing",
+     "gai": false,
+     "gpt": 2
+    },
+    {
+     "n": "Mitten Exteriors",
+     "gai": false,
+     "gpt": 3
+    },
+    {
+     "n": "Smart Roofing Systems, Inc.",
+     "gai": true,
+     "gpt": 5
+    }
+   ],
+   "agree": 2,
+   "nf": 3,
+   "same1": false,
+   "g1": "Monson Construction Roofing & Exteriors"
+  },
+  "rockford/auto": {
+   "src": "map",
+   "rows": [
+    {
+     "n": "Northland Automotive Rockford",
+     "r": 4.8,
+     "cs": "329",
+     "loc": "",
+     "rank": 1,
+     "map": true,
+     "gai": true,
+     "gpt": 0,
+     "new": false
+    },
+    {
+     "n": "Bronk's Certified Auto Repair",
+     "r": 4.8,
+     "cs": "261",
+     "loc": "",
+     "rank": 2,
+     "map": true,
+     "gai": true,
+     "gpt": 3,
+     "new": false
+    },
+    {
+     "n": "River Valley Auto",
+     "r": 4.7,
+     "cs": "100",
+     "loc": "",
+     "rank": 3,
+     "map": true,
+     "gai": true,
+     "gpt": 0,
+     "new": false
+    }
+   ],
+   "also": [
+    {
+     "n": "Lakeside Car Company",
+     "gai": false,
+     "gpt": 1
+    },
+    {
+     "n": "Car Care Unlimited Inc.",
+     "gai": false,
+     "gpt": 2
+    },
+    {
+     "n": "Arnolds Garage LLC",
+     "gai": false,
+     "gpt": 4
+    },
+    {
+     "n": "Burke Foreign Auto Repair",
+     "gai": false,
+     "gpt": 5
+    }
+   ],
+   "agree": 1,
+   "nf": 3,
+   "same1": false,
+   "g1": "Lakeside Car Company"
+  },
+  "rockford/dentist": {
+   "src": "map",
+   "rows": [
+    {
+     "n": "85 West Dental",
+     "r": 4.9,
+     "cs": "256",
+     "loc": "",
+     "rank": 1,
+     "map": true,
+     "gai": true,
+     "gpt": 2,
+     "new": false
+    },
+    {
+     "n": "Cannon Family Dentistry",
+     "r": 5.0,
+     "cs": "413",
+     "loc": "",
+     "rank": 2,
+     "map": true,
+     "gai": true,
+     "gpt": 1,
+     "new": true
+    },
+    {
+     "n": "Rockford Downtown Dental",
+     "r": 4.9,
+     "cs": "223",
+     "loc": "",
+     "rank": 3,
+     "map": true,
+     "gai": true,
+     "gpt": 0,
+     "new": false
+    }
+   ],
+   "also": [
+    {
+     "n": "Monette Dentistry",
+     "gai": false,
+     "gpt": 3
+    },
+    {
+     "n": "Rogue River Family Dental: Chas Jensen, DDS",
+     "gai": false,
+     "gpt": 4
+    },
+    {
+     "n": "Condit Family Dentistry",
+     "gai": false,
+     "gpt": 5
+    }
+   ],
+   "agree": 2,
+   "nf": 3,
+   "same1": false,
+   "g1": "Cannon Family Dentistry"
+  },
+  "rockford/restaurant": {
+   "src": "map",
+   "rows": [
+    {
+     "n": "The Old Mill - Beer City Bread Co.",
+     "r": 4.3,
+     "cs": "153",
+     "loc": "",
+     "rank": 1,
+     "map": true,
+     "gai": true,
+     "gpt": 0,
+     "new": false
+    },
+    {
+     "n": "Char + Barrel",
+     "r": 4.3,
+     "cs": "97",
+     "loc": "",
+     "rank": 2,
+     "map": true,
+     "gai": true,
+     "gpt": 3,
+     "new": false
+    },
+    {
+     "n": "The Toasted Pickle Rockford",
+     "r": 4.3,
+     "cs": "696",
+     "loc": "",
+     "rank": 3,
+     "map": true,
+     "gai": true,
+     "gpt": 5,
+     "new": true
+    }
+   ],
+   "also": [
+    {
+     "n": "Grill One Eleven",
+     "gai": false,
+     "gpt": 1
+    },
+    {
+     "n": "F'n K Tacos",
+     "gai": false,
+     "gpt": 2
+    },
+    {
+     "n": "Bridge Street Burger Shack",
+     "gai": false,
+     "gpt": 4
+    }
+   ],
+   "agree": 2,
+   "nf": 3,
+   "same1": false,
+   "g1": "Grill One Eleven"
+  },
+  "rockford/pizza": {
+   "src": "map",
+   "rows": [
+    {
+     "n": "Marinades Pizza Bistro",
+     "r": 4.7,
+     "cs": "321",
+     "loc": "",
+     "rank": 1,
+     "map": true,
+     "gai": true,
+     "gpt": 2,
+     "new": false
+    },
+    {
+     "n": "Fatzo's Pizza",
+     "r": 4.6,
+     "cs": "533",
+     "loc": "",
+     "rank": 2,
+     "map": true,
+     "gai": true,
+     "gpt": 3,
+     "new": false
+    },
+    {
+     "n": "Flo's Wood Fired Pizzeria",
+     "r": 4.5,
+     "cs": "1K",
+     "loc": "",
+     "rank": 3,
+     "map": true,
+     "gai": true,
+     "gpt": 5,
+     "new": true
+    }
+   ],
+   "also": [
+    {
+     "n": "Momma's Boy",
+     "gai": false,
+     "gpt": 1
+    },
+    {
+     "n": "Pizzeria Grande",
+     "gai": false,
+     "gpt": 4
+    }
+   ],
+   "agree": 3,
+   "nf": 3,
+   "same1": false,
+   "g1": "Momma's Boy"
+  },
+  "rockford/brewery": {
+   "src": "ai",
+   "rows": [
+    {
+     "n": "Third Nature Brewing Company",
+     "r": 4.5,
+     "cs": "898",
+     "loc": "",
+     "rank": 1,
+     "map": false,
+     "gai": true,
+     "gpt": 1
+    },
+    {
+     "n": "Rockford Brewing Company",
+     "r": 4.4,
+     "cs": "976",
+     "loc": "",
+     "rank": 2,
+     "map": false,
+     "gai": true,
+     "gpt": 2
+    }
+   ],
+   "also": [],
+   "agree": 2,
+   "nf": 2,
+   "same1": true,
+   "g1": "Third Nature Brewing Company"
+  },
+  "rockford/salon": {
+   "src": "map",
+   "rows": [
+    {
+     "n": "Meraki Salon",
+     "r": 4.7,
+     "cs": "237",
+     "loc": "",
+     "rank": 1,
+     "map": true,
+     "gai": true,
+     "gpt": 1,
+     "new": false
+    },
+    {
+     "n": "Xscape Salon",
+     "r": 4.7,
+     "cs": "91",
+     "loc": "",
+     "rank": 2,
+     "map": true,
+     "gai": true,
+     "gpt": 0,
+     "new": false
+    },
+    {
+     "n": "Independent Stylist Erin (formerly Studio E Salon & Spa)",
+     "r": 4.8,
+     "cs": "43",
+     "loc": "",
+     "rank": 3,
+     "map": true,
+     "gai": true,
+     "gpt": 0,
+     "new": true
+    }
+   ],
+   "also": [
+    {
+     "n": "Hair Expressions",
+     "gai": false,
+     "gpt": 2
+    },
+    {
+     "n": "Studioluxe Salon",
+     "gai": false,
+     "gpt": 3
+    },
+    {
+     "n": "A. Jones Salon Studio",
+     "gai": false,
+     "gpt": 4
+    },
+    {
+     "n": "Salon Vibe",
+     "gai": false,
+     "gpt": 5
+    }
+   ],
+   "agree": 1,
+   "nf": 3,
+   "same1": true,
+   "g1": "Meraki Salon"
+  },
+  "rockford/gym": {
+   "src": "map",
+   "rows": [
+    {
+     "n": "MVP Athletic Club, Rockford",
+     "r": 4.4,
+     "cs": "463",
+     "loc": "",
+     "rank": 1,
+     "map": true,
+     "gai": true,
+     "gpt": 1,
+     "new": false
+    },
+    {
+     "n": "RockFit Fitness Center",
+     "r": 4.5,
+     "cs": "49",
+     "loc": "",
+     "rank": 2,
+     "map": true,
+     "gai": true,
+     "gpt": 5,
+     "new": false
+    },
+    {
+     "n": "The Gym Grand Rapids",
+     "r": 4.7,
+     "cs": "43",
+     "loc": "",
+     "rank": 3,
+     "map": true,
+     "gai": true,
+     "gpt": 2,
+     "new": true
+    }
+   ],
+   "also": [
+    {
+     "n": "Fresh Start Fitness",
+     "gai": false,
+     "gpt": 3
+    },
+    {
+     "n": "Top Notch Studio",
+     "gai": false,
+     "gpt": 4
+    }
+   ],
+   "agree": 3,
+   "nf": 3,
+   "same1": true,
+   "g1": "MVP Athletic Club, Rockford"
+  },
+  "rockford/lawn": {
+   "src": "map",
+   "rows": [
+    {
+     "n": "The Grounds Guys of Rockford, MI",
+     "r": 4.9,
+     "cs": "34",
+     "loc": "",
+     "rank": 1,
+     "map": true,
+     "gai": true,
+     "gpt": 1,
+     "new": false
+    },
+    {
+     "n": "Ideal Lawn & Landscape",
+     "r": 5.0,
+     "cs": "9",
+     "loc": "",
+     "rank": 2,
+     "map": true,
+     "gai": true,
+     "gpt": 4,
+     "new": false
+    },
+    {
+     "n": "Overtime Lawncare",
+     "r": 5.0,
+     "cs": "37",
+     "loc": "Belmont",
+     "rank": 3,
+     "map": true,
+     "gai": true,
+     "gpt": 0,
+     "new": true
+    }
+   ],
+   "also": [
+    {
+     "n": "Lawn Tech",
+     "gai": false,
+     "gpt": 2
+    },
+    {
+     "n": "All Season Lawn Care, Landscape, & Tree Care",
+     "gai": false,
+     "gpt": 3
+    },
+    {
+     "n": "Perfection Lawn and Pest Control",
+     "gai": false,
+     "gpt": 5
+    }
+   ],
+   "agree": 2,
+   "nf": 3,
+   "same1": true,
+   "g1": "The Grounds Guys of Rockford, MI"
+  },
+  "rockford/snow": {
+   "src": "ai",
+   "rows": [
+    {
+     "n": "Schutte Lawn & Snow LLC",
+     "r": null,
+     "cs": "",
+     "loc": "",
+     "rank": 1,
+     "map": false,
+     "gai": true,
+     "gpt": 3
+    },
+    {
+     "n": "Rockford Snow",
+     "r": null,
+     "cs": "",
+     "loc": "",
+     "rank": 2,
+     "map": false,
+     "gai": true,
+     "gpt": 2
+    },
+    {
+     "n": "O'Dowd Lawncare & Snowplowing",
+     "r": null,
+     "cs": "",
+     "loc": "",
+     "rank": 3,
+     "map": false,
+     "gai": true,
+     "gpt": 5
+    }
+   ],
+   "also": [
+    {
+     "n": "The Grounds Guys of Rockford, MI",
+     "gai": true,
+     "gpt": 1
+    },
+    {
+     "n": "Ideal Lawn & Landscape",
+     "gai": false,
+     "gpt": 4
+    },
+    {
+     "n": "Scotts Snow Plowing LLC",
+     "gai": true,
+     "gpt": 0
+    }
+   ],
+   "agree": 3,
+   "nf": 3,
+   "same1": false,
+   "g1": "The Grounds Guys of Rockford, MI"
+  },
+  "sparta/plumber": {
+   "src": "map",
+   "rows": [
+    {
+     "n": "Mr B's Plumbing LLC",
+     "r": 4.8,
+     "cs": "18",
+     "loc": "",
+     "rank": 1,
+     "map": true,
+     "gai": true,
+     "gpt": 1
+    },
+    {
+     "n": "A&B Mechanical Contractors, Inc.",
+     "r": 4.9,
+     "cs": "147",
+     "loc": "",
+     "rank": 2,
+     "map": true,
+     "gai": true,
+     "gpt": 2
+    }
+   ],
+   "also": [
+    {
+     "n": "Kellermeier Plumbing Inc",
+     "gai": false,
+     "gpt": 3
+    },
+    {
+     "n": "Bergsma Plumbing LLC",
+     "gai": false,
+     "gpt": 4
+    }
+   ],
+   "agree": 2,
+   "nf": 2,
+   "same1": true,
+   "g1": "Mr B's Plumbing LLC"
+  },
+  "sparta/hvac": {
+   "src": "map",
+   "rows": [
+    {
+     "n": "Pure Comfort Heating and Cooling, LLC",
+     "r": 5.0,
+     "cs": "44",
+     "loc": "",
+     "rank": 1,
+     "map": true,
+     "gai": true,
+     "gpt": 1,
+     "new": false
+    },
+    {
+     "n": "Russo Heating & Cooling, LLC",
+     "r": 5.0,
+     "cs": "16",
+     "loc": "",
+     "rank": 2,
+     "map": true,
+     "gai": true,
+     "gpt": 0,
+     "new": false
+    },
+    {
+     "n": "A&B Mechanical Contractors, Inc.",
+     "r": 4.9,
+     "cs": "147",
+     "loc": "",
+     "rank": 3,
+     "map": true,
+     "gai": true,
+     "gpt": 2,
+     "new": false
+    }
+   ],
+   "also": [
+    {
+     "n": "Customer Comfort Heating and Cooling",
+     "gai": false,
+     "gpt": 3
+    },
+    {
+     "n": "Ridgeline Mechanical LLC",
+     "gai": false,
+     "gpt": 4
+    },
+    {
+     "n": "Frost Guard",
+     "gai": false,
+     "gpt": 5
+    }
+   ],
+   "agree": 2,
+   "nf": 3,
+   "same1": true,
+   "g1": "Pure Comfort Heating and Cooling, LLC"
+  },
+  "sparta/roofer": {
+   "src": "map",
+   "rows": [
+    {
+     "n": "Imkamp Builders Roofing & Contracting Inc.",
+     "r": 4.9,
+     "cs": "31",
+     "loc": "",
+     "rank": 1,
+     "map": true,
+     "gai": true,
+     "gpt": 1,
+     "new": false
+    },
+    {
+     "n": "Imkamp builders",
+     "r": 5.0,
+     "cs": "5",
+     "loc": "",
+     "rank": 2,
+     "map": true,
+     "gai": true,
+     "gpt": 0,
+     "new": false
+    },
+    {
+     "n": "C & I Building Maintenance, Inc.",
+     "r": 5.0,
+     "cs": "6",
+     "loc": "",
+     "rank": 3,
+     "map": true,
+     "gai": true,
+     "gpt": 0,
+     "new": false
+    }
+   ],
+   "also": [
+    {
+     "n": "Legacy Roofing & Restorations",
+     "gai": false,
+     "gpt": 2
+    },
+    {
+     "n": "Mitten Exteriors",
+     "gai": false,
+     "gpt": 3
+    },
+    {
+     "n": "Garbarino Roofing",
+     "gai": false,
+     "gpt": 4
+    },
+    {
+     "n": "Stellar Roofing Company",
+     "gai": false,
+     "gpt": 5
+    }
+   ],
+   "agree": 1,
+   "nf": 3,
+   "same1": true,
+   "g1": "Imkamp Builders Roofing & Contracting Inc."
+  },
+  "sparta/auto": {
+   "src": "map",
+   "rows": [
+    {
+     "n": "Alpine Auto Care LLC",
+     "r": 4.9,
+     "cs": "365",
+     "loc": "",
+     "rank": 1,
+     "map": true,
+     "gai": true,
+     "gpt": 1,
+     "new": false
+    },
+    {
+     "n": "Maxim Auto Repair, Inc",
+     "r": 4.8,
+     "cs": "124",
+     "loc": "",
+     "rank": 2,
+     "map": true,
+     "gai": true,
+     "gpt": 2,
+     "new": false
+    },
+    {
+     "n": "Auto Care Excellence",
+     "r": 4.7,
+     "cs": "182",
+     "loc": "",
+     "rank": 3,
+     "map": true,
+     "gai": true,
+     "gpt": 3,
+     "new": false
+    }
+   ],
+   "also": [
+    {
+     "n": "Sparta Tire & Automotive",
+     "gai": false,
+     "gpt": 4
+    },
+    {
+     "n": "Armock Maintenance and Repairs",
+     "gai": false,
+     "gpt": 5
+    }
+   ],
+   "agree": 3,
+   "nf": 3,
+   "same1": true,
+   "g1": "Alpine Auto Care LLC"
+  },
+  "sparta/dentist": {
+   "src": "map",
+   "rows": [
+    {
+     "n": "Sparta Dental Care",
+     "r": 4.9,
+     "cs": "409",
+     "loc": "",
+     "rank": 1,
+     "map": true,
+     "gai": true,
+     "gpt": 2,
+     "new": false
+    },
+    {
+     "n": "Knowlton & Masson Dentistry",
+     "r": 4.9,
+     "cs": "118",
+     "loc": "",
+     "rank": 2,
+     "map": true,
+     "gai": true,
+     "gpt": 1,
+     "new": false
+    },
+    {
+     "n": "Sparta Family Dentistry",
+     "r": 4.8,
+     "cs": "29",
+     "loc": "",
+     "rank": 3,
+     "map": true,
+     "gai": true,
+     "gpt": 3,
+     "new": false
+    }
+   ],
+   "also": [],
+   "agree": 3,
+   "nf": 3,
+   "same1": false,
+   "g1": "Knowlton & Masson Dentistry"
+  },
+  "sparta/restaurant": {
+   "src": "map",
+   "rows": [
+    {
+     "n": "Brick Haus Brews",
+     "r": 4.2,
+     "cs": "481",
+     "loc": "",
+     "rank": 1,
+     "map": true,
+     "gai": true,
+     "gpt": 0,
+     "new": false
+    },
+    {
+     "n": "Downtown Trini's and Margarita Joe’s",
+     "r": 4.6,
+     "cs": "2.4K",
+     "loc": "",
+     "rank": 2,
+     "map": true,
+     "gai": true,
+     "gpt": 1,
+     "new": true
+    },
+    {
+     "n": "Angela's Italian Restaurant",
+     "r": 4.4,
+     "cs": "611",
+     "loc": "",
+     "rank": 3,
+     "map": true,
+     "gai": true,
+     "gpt": 0,
+     "new": true
+    }
+   ],
+   "also": [
+    {
+     "n": "Wing World of Sparta",
+     "gai": false,
+     "gpt": 2
+    },
+    {
+     "n": "Pizzeria Maria",
+     "gai": false,
+     "gpt": 3
+    },
+    {
+     "n": "Rositas Taqueria",
+     "gai": false,
+     "gpt": 4
+    },
+    {
+     "n": "Maxine's Family Restaurant",
+     "gai": false,
+     "gpt": 5
+    }
+   ],
+   "agree": 1,
+   "nf": 3,
+   "same1": false,
+   "g1": "Downtown Trini's and Margarita Joe’s"
+  },
+  "sparta/pizza": {
+   "src": "map",
+   "rows": [
+    {
+     "n": "Pizzeria Maria",
+     "r": 4.8,
+     "cs": "575",
+     "loc": "",
+     "rank": 1,
+     "map": true,
+     "gai": true,
+     "gpt": 1,
+     "new": false
+    },
+    {
+     "n": "Palermo Pizza Sparta",
+     "r": 4.3,
+     "cs": "70",
+     "loc": "",
+     "rank": 2,
+     "map": true,
+     "gai": true,
+     "gpt": 3,
+     "new": false
+    },
+    {
+     "n": "Angela's Italian Restaurant",
+     "r": 4.4,
+     "cs": "611",
+     "loc": "",
+     "rank": 3,
+     "map": true,
+     "gai": true,
+     "gpt": 2,
+     "new": true
+    }
+   ],
+   "also": [],
+   "agree": 3,
+   "nf": 3,
+   "same1": true,
+   "g1": "Pizzeria Maria"
+  },
+  "sparta/brewery": {
+   "src": "ai",
+   "rows": [
+    {
+     "n": "Brick Haus Brews",
+     "r": 4.2,
+     "cs": "481",
+     "loc": "",
+     "rank": 1,
+     "map": false,
+     "gai": true,
+     "gpt": 1
+    },
+    {
+     "n": "Archival Brewing",
+     "r": 4.6,
+     "cs": "1.9K",
+     "loc": "",
+     "rank": 2,
+     "map": false,
+     "gai": true,
+     "gpt": 0
+    },
+    {
+     "n": "Cedar Springs Brewing Company",
+     "r": 4.6,
+     "cs": "1.3K",
+     "loc": "",
+     "rank": 3,
+     "map": false,
+     "gai": true,
+     "gpt": 2
+    }
+   ],
+   "also": [
+    {
+     "n": "Perrin Brewing Company",
+     "gai": false,
+     "gpt": 3
+    },
+    {
+     "n": "Third Nature Brewing Company",
+     "gai": true,
+     "gpt": 4
+    }
+   ],
+   "agree": 2,
+   "nf": 3,
+   "same1": true,
+   "g1": "Brick Haus Brews"
+  },
+  "sparta/salon": {
+   "src": "map",
+   "rows": [
+    {
+     "n": "Fifteen East Style Studio",
+     "r": 4.8,
+     "cs": "65",
+     "loc": "",
+     "rank": 1,
+     "map": true,
+     "gai": true,
+     "gpt": 3,
+     "new": false
+    },
+    {
+     "n": "Split Ends Inc.",
+     "r": 4.8,
+     "cs": "120",
+     "loc": "",
+     "rank": 2,
+     "map": true,
+     "gai": true,
+     "gpt": 5,
+     "new": true
+    },
+    {
+     "n": "Sunrise Salon",
+     "r": 5.0,
+     "cs": "20",
+     "loc": "",
+     "rank": 3,
+     "map": true,
+     "gai": true,
+     "gpt": 1,
+     "new": false
+    }
+   ],
+   "also": [
+    {
+     "n": "Shear Touch",
+     "gai": false,
+     "gpt": 2
+    },
+    {
+     "n": "Pro Styles Family Hair Care",
+     "gai": false,
+     "gpt": 4
+    }
+   ],
+   "agree": 3,
+   "nf": 3,
+   "same1": false,
+   "g1": "Sunrise Salon"
+  },
+  "sparta/gym": {
+   "src": "ai",
+   "rows": [
+    {
+     "n": "Family Fitness Sparta",
+     "r": null,
+     "cs": "",
+     "loc": "",
+     "rank": 1,
+     "map": false,
+     "gai": true,
+     "gpt": 1
+    }
+   ],
+   "also": [
+    {
+     "n": "The Gym Grand Rapids",
+     "gai": false,
+     "gpt": 2
+    },
+    {
+     "n": "Fresh Start Fitness",
+     "gai": false,
+     "gpt": 3
+    }
+   ],
+   "agree": 1,
+   "nf": 1,
+   "same1": true,
+   "g1": "Family Fitness Sparta"
+  },
+  "sparta/lawn": {
+   "src": "map",
+   "rows": [
+    {
+     "n": "Better Than Before LawnCare & Landscaping",
+     "r": 5.0,
+     "cs": "14",
+     "loc": "",
+     "rank": 1,
+     "map": true,
+     "gai": true,
+     "gpt": 0,
+     "new": false
+    },
+    {
+     "n": "Bergy's Land Care LLC",
+     "r": 5.0,
+     "cs": "15",
+     "loc": "",
+     "rank": 2,
+     "map": true,
+     "gai": true,
+     "gpt": 0,
+     "new": false
+    },
+    {
+     "n": "Jesse's Lawn Care, LLC",
+     "r": 5.0,
+     "cs": "7",
+     "loc": "",
+     "rank": 3,
+     "map": true,
+     "gai": true,
+     "gpt": 0,
+     "new": false
+    }
+   ],
+   "also": [
+    {
+     "n": "Freedom Pines Lawn Care LLC",
+     "gai": false,
+     "gpt": 1
+    },
+    {
+     "n": "Rockwood Services, Inc.",
+     "gai": false,
+     "gpt": 2
+    },
+    {
+     "n": "Steele Lawn & Snow",
+     "gai": false,
+     "gpt": 3
+    },
+    {
+     "n": "All Season Lawn Care, Landscape, & Tree Care",
+     "gai": false,
+     "gpt": 4
+    },
+    {
+     "n": "Elite Weed Control",
+     "gai": false,
+     "gpt": 5
+    }
+   ],
+   "agree": 0,
+   "nf": 3,
+   "same1": false,
+   "g1": "Freedom Pines Lawn Care LLC"
+  },
+  "sparta/snow": {
+   "src": "map",
+   "rows": [
+    {
+     "n": "Steele Lawn & Snow",
+     "r": 5.0,
+     "cs": "7",
+     "loc": "",
+     "rank": 1,
+     "map": true,
+     "gai": true,
+     "gpt": 1
+    },
+    {
+     "n": "Shear Outdoors",
+     "r": 5.0,
+     "cs": "22",
+     "loc": "",
+     "rank": 2,
+     "map": true,
+     "gai": false,
+     "gpt": 2
+    },
+    {
+     "n": "Better Than Before LawnCare & Landscaping",
+     "r": 5.0,
+     "cs": "14",
+     "loc": "",
+     "rank": 3,
+     "map": true,
+     "gai": true,
+     "gpt": 4
+    }
+   ],
+   "also": [
+    {
+     "n": "Freedom Pines Lawn Care LLC",
+     "gai": false,
+     "gpt": 3
+    },
+    {
+     "n": "O'Dowd Lawncare & Snowplowing",
+     "gai": false,
+     "gpt": 5
+    }
+   ],
+   "agree": 3,
+   "nf": 3,
+   "same1": true,
+   "g1": "Steele Lawn & Snow"
+  },
+  "jenison/plumber": {
+   "src": "map",
+   "rows": [
+    {
+     "n": "All Area Plumbing, LLC",
+     "r": 5.0,
+     "cs": "71",
+     "loc": "",
+     "rank": 1,
+     "map": true,
+     "gai": true,
+     "gpt": 4,
+     "new": false
+    },
+    {
+     "n": "Visser Plumbing",
+     "r": 4.9,
+     "cs": "29",
+     "loc": "",
+     "rank": 2,
+     "map": true,
+     "gai": true,
+     "gpt": 2,
+     "new": false
+    },
+    {
+     "n": "Kenowa Plumbing inc.",
+     "r": 5.0,
+     "cs": "146",
+     "loc": "Grandville",
+     "rank": 3,
+     "map": true,
+     "gai": true,
+     "gpt": 1,
+     "new": true
+    }
+   ],
+   "also": [
+    {
+     "n": "Ferrer Plumbing",
+     "gai": false,
+     "gpt": 3
+    },
+    {
+     "n": "Prevail Plumbing",
+     "gai": false,
+     "gpt": 5
+    }
+   ],
+   "agree": 3,
+   "nf": 3,
+   "same1": false,
+   "g1": "Kenowa Plumbing inc."
+  },
+  "jenison/hvac": {
+   "src": "map",
+   "rows": [
+    {
+     "n": "Kroll Furnace",
+     "r": 4.9,
+     "cs": "233",
+     "loc": "Hudsonville",
+     "rank": 1,
+     "map": true,
+     "gai": true,
+     "gpt": 5,
+     "new": false
+    },
+    {
+     "n": "Platinum Heating & Cooling",
+     "r": 4.9,
+     "cs": "249",
+     "loc": "",
+     "rank": 2,
+     "map": true,
+     "gai": true,
+     "gpt": 2,
+     "new": false
+    },
+    {
+     "n": "Cadena Heating and Cooling LLC",
+     "r": 5.0,
+     "cs": "133",
+     "loc": "",
+     "rank": 3,
+     "map": true,
+     "gai": true,
+     "gpt": 0,
+     "new": false
+    }
+   ],
+   "also": [
+    {
+     "n": "Rx Comfort Heating & Air Conditioning",
+     "gai": false,
+     "gpt": 1
+    },
+    {
+     "n": "Mazures Heating Air Conditioning Inc",
+     "gai": false,
+     "gpt": 3
+    },
+    {
+     "n": "Chudy Heating & Cooling",
+     "gai": false,
+     "gpt": 4
+    }
+   ],
+   "agree": 2,
+   "nf": 3,
+   "same1": false,
+   "g1": "Rx Comfort Heating & Air Conditioning"
+  },
+  "jenison/roofer": {
+   "src": "map",
+   "rows": [
+    {
+     "n": "Melvin Belk Roofing",
+     "r": 4.9,
+     "cs": "177",
+     "loc": "",
+     "rank": 1,
+     "map": true,
+     "gai": true,
+     "gpt": 1,
+     "new": false
+    },
+    {
+     "n": "Above Roofing",
+     "r": 4.8,
+     "cs": "522",
+     "loc": "",
+     "rank": 2,
+     "map": true,
+     "gai": true,
+     "gpt": 0,
+     "new": false
+    },
+    {
+     "n": "Premier Roofing & Exteriors",
+     "r": 4.9,
+     "cs": "1.4K",
+     "loc": "Grandville",
+     "rank": 3,
+     "map": true,
+     "gai": true,
+     "gpt": 0,
+     "new": false
+    }
+   ],
+   "also": [
+    {
+     "n": "Integrity Exterior Solutions",
+     "gai": false,
+     "gpt": 2
+    },
+    {
+     "n": "Rise Roofing",
+     "gai": false,
+     "gpt": 3
+    },
+    {
+     "n": "The Roof Dr.",
+     "gai": false,
+     "gpt": 4
+    },
+    {
+     "n": "Calderon Exteriors",
+     "gai": false,
+     "gpt": 5
+    }
+   ],
+   "agree": 1,
+   "nf": 3,
+   "same1": true,
+   "g1": "Melvin Belk Roofing"
+  },
+  "jenison/auto": {
+   "src": "map",
+   "rows": [
+    {
+     "n": "J.S. Automotive Repair LLC",
+     "r": 5.0,
+     "cs": "71",
+     "loc": "",
+     "rank": 1,
+     "map": true,
+     "gai": true,
+     "gpt": 1,
+     "new": false
+    },
+    {
+     "n": "Rosewood Auto Service",
+     "r": 4.9,
+     "cs": "187",
+     "loc": "",
+     "rank": 2,
+     "map": true,
+     "gai": true,
+     "gpt": 2,
+     "new": false
+    },
+    {
+     "n": "Automotive Solutions of Jenison",
+     "r": 4.9,
+     "cs": "82",
+     "loc": "",
+     "rank": 3,
+     "map": true,
+     "gai": true,
+     "gpt": 0,
+     "new": false
+    }
+   ],
+   "also": [
+    {
+     "n": "Dewitt's Auto Service",
+     "gai": false,
+     "gpt": 3
+    },
+    {
+     "n": "Scotty's Auto Service",
+     "gai": false,
+     "gpt": 4
+    },
+    {
+     "n": "Jenison Auto Services Inc",
+     "gai": false,
+     "gpt": 5
+    }
+   ],
+   "agree": 2,
+   "nf": 3,
+   "same1": true,
+   "g1": "J.S. Automotive Repair LLC"
+  },
+  "jenison/dentist": {
+   "src": "map",
+   "rows": [
+    {
+     "n": "Boeschenstein & Middleton Family Dentistry",
+     "r": 5.0,
+     "cs": "190",
+     "loc": "",
+     "rank": 1,
+     "map": true,
+     "gai": true,
+     "gpt": 0,
+     "new": false
+    },
+    {
+     "n": "CVH Family Dentistry - Clark, VanOverloop & Heileman",
+     "r": 4.9,
+     "cs": "567",
+     "loc": "",
+     "rank": 2,
+     "map": true,
+     "gai": true,
+     "gpt": 2,
+     "new": false
+    },
+    {
+     "n": "McMahon Dental",
+     "r": 4.9,
+     "cs": "384",
+     "loc": "",
+     "rank": 3,
+     "map": true,
+     "gai": true,
+     "gpt": 4,
+     "new": true
+    }
+   ],
+   "also": [
+    {
+     "n": "Georgetown Family & Cosmetic Dentistry",
+     "gai": false,
+     "gpt": 1
+    },
+    {
+     "n": "Georgetown Dental Professionals",
+     "gai": false,
+     "gpt": 3
+    },
+    {
+     "n": "Smith Dental Team",
+     "gai": false,
+     "gpt": 5
+    }
+   ],
+   "agree": 2,
+   "nf": 3,
+   "same1": false,
+   "g1": "Georgetown Family & Cosmetic Dentistry"
+  },
+  "jenison/restaurant": {
+   "src": "ai",
+   "rows": [
+    {
+     "n": "The Win Tavern 33",
+     "r": null,
+     "cs": "",
+     "loc": "",
+     "rank": 1,
+     "map": false,
+     "gai": true,
+     "gpt": 1
+    }
+   ],
+   "also": [
+    {
+     "n": "Bangkok Taste",
+     "gai": false,
+     "gpt": 2
+    },
+    {
+     "n": "Tacos El Cuñado Jenison",
+     "gai": false,
+     "gpt": 3
+    },
+    {
+     "n": "Lombardo’s Pizza of Jenison",
+     "gai": false,
+     "gpt": 4
+    }
+   ],
+   "agree": 1,
+   "nf": 1,
+   "same1": true,
+   "g1": "The Win Tavern 33"
+  },
+  "jenison/pizza": {
+   "src": "map",
+   "rows": [
+    {
+     "n": "Lombardo’s Pizza of Jenison",
+     "r": 4.5,
+     "cs": "206",
+     "loc": "",
+     "rank": 1,
+     "map": true,
+     "gai": true,
+     "gpt": 1,
+     "new": false
+    },
+    {
+     "n": "Peppino's Pizzeria & Sports Grille | Jenison",
+     "r": 4.3,
+     "cs": "1.1K",
+     "loc": "",
+     "rank": 2,
+     "map": true,
+     "gai": true,
+     "gpt": 3,
+     "new": false
+    },
+    {
+     "n": "Palermo Pizza",
+     "r": 4.2,
+     "cs": "257",
+     "loc": "",
+     "rank": 3,
+     "map": true,
+     "gai": true,
+     "gpt": 2,
+     "new": true
+    }
+   ],
+   "also": [
+    {
+     "n": "Licari's Sicilian Pizza Kitchen",
+     "gai": false,
+     "gpt": 4
+    },
+    {
+     "n": "DJ'S Pizza Pub",
+     "gai": false,
+     "gpt": 5
+    }
+   ],
+   "agree": 3,
+   "nf": 3,
+   "same1": true,
+   "g1": "Lombardo’s Pizza of Jenison"
+  },
+  "jenison/brewery": {
+   "src": "map",
+   "rows": [
+    {
+     "n": "White Flame Brewing Co.",
+     "r": 4.5,
+     "cs": "389",
+     "loc": "Hudsonville",
+     "rank": 1,
+     "map": true,
+     "gai": true,
+     "gpt": 2,
+     "new": false
+    },
+    {
+     "n": "Pike 51 Brewery",
+     "r": 4.5,
+     "cs": "254",
+     "loc": "Hudsonville",
+     "rank": 2,
+     "map": true,
+     "gai": true,
+     "gpt": 4,
+     "new": false
+    },
+    {
+     "n": "Oakestown Brewery",
+     "r": 4.8,
+     "cs": "127",
+     "loc": "Grandville",
+     "rank": 3,
+     "map": true,
+     "gai": true,
+     "gpt": 1,
+     "new": false
+    }
+   ],
+   "also": [
+    {
+     "n": "Adesanya Brewery",
+     "gai": false,
+     "gpt": 3
+    }
+   ],
+   "agree": 3,
+   "nf": 3,
+   "same1": false,
+   "g1": "Oakestown Brewery"
+  },
+  "jenison/salon": {
+   "src": "map",
+   "rows": [
+    {
+     "n": "ELITE Full Service Salon & Spa",
+     "r": 4.9,
+     "cs": "92",
+     "loc": "",
+     "rank": 1,
+     "map": true,
+     "gai": true,
+     "gpt": 1,
+     "new": false
+    },
+    {
+     "n": "Roots Salon and Spa",
+     "r": 4.8,
+     "cs": "251",
+     "loc": "Hudsonville",
+     "rank": 2,
+     "map": true,
+     "gai": true,
+     "gpt": 0,
+     "new": false
+    },
+    {
+     "n": "Salon 828",
+     "r": 4.7,
+     "cs": "48",
+     "loc": "",
+     "rank": 3,
+     "map": true,
+     "gai": true,
+     "gpt": 3,
+     "new": true
+    }
+   ],
+   "also": [
+    {
+     "n": "Kay Marie Salon",
+     "gai": false,
+     "gpt": 2
+    },
+    {
+     "n": "Mane Event",
+     "gai": false,
+     "gpt": 4
+    },
+    {
+     "n": "Hair by Shannon",
+     "gai": false,
+     "gpt": 5
+    }
+   ],
+   "agree": 2,
+   "nf": 3,
+   "same1": true,
+   "g1": "ELITE Full Service Salon & Spa"
+  },
+  "jenison/gym": {
+   "src": "map",
+   "rows": [
+    {
+     "n": "Sweat Social",
+     "r": 5.0,
+     "cs": "23",
+     "loc": "",
+     "rank": 1,
+     "map": true,
+     "gai": true,
+     "gpt": 0,
+     "new": false
+    },
+    {
+     "n": "FitStop24 – Jenison",
+     "r": 4.0,
+     "cs": "79",
+     "loc": "",
+     "rank": 2,
+     "map": true,
+     "gai": true,
+     "gpt": 1,
+     "new": false
+    },
+    {
+     "n": "PowerStrength Training Systems - Jenison",
+     "r": 5.0,
+     "cs": "185",
+     "loc": "",
+     "rank": 3,
+     "map": true,
+     "gai": true,
+     "gpt": 3,
+     "new": false
+    }
+   ],
+   "also": [
+    {
+     "n": "Maximus Fitness",
+     "gai": false,
+     "gpt": 2
+    },
+    {
+     "n": "Visser Family YMCA",
+     "gai": false,
+     "gpt": 4
+    },
+    {
+     "n": "Planet Fitness – Grandville",
+     "gai": false,
+     "gpt": 5
+    }
+   ],
+   "agree": 2,
+   "nf": 3,
+   "same1": false,
+   "g1": "FitStop24 – Jenison"
+  },
+  "jenison/lawn": {
+   "src": "map",
+   "rows": [
+    {
+     "n": "Straight Edge Lawn Service LLC",
+     "r": 4.9,
+     "cs": "87",
+     "loc": "Hudsonville",
+     "rank": 1,
+     "map": true,
+     "gai": true,
+     "gpt": 2,
+     "new": false
+    },
+    {
+     "n": "Metal Blade Lawn Care LLC",
+     "r": 5.0,
+     "cs": "46",
+     "loc": "",
+     "rank": 2,
+     "map": true,
+     "gai": true,
+     "gpt": 0,
+     "new": false
+    },
+    {
+     "n": "Genesis Lawn Care",
+     "r": 5.0,
+     "cs": "27",
+     "loc": "",
+     "rank": 3,
+     "map": true,
+     "gai": true,
+     "gpt": 0,
+     "new": true
+    }
+   ],
+   "also": [
+    {
+     "n": "Lawn Doctor of Hudsonville-Grandville",
+     "gai": false,
+     "gpt": 1
+    },
+    {
+     "n": "Propel Landscape Management",
+     "gai": false,
+     "gpt": 3
+    },
+    {
+     "n": "Weed Man Lawn Care",
+     "gai": false,
+     "gpt": 4
+    },
+    {
+     "n": "DeVries Landscape Management",
+     "gai": false,
+     "gpt": 5
+    }
+   ],
+   "agree": 1,
+   "nf": 3,
+   "same1": false,
+   "g1": "Lawn Doctor of Hudsonville-Grandville"
+  },
+  "jenison/snow": {
+   "src": "map",
+   "rows": [
+    {
+     "n": "Scotts Snow Plowing LLC",
+     "r": 5.0,
+     "cs": "44",
+     "loc": "Grand Rapids",
+     "rank": 1,
+     "map": true,
+     "gai": true,
+     "gpt": 0,
+     "new": false
+    },
+    {
+     "n": "Bulldog Snow Removal",
+     "r": 5.0,
+     "cs": "28",
+     "loc": "",
+     "rank": 2,
+     "map": true,
+     "gai": true,
+     "gpt": 0,
+     "new": false
+    },
+    {
+     "n": "Rodas Premier Lawn & Snow Services",
+     "r": 5.0,
+     "cs": "30",
+     "loc": "",
+     "rank": 3,
+     "map": true,
+     "gai": true,
+     "gpt": 0,
+     "new": true
+    }
+   ],
+   "also": [
+    {
+     "n": "Straight Edge Lawn Service LLC",
+     "gai": false,
+     "gpt": 1
+    },
+    {
+     "n": "Water Wise Irrigation LLC",
+     "gai": false,
+     "gpt": 2
+    },
+    {
+     "n": "Quality Lawncare, Landscaping, and Snowplowing",
+     "gai": false,
+     "gpt": 3
+    },
+    {
+     "n": "DeVries Landscape Management",
+     "gai": false,
+     "gpt": 4
+    },
+    {
+     "n": "Five Star Lawn Care & Snow Plowing",
+     "gai": false,
+     "gpt": 5
+    }
+   ],
+   "agree": 0,
+   "nf": 3,
+   "same1": false,
+   "g1": "Straight Edge Lawn Service LLC"
+  },
+  "lowell/plumber": {
+   "src": "ai",
+   "rows": [
+    {
+     "n": "Canfield Heating, Cooling, Plumbing & Electrical",
+     "r": null,
+     "cs": "",
+     "loc": "",
+     "rank": 1,
+     "map": false,
+     "gai": true,
+     "gpt": 1
+    },
+    {
+     "n": "Sheely Plumbing Inc.",
+     "r": null,
+     "cs": "",
+     "loc": "",
+     "rank": 2,
+     "map": false,
+     "gai": true,
+     "gpt": 4
+    },
+    {
+     "n": "MAG Plumbing Service",
+     "r": null,
+     "cs": "",
+     "loc": "",
+     "rank": 3,
+     "map": false,
+     "gai": true,
+     "gpt": 2
+    }
+   ],
+   "also": [
+    {
+     "n": "Carrier Plumbing",
+     "gai": false,
+     "gpt": 3
+    }
+   ],
+   "agree": 3,
+   "nf": 3,
+   "same1": true,
+   "g1": "Canfield Heating, Cooling, Plumbing & Electrical"
+  },
+  "lowell/hvac": {
+   "src": "map",
+   "rows": [
+    {
+     "n": "Canfield Heating, Cooling, Plumbing & Electrical",
+     "r": 4.9,
+     "cs": "2.8K",
+     "loc": "",
+     "rank": 1,
+     "map": true,
+     "gai": true,
+     "gpt": 3,
+     "new": false
+    },
+    {
+     "n": "JT's Heating Cooling & Plumbing",
+     "r": 5.0,
+     "cs": "43",
+     "loc": "",
+     "rank": 2,
+     "map": true,
+     "gai": true,
+     "gpt": 0,
+     "new": false
+    },
+    {
+     "n": "Ogle heating and cooling",
+     "r": 4.8,
+     "cs": "15",
+     "loc": "",
+     "rank": 3,
+     "map": true,
+     "gai": true,
+     "gpt": 2,
+     "new": false
+    }
+   ],
+   "also": [
+    {
+     "n": "Allied Cooling & Heating",
+     "gai": false,
+     "gpt": 1
+    },
+    {
+     "n": "Arctic Inc Heating & Cooling",
+     "gai": false,
+     "gpt": 4
+    }
+   ],
+   "agree": 2,
+   "nf": 3,
+   "same1": false,
+   "g1": "Allied Cooling & Heating"
+  },
+  "lowell/roofer": {
+   "src": "ai",
+   "rows": [
+    {
+     "n": "3 Peaks Roofing & Exteriors",
+     "r": null,
+     "cs": "",
+     "loc": "",
+     "rank": 1,
+     "map": false,
+     "gai": true,
+     "gpt": 1
+    },
+    {
+     "n": "Jobson Roofing",
+     "r": null,
+     "cs": "",
+     "loc": "",
+     "rank": 2,
+     "map": false,
+     "gai": true,
+     "gpt": 0
+    },
+    {
+     "n": "Veteran Roofing & Exteriors, LLC",
+     "r": null,
+     "cs": "",
+     "loc": "",
+     "rank": 3,
+     "map": false,
+     "gai": true,
+     "gpt": 0
+    }
+   ],
+   "also": [
+    {
+     "n": "Home Pro Roofing",
+     "gai": false,
+     "gpt": 2
+    },
+    {
+     "n": "Storm Pro Roofing & Exteriors",
+     "gai": false,
+     "gpt": 3
+    },
+    {
+     "n": "All-Weather Seal of West Michigan",
+     "gai": true,
+     "gpt": 0
+    }
+   ],
+   "agree": 1,
+   "nf": 3,
+   "same1": true,
+   "g1": "3 Peaks Roofing & Exteriors"
+  },
+  "lowell/auto": {
+   "src": "map",
+   "rows": [
+    {
+     "n": "Ronda Auto Centers",
+     "r": 4.8,
+     "cs": "244",
+     "loc": "",
+     "rank": 1,
+     "map": true,
+     "gai": true,
+     "gpt": 1,
+     "new": false
+    },
+    {
+     "n": "Real Pro Auto Service",
+     "r": 4.8,
+     "cs": "452",
+     "loc": "Saranac",
+     "rank": 2,
+     "map": true,
+     "gai": true,
+     "gpt": 0,
+     "new": false
+    },
+    {
+     "n": "Garage of Lowell",
+     "r": 4.2,
+     "cs": "41",
+     "loc": "",
+     "rank": 3,
+     "map": true,
+     "gai": true,
+     "gpt": 5,
+     "new": false
+    }
+   ],
+   "also": [
+    {
+     "n": "D & T Equipment",
+     "gai": false,
+     "gpt": 2
+    },
+    {
+     "n": "Pat’s Auto Repair LLC",
+     "gai": false,
+     "gpt": 3
+    },
+    {
+     "n": "Paul's Transmission Services",
+     "gai": false,
+     "gpt": 4
+    }
+   ],
+   "agree": 2,
+   "nf": 3,
+   "same1": true,
+   "g1": "Ronda Auto Centers"
+  },
+  "lowell/dentist": {
+   "src": "map",
+   "rows": [
+    {
+     "n": "Riverside Dentistry",
+     "r": 5.0,
+     "cs": "181",
+     "loc": "",
+     "rank": 1,
+     "map": true,
+     "gai": true,
+     "gpt": 1,
+     "new": false
+    },
+    {
+     "n": "Family Dentistry of Lowell",
+     "r": 4.7,
+     "cs": "206",
+     "loc": "",
+     "rank": 2,
+     "map": true,
+     "gai": true,
+     "gpt": 4,
+     "new": false
+    },
+    {
+     "n": "Lowell Dental Care",
+     "r": 4.7,
+     "cs": "63",
+     "loc": "",
+     "rank": 3,
+     "map": true,
+     "gai": true,
+     "gpt": 2,
+     "new": false
+    }
+   ],
+   "also": [
+    {
+     "n": "MDV Dental — Dr. Martin Vredenburg",
+     "gai": false,
+     "gpt": 3
+    }
+   ],
+   "agree": 3,
+   "nf": 3,
+   "same1": true,
+   "g1": "Riverside Dentistry"
+  },
+  "lowell/restaurant": {
+   "src": "map",
+   "rows": [
+    {
+     "n": "Hop Hog Lowell",
+     "r": 4.7,
+     "cs": "820",
+     "loc": "",
+     "rank": 1,
+     "map": true,
+     "gai": true,
+     "gpt": 3,
+     "new": false
+    },
+    {
+     "n": "Flat River Grill",
+     "r": 4.5,
+     "cs": "1.9K",
+     "loc": "",
+     "rank": 2,
+     "map": true,
+     "gai": true,
+     "gpt": 1,
+     "new": false
+    },
+    {
+     "n": "The Post Tavern",
+     "r": 4.8,
+     "cs": "409",
+     "loc": "Ada",
+     "rank": 3,
+     "map": true,
+     "gai": true,
+     "gpt": 0,
+     "new": true
+    }
+   ],
+   "also": [
+    {
+     "n": "Sabor Mexicano",
+     "gai": false,
+     "gpt": 2
+    },
+    {
+     "n": "Bobbie Sue's Roadhouse",
+     "gai": false,
+     "gpt": 4
+    },
+    {
+     "n": "Mynt Fusion Bistro",
+     "gai": false,
+     "gpt": 5
+    }
+   ],
+   "agree": 2,
+   "nf": 3,
+   "same1": false,
+   "g1": "Flat River Grill"
+  },
+  "lowell/pizza": {
+   "src": "map",
+   "rows": [
+    {
+     "n": "The Pizza Shop of Lowell",
+     "r": 4.6,
+     "cs": "71",
+     "loc": "",
+     "rank": 1,
+     "map": true,
+     "gai": true,
+     "gpt": 1,
+     "new": false
+    },
+    {
+     "n": "Fratellis Italian Kitchen - Lowell",
+     "r": 4.3,
+     "cs": "58",
+     "loc": "",
+     "rank": 2,
+     "map": true,
+     "gai": true,
+     "gpt": 5,
+     "new": false
+    },
+    {
+     "n": "Flat River Grill",
+     "r": 4.5,
+     "cs": "1.9K",
+     "loc": "",
+     "rank": 3,
+     "map": true,
+     "gai": true,
+     "gpt": 2,
+     "new": true
+    }
+   ],
+   "also": [
+    {
+     "n": "BC Pizza of Lowell",
+     "gai": false,
+     "gpt": 3
+    },
+    {
+     "n": "Jet's Pizza",
+     "gai": false,
+     "gpt": 4
+    }
+   ],
+   "agree": 3,
+   "nf": 3,
+   "same1": true,
+   "g1": "The Pizza Shop of Lowell"
+  },
+  "lowell/brewery": {
+   "src": "ai",
+   "rows": [
+    {
+     "n": "New Union Brewery",
+     "r": 4.7,
+     "cs": "247",
+     "loc": "",
+     "rank": 1,
+     "map": false,
+     "gai": true,
+     "gpt": 1
+    },
+    {
+     "n": "Hop Hog Lowell",
+     "r": 4.7,
+     "cs": "820",
+     "loc": "",
+     "rank": 2,
+     "map": false,
+     "gai": true,
+     "gpt": 2
+    }
+   ],
+   "also": [],
+   "agree": 2,
+   "nf": 2,
+   "same1": true,
+   "g1": "New Union Brewery"
+  },
+  "lowell/salon": {
+   "src": "map",
+   "rows": [
+    {
+     "n": "Strawberry Suites",
+     "r": 5.0,
+     "cs": "162",
+     "loc": "",
+     "rank": 1,
+     "map": true,
+     "gai": true,
+     "gpt": 1,
+     "new": false
+    },
+    {
+     "n": "Olivia Grace salon & facial bar",
+     "r": 4.9,
+     "cs": "80",
+     "loc": "",
+     "rank": 2,
+     "map": true,
+     "gai": true,
+     "gpt": 2,
+     "new": false
+    },
+    {
+     "n": "Elm Studio by Launch Salon",
+     "r": 4.8,
+     "cs": "129",
+     "loc": "",
+     "rank": 3,
+     "map": true,
+     "gai": true,
+     "gpt": 4,
+     "new": false
+    }
+   ],
+   "also": [
+    {
+     "n": "Station Salon Inc",
+     "gai": false,
+     "gpt": 3
+    }
+   ],
+   "agree": 3,
+   "nf": 3,
+   "same1": true,
+   "g1": "Strawberry Suites"
+  },
+  "lowell/gym": {
+   "src": "map",
+   "rows": [
+    {
+     "n": "Snap Fitness Lowell",
+     "r": 4.5,
+     "cs": "70",
+     "loc": "",
+     "rank": 1,
+     "map": true,
+     "gai": true,
+     "gpt": 2,
+     "new": false
+    },
+    {
+     "n": "Litehouse Family YMCA",
+     "r": 4.9,
+     "cs": "64",
+     "loc": "",
+     "rank": 2,
+     "map": true,
+     "gai": true,
+     "gpt": 1,
+     "new": false
+    },
+    {
+     "n": "Paradigm Fitness",
+     "r": 4.9,
+     "cs": "56",
+     "loc": "Ada",
+     "rank": 3,
+     "map": true,
+     "gai": true,
+     "gpt": 0,
+     "new": false
+    }
+   ],
+   "also": [],
+   "agree": 2,
+   "nf": 3,
+   "same1": false,
+   "g1": "Litehouse Family YMCA"
+  },
+  "lowell/lawn": {
+   "src": "ai",
+   "rows": [
+    {
+     "n": "Pro Cut Lawn Care & Landscape",
+     "r": null,
+     "cs": "",
+     "loc": "",
+     "rank": 1,
+     "map": false,
+     "gai": true,
+     "gpt": 1
+    },
+    {
+     "n": "Woods Landscape",
+     "r": null,
+     "cs": "",
+     "loc": "",
+     "rank": 2,
+     "map": false,
+     "gai": true,
+     "gpt": 0
+    },
+    {
+     "n": "Turf Tech Fertilization",
+     "r": null,
+     "cs": "",
+     "loc": "",
+     "rank": 3,
+     "map": false,
+     "gai": true,
+     "gpt": 0
+    }
+   ],
+   "also": [
+    {
+     "n": "Green Grass Fertilization & Pest Control",
+     "gai": false,
+     "gpt": 2
+    },
+    {
+     "n": "Tender Lawn Care Inc",
+     "gai": false,
+     "gpt": 3
+    },
+    {
+     "n": "Scenic Expressions LLC, lowell michigan",
+     "gai": false,
+     "gpt": 4
+    },
+    {
+     "n": "Lehighs Lawn Care",
+     "gai": false,
+     "gpt": 5
+    },
+    {
+     "n": "Gator Mowing",
+     "gai": true,
+     "gpt": 0
+    },
+    {
+     "n": "Arrow Lawn Care",
+     "gai": true,
+     "gpt": 0
+    }
+   ],
+   "agree": 1,
+   "nf": 3,
+   "same1": true,
+   "g1": "Pro Cut Lawn Care & Landscape"
+  },
+  "lowell/snow": {
+   "src": "map",
+   "rows": [
+    {
+     "n": "Scotts Snow Plowing LLC",
+     "r": 5.0,
+     "cs": "44",
+     "loc": "Grand Rapids",
+     "rank": 1,
+     "map": true,
+     "gai": true,
+     "gpt": 0,
+     "new": false
+    },
+    {
+     "n": "Mr Bill's",
+     "r": 4.9,
+     "cs": "48",
+     "loc": "Grand Rapids",
+     "rank": 2,
+     "map": true,
+     "gai": true,
+     "gpt": 0,
+     "new": true
+    },
+    {
+     "n": "Hansen Lawn and Snow Works",
+     "r": 5.0,
+     "cs": "11",
+     "loc": "",
+     "rank": 3,
+     "map": true,
+     "gai": false,
+     "gpt": 0,
+     "new": false
+    }
+   ],
+   "also": [
+    {
+     "n": "Ace Hardscaping LLC",
+     "gai": false,
+     "gpt": 1
+    },
+    {
+     "n": "Scenic Expressions LLC, lowell michigan",
+     "gai": false,
+     "gpt": 2
+    },
+    {
+     "n": "Lehighs Lawn Care",
+     "gai": false,
+     "gpt": 3
+    },
+    {
+     "n": "SSP Lawn Care and Snowplowing",
+     "gai": false,
+     "gpt": 4
+    },
+    {
+     "n": "Seasonal Outdoor Services",
+     "gai": false,
+     "gpt": 5
+    }
+   ],
+   "agree": 0,
+   "nf": 3,
+   "same1": false,
+   "g1": "Ace Hardscaping LLC"
+  },
+  "cedar-springs/plumber": {
+   "src": "map",
+   "rows": [
+    {
+     "n": "Kellermeier Plumbing Inc",
+     "r": 4.8,
+     "cs": "311",
+     "loc": "Rockford",
+     "rank": 1,
+     "map": true,
+     "gai": true,
+     "gpt": 2,
+     "new": false
+    },
+    {
+     "n": "Kidder Plumbing LLC",
+     "r": 4.9,
+     "cs": "24",
+     "loc": "",
+     "rank": 2,
+     "map": true,
+     "gai": true,
+     "gpt": 1,
+     "new": false
+    },
+    {
+     "n": "Steele and Sons Plumbing Inc.",
+     "r": 5.0,
+     "cs": "20",
+     "loc": "Rockford",
+     "rank": 3,
+     "map": true,
+     "gai": true,
+     "gpt": 0,
+     "new": false
+    }
+   ],
+   "also": [
+    {
+     "n": "Bergsma Plumbing LLC",
+     "gai": false,
+     "gpt": 3
+    }
+   ],
+   "agree": 2,
+   "nf": 3,
+   "same1": false,
+   "g1": "Kidder Plumbing LLC"
+  },
+  "cedar-springs/hvac": {
+   "src": "map",
+   "rows": [
+    {
+     "n": "Robinson Heating & Cooling Inc",
+     "r": 4.9,
+     "cs": "71",
+     "loc": "",
+     "rank": 1,
+     "map": true,
+     "gai": true,
+     "gpt": 1,
+     "new": false
+    },
+    {
+     "n": "Customer Comfort Heating and Cooling",
+     "r": 5.0,
+     "cs": "60",
+     "loc": "",
+     "rank": 2,
+     "map": true,
+     "gai": true,
+     "gpt": 2,
+     "new": false
+    },
+    {
+     "n": "Crome Mechanical Heating & Cooling",
+     "r": 4.8,
+     "cs": "663",
+     "loc": "",
+     "rank": 3,
+     "map": true,
+     "gai": true,
+     "gpt": 3,
+     "new": false
+    }
+   ],
+   "also": [
+    {
+     "n": "Philo HVAC LLC",
+     "gai": false,
+     "gpt": 4
+    }
+   ],
+   "agree": 3,
+   "nf": 3,
+   "same1": true,
+   "g1": "Robinson Heating & Cooling Inc"
+  },
+  "cedar-springs/roofer": {
+   "src": "map",
+   "rows": [
+    {
+     "n": "Melvin Belk Roofing",
+     "r": 4.8,
+     "cs": "344",
+     "loc": "",
+     "rank": 1,
+     "map": true,
+     "gai": true,
+     "gpt": 2,
+     "new": false
+    },
+    {
+     "n": "Alpha Omega Exteriors",
+     "r": 5.0,
+     "cs": "103",
+     "loc": "",
+     "rank": 2,
+     "map": true,
+     "gai": true,
+     "gpt": 1,
+     "new": false
+    },
+    {
+     "n": "Bob's Roofing Company, Inc.",
+     "r": 5.0,
+     "cs": "3",
+     "loc": "",
+     "rank": 3,
+     "map": true,
+     "gai": true,
+     "gpt": 0,
+     "new": false
+    }
+   ],
+   "also": [
+    {
+     "n": "Jobson Roofing",
+     "gai": false,
+     "gpt": 3
+    },
+    {
+     "n": "Monson Construction Roofing & Exteriors",
+     "gai": false,
+     "gpt": 4
+    },
+    {
+     "n": "Kole Roofing",
+     "gai": false,
+     "gpt": 5
+    }
+   ],
+   "agree": 2,
+   "nf": 3,
+   "same1": false,
+   "g1": "Alpha Omega Exteriors"
+  },
+  "cedar-springs/auto": {
+   "src": "map",
+   "rows": [
+    {
+     "n": "Northland Automotive",
+     "r": 4.8,
+     "cs": "166",
+     "loc": "",
+     "rank": 1,
+     "map": true,
+     "gai": true,
+     "gpt": 2,
+     "new": false
+    },
+    {
+     "n": "GORILLATECHS",
+     "r": 4.8,
+     "cs": "167",
+     "loc": "",
+     "rank": 2,
+     "map": true,
+     "gai": true,
+     "gpt": 1,
+     "new": false
+    },
+    {
+     "n": "Cedar Auto Services",
+     "r": 4.6,
+     "cs": "68",
+     "loc": "",
+     "rank": 3,
+     "map": true,
+     "gai": true,
+     "gpt": 3,
+     "new": false
+    }
+   ],
+   "also": [
+    {
+     "n": "North End Tire & Auto",
+     "gai": false,
+     "gpt": 4
+    },
+    {
+     "n": "Superior Transmissions",
+     "gai": false,
+     "gpt": 5
+    }
+   ],
+   "agree": 3,
+   "nf": 3,
+   "same1": false,
+   "g1": "GORILLATECHS"
+  },
+  "cedar-springs/dentist": {
+   "src": "map",
+   "rows": [
+    {
+     "n": "Cedar Springs Dental",
+     "r": 4.9,
+     "cs": "430",
+     "loc": "",
+     "rank": 1,
+     "map": true,
+     "gai": true,
+     "gpt": 1,
+     "new": false
+    },
+    {
+     "n": "My Community Dental Centers ~ Cedar Springs",
+     "r": 4.7,
+     "cs": "943",
+     "loc": "",
+     "rank": 2,
+     "map": true,
+     "gai": true,
+     "gpt": 2,
+     "new": false
+    },
+    {
+     "n": "Dr. Brian Carmody",
+     "r": null,
+     "cs": "0",
+     "loc": "",
+     "rank": 3,
+     "map": true,
+     "gai": false,
+     "gpt": 0,
+     "new": true
+    }
+   ],
+   "also": [
+    {
+     "n": "Cannon Family Dentistry",
+     "gai": false,
+     "gpt": 3
+    }
+   ],
+   "agree": 2,
+   "nf": 3,
+   "same1": true,
+   "g1": "Cedar Springs Dental"
+  },
+  "cedar-springs/restaurant": {
+   "src": "map",
+   "rows": [
+    {
+     "n": "Cedar Springs Brewing Company",
+     "r": 4.6,
+     "cs": "1.3K",
+     "loc": "",
+     "rank": 1,
+     "map": true,
+     "gai": true,
+     "gpt": 1,
+     "new": false
+    },
+    {
+     "n": "Nonno's Homestyle Italian & Pizzeria",
+     "r": 4.6,
+     "cs": "1.2K",
+     "loc": "",
+     "rank": 2,
+     "map": true,
+     "gai": true,
+     "gpt": 4,
+     "new": true
+    },
+    {
+     "n": "The Red Bird Bistro & Grill",
+     "r": 4.5,
+     "cs": "904",
+     "loc": "",
+     "rank": 3,
+     "map": true,
+     "gai": true,
+     "gpt": 2,
+     "new": false
+    }
+   ],
+   "also": [
+    {
+     "n": "Jasmine Thai restaurant",
+     "gai": false,
+     "gpt": 3
+    },
+    {
+     "n": "Classic Kelly's Family Restaurant",
+     "gai": false,
+     "gpt": 5
+    }
+   ],
+   "agree": 3,
+   "nf": 3,
+   "same1": true,
+   "g1": "Cedar Springs Brewing Company"
+  },
+  "cedar-springs/pizza": {
+   "src": "ai",
+   "rows": [
+    {
+     "n": "Nonno's Homestyle Italian & Pizzeria",
+     "r": null,
+     "cs": "",
+     "loc": "",
+     "rank": 1,
+     "map": false,
+     "gai": true,
+     "gpt": 1
+    }
+   ],
+   "also": [
+    {
+     "n": "Stein Brothers Pizza",
+     "gai": false,
+     "gpt": 2
+    },
+    {
+     "n": "Jet's Pizza",
+     "gai": false,
+     "gpt": 3
+    }
+   ],
+   "agree": 1,
+   "nf": 1,
+   "same1": true,
+   "g1": "Nonno's Homestyle Italian & Pizzeria"
+  },
+  "cedar-springs/brewery": {
+   "src": "ai",
+   "rows": [
+    {
+     "n": "Cedar Springs Brewing Company",
+     "r": null,
+     "cs": "",
+     "loc": "",
+     "rank": 1,
+     "map": false,
+     "gai": true,
+     "gpt": 1
+    }
+   ],
+   "also": [],
+   "agree": 1,
+   "nf": 1,
+   "same1": true,
+   "g1": "Cedar Springs Brewing Company"
+  },
+  "cedar-springs/salon": {
+   "src": "map",
+   "rows": [
+    {
+     "n": "MJ Dalton Hair Design",
+     "r": 4.9,
+     "cs": "187",
+     "loc": "",
+     "rank": 1,
+     "map": true,
+     "gai": true,
+     "gpt": 1,
+     "new": false
+    },
+    {
+     "n": "Nikki & Company Hair Design/boutique",
+     "r": 4.7,
+     "cs": "167",
+     "loc": "",
+     "rank": 2,
+     "map": true,
+     "gai": true,
+     "gpt": 2,
+     "new": false
+    },
+    {
+     "n": "The Hair Craft Company, Hair Studio & Day Spa",
+     "r": 4.4,
+     "cs": "47",
+     "loc": "",
+     "rank": 3,
+     "map": true,
+     "gai": true,
+     "gpt": 0,
+     "new": false
+    }
+   ],
+   "also": [
+    {
+     "n": "B & B Beauty Shop",
+     "gai": false,
+     "gpt": 3
+    },
+    {
+     "n": "Melanie's Creations",
+     "gai": false,
+     "gpt": 4
+    }
+   ],
+   "agree": 2,
+   "nf": 3,
+   "same1": true,
+   "g1": "MJ Dalton Hair Design"
+  },
+  "cedar-springs/gym": {
+   "src": "ai",
+   "rows": [
+    {
+     "n": "Max Fitness",
+     "r": 4.0,
+     "cs": "43",
+     "loc": "",
+     "rank": 1,
+     "map": false,
+     "gai": true,
+     "gpt": 1
+    }
+   ],
+   "also": [
+    {
+     "n": "Fresh Start Fitness",
+     "gai": false,
+     "gpt": 2
+    },
+    {
+     "n": "RockFit Fitness Center",
+     "gai": false,
+     "gpt": 3
+    }
+   ],
+   "agree": 1,
+   "nf": 1,
+   "same1": true,
+   "g1": "Max Fitness"
+  },
+  "cedar-springs/lawn": {
+   "src": "map",
+   "rows": [
+    {
+     "n": "O'Dowd Lawncare & Snowplowing",
+     "r": 4.9,
+     "cs": "39",
+     "loc": "",
+     "rank": 1,
+     "map": true,
+     "gai": true,
+     "gpt": 1,
+     "new": false
+    },
+    {
+     "n": "Randy's Lawn Care LLC",
+     "r": 4.8,
+     "cs": "31",
+     "loc": "",
+     "rank": 2,
+     "map": true,
+     "gai": true,
+     "gpt": 2,
+     "new": false
+    },
+    {
+     "n": "Mr Mow it All Lawncare",
+     "r": 4.9,
+     "cs": "46",
+     "loc": "",
+     "rank": 3,
+     "map": true,
+     "gai": true,
+     "gpt": 4,
+     "new": true
+    }
+   ],
+   "also": [
+    {
+     "n": "Woods Lawn & Landscape",
+     "gai": false,
+     "gpt": 3
+    },
+    {
+     "n": "Spaans Landscape Management",
+     "gai": false,
+     "gpt": 5
+    }
+   ],
+   "agree": 3,
+   "nf": 3,
+   "same1": true,
+   "g1": "O'Dowd Lawncare & Snowplowing"
+  },
+  "cedar-springs/snow": {
+   "src": "map",
+   "rows": [
+    {
+     "n": "O'Dowd Lawncare & Snowplowing",
+     "r": 4.9,
+     "cs": "39",
+     "loc": "",
+     "rank": 1,
+     "map": true,
+     "gai": true,
+     "gpt": 1,
+     "new": false
+    },
+    {
+     "n": "Patriot Snow and Lawn LLC",
+     "r": 5.0,
+     "cs": "1",
+     "loc": "",
+     "rank": 2,
+     "map": true,
+     "gai": false,
+     "gpt": 0,
+     "new": true
+    },
+    {
+     "n": "Randy's Lawn Care LLC",
+     "r": 4.8,
+     "cs": "31",
+     "loc": "",
+     "rank": 3,
+     "map": true,
+     "gai": true,
+     "gpt": 4,
+     "new": false
+    }
+   ],
+   "also": [
+    {
+     "n": "Spaans Landscape Management",
+     "gai": false,
+     "gpt": 2
+    },
+    {
+     "n": "A & D Outdoor Services",
+     "gai": false,
+     "gpt": 3
+    },
+    {
+     "n": "Woods Lawn & Landscape",
+     "gai": false,
+     "gpt": 5
+    }
+   ],
+   "agree": 2,
+   "nf": 3,
+   "same1": true,
+   "g1": "O'Dowd Lawncare & Snowplowing"
+  }
+ }
+}

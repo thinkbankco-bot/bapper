@@ -65,7 +65,7 @@
       if (r.loc) facts.push('listed in ' + esc(r.loc));
       h += '<li><span class="wx-num">' + r.rank + '</span><div><span class="wx-name">' + esc(r.n) + '</span>' +
         (facts.length ? '<span class="wx-facts">' + facts.join(' &middot; ') + '</span>' : '') +
-        (r.gpt ? '<span class="wx-tag">' + (r.gpt === 1 ? 'ChatGPT&rsquo;s first pick too' : 'ChatGPT named it too') + '</span>' : '') + '</div></li>';
+        (r['new'] ? '<span class="wx-tag wx-tag--new">New since last time</span> ' : '') + (r.gpt ? '<span class="wx-tag">' + (r.gpt === 1 ? 'ChatGPT&rsquo;s first pick too' : 'ChatGPT named it too') + '</span>' : '') + '</div></li>';
     });
     if (VIEW === 'g') h += '</ol>';
     var a = x.agree, n = x.nf, first = x.rows.some(function (r) { return r.gpt === 1; });
@@ -230,6 +230,8 @@
   }
   window.addEventListener('hashchange', function () { read(); draw(true); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fit(selC); fit(selT); });
+  if (location.hash === '#gemini') { var gd = $('gemini'); if (gd) { gd.open = true; setTimeout(function () { gd.scrollIntoView(); }, 60); } }
+  document.addEventListener('click', function (ev) { var a = ev.target.closest('a[href="#gemini"]'); if (!a) return; ev.preventDefault(); $('gemini').open = true; $('gemini').scrollIntoView({ behavior: 'smooth' }); });
   read(); draw(false);
   if (jump) setTimeout(function () { $('town').scrollIntoView(); }, 60);
 })();

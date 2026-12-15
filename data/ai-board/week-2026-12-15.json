@@ -1,0 +1,293 @@
+{
+ "week": "2026-12-15",
+ "run_at": "December 15, 2026, in the afternoon",
+ "engine": "Google AI Overview",
+ "method": "Each question was typed into Google Search once, in Chrome, signed in, from Kent County, Michigan. Names are the businesses the AI Overview named, in the order shown, first six at most. Names that only appeared as a source link under the answer were left out. Ads and the map listing below the answer were not counted.",
+ "not_run": "These pages count Google’s AI answer only. ChatGPT is in the town-by-town report.",
+ "asks": [
+  {
+   "trade": "plumbers",
+   "q": "best plumbers in grand rapids mi",
+   "names": [
+    "Bergsma Plumbing",
+    "Ferrer Plumbing",
+    "McDonald Plumbing"
+   ]
+  },
+  {
+   "trade": "plumbers",
+   "q": "emergency plumber grand rapids",
+   "names": [
+    "Benjamin Franklin Plumbing",
+    "Bergsma Plumbing",
+    "All-Flo Plumbing",
+    "McDonald Plumbing",
+    "NSP Plumbing",
+    "Vander Hyde Services"
+   ]
+  },
+  {
+   "trade": "plumbers",
+   "q": "plumbing companies grand rapids mi",
+   "names": [
+    "Ferrer Plumbing",
+    "NSP Plumbing",
+    "McDonald Plumbing",
+    "Bergsma Plumbing",
+    "Godwin Plumbing & Hardware",
+    "Penning Plumbing, Heating, Cooling & Electric"
+   ]
+  },
+  {
+   "trade": "plumbers",
+   "q": "affordable plumbing grand rapids",
+   "names": [
+    "Affordable Plumbing Inc",
+    "Affordable Plumbers Grand Rapids"
+   ]
+  },
+  {
+   "trade": "plumbers",
+   "q": "plumbers grand rapids residential",
+   "names": [
+    "McDonald Plumbing",
+    "Bergsma Plumbing",
+    "NSP Plumbing",
+    "Benjamin Franklin Plumbing",
+    "Godwin Plumbing & Hardware",
+    "All-Flo Plumbing"
+   ]
+  },
+  {
+   "trade": "hvac",
+   "q": "furnace repair grand rapids mi",
+   "names": [
+    "Schaafsma Heating & Cooling",
+    "Simple Heating and Air",
+    "Sullivan Heating, Cooling, Plumbing"
+   ]
+  },
+  {
+   "trade": "hvac",
+   "q": "best hvac companies grand rapids",
+   "names": [
+    "Vredevoogd Heating & Cooling",
+    "Schaafsma Heating & Cooling",
+    "Pro-Tech Heating & Cooling"
+   ]
+  },
+  {
+   "trade": "hvac",
+   "q": "heating and cooling grand rapids mi",
+   "names": [
+    "Schaafsma Heating & Cooling",
+    "Haisma Heating and Cooling",
+    "Simple Heating and Air"
+   ]
+  },
+  {
+   "trade": "hvac",
+   "q": "hvac repair grand rapids mi",
+   "names": [
+    "Schaafsma Heating & Cooling",
+    "Simple Heating and Air",
+    "Pro-Tech Heating & Cooling"
+   ]
+  },
+  {
+   "trade": "hvac",
+   "q": "emergency furnace repair near grand rapids",
+   "names": [
+    "Simple Heating and Air",
+    "Haisma Heating and Cooling",
+    "Schaafsma Heating & Cooling"
+   ]
+  },
+  {
+   "trade": "roofers",
+   "q": "best roofing companies in grand rapids mi",
+   "names": [
+    "Premier Roofing & Exteriors",
+    "Jobson Roofing",
+    "Top Gun Roofing & Exteriors",
+    "Summit Point Roofing",
+    "Sherriff Goslin Roofing",
+    "Allied Roofing"
+   ]
+  },
+  {
+   "trade": "roofers",
+   "q": "roof repair grand rapids mi",
+   "names": [
+    "Jobson Roofing",
+    "Sherriff Goslin Roofing",
+    "Mr. Roof"
+   ]
+  },
+  {
+   "trade": "roofers",
+   "q": "roofing contractors grand rapids mi",
+   "names": [
+    "Premier Roofing & Exteriors",
+    "Moore & Sons Roofing",
+    "Jobson Roofing"
+   ]
+  },
+  {
+   "trade": "roofers",
+   "q": "affordable roofing companies grand rapids",
+   "names": [
+    "Mr. Roof",
+    "Above Roofing",
+    "Jobson Roofing"
+   ]
+  },
+  {
+   "trade": "roofers",
+   "q": "roofing companies grand rapids mi",
+   "names": [
+    "Premier Roofing & Exteriors",
+    "Sherriff Goslin Roofing",
+    "Moore & Sons Roofing"
+   ]
+  },
+  {
+   "trade": "auto-repair",
+   "q": "best auto repair in grand rapids",
+   "names": [
+    "Alpine Auto Care",
+    "616 Auto Repair",
+    "Leo and Eds"
+   ],
+   "note": "The first shop is in Sparta. The answer leaned toward where the question was asked from."
+  },
+  {
+   "trade": "auto-repair",
+   "q": "auto mechanic grand rapids mi",
+   "names": [
+    "616 Auto Repair",
+    "Community Automotive Repair",
+    "All Auto Services"
+   ]
+  },
+  {
+   "trade": "auto-repair",
+   "q": "honest auto repair shop grand rapids mi",
+   "names": [
+    "616 Auto Repair",
+    "Leo and Eds",
+    "Honest Auto Repair"
+   ]
+  },
+  {
+   "trade": "auto-repair",
+   "q": "auto shop grand rapids mi",
+   "names": [
+    "Auto Shop",
+    "All Auto Services",
+    "Community Automotive Repair"
+   ]
+  },
+  {
+   "trade": "auto-repair",
+   "q": "best transmission shop grand rapids",
+   "names": [
+    "Bob's Transmissions of West Michigan",
+    "MasterShift Transmissions",
+    "High Gear Transmissions"
+   ]
+  },
+  {
+   "trade": "dentists",
+   "q": "best dentist in grand rapids mi",
+   "names": [
+    "Grand Ridge Family Dentistry",
+    "NorthPointe Dental & Implant Center",
+    "Great Lakes Dental Care"
+   ]
+  },
+  {
+   "trade": "dentists",
+   "q": "emergency dentist grand rapids mi",
+   "names": [
+    "Emergency Dental of Grand Rapids",
+    "First Choice Dental",
+    "Urgent Dental Connect",
+    "Great Lakes Dental Care",
+    "Robinson Dental"
+   ]
+  },
+  {
+   "trade": "dentists",
+   "q": "pediatric dentist grand rapids mi",
+   "names": [
+    "Pediatric Dental Specialists of West Michigan",
+    "Pediatric Dentistry of Michigan",
+    "Hamilton Pediatric Dentistry PC"
+   ]
+  },
+  {
+   "trade": "dentists",
+   "q": "top dentist in grand rapids mi",
+   "names": [
+    "Great Lakes Dental Care",
+    "NorthPointe Dental & Implant Center",
+    "Brian S. Nylaan D.D.S., P.C."
+   ]
+  },
+  {
+   "trade": "dentists",
+   "q": "best cosmetic dentist in grand rapids",
+   "names": [
+    "Eric Hull DDS",
+    "Carroll Family and Cosmetic Dentistry",
+    "Bakeman & Kuckhoff Dentistry"
+   ]
+  },
+  {
+   "trade": "pizza",
+   "q": "best pizza in grand rapids mi",
+   "names": [
+    "Quarantino's",
+    "Licari's Sicilian Pizza Kitchen",
+    "Arcane Pizza"
+   ]
+  },
+  {
+   "trade": "pizza",
+   "q": "best pizza in grand rapids downtown",
+   "names": [
+    "Quarantino's",
+    "Two Sons Pizza",
+    "Licari's Sicilian Pizza Kitchen"
+   ]
+  },
+  {
+   "trade": "pizza",
+   "q": "pizzeria grand rapids mi",
+   "names": [
+    "Quarantino's",
+    "Licari's Sicilian Pizza Kitchen",
+    "Pera Pizzeria"
+   ]
+  },
+  {
+   "trade": "pizza",
+   "q": "best pizza in grand rapids area",
+   "names": [
+    "Quarantino's",
+    "Licari's Sicilian Pizza Kitchen",
+    "Arcane Pizza"
+   ]
+  },
+  {
+   "trade": "pizza",
+   "q": "best pizza grand rapids mi",
+   "names": [
+    "Quarantino's",
+    "Arcane Pizza",
+    "Licari's Sicilian Pizza Kitchen"
+   ]
+  }
+ ]
+}
