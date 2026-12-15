@@ -12,7 +12,7 @@
     return;
   const path = location.pathname.replace(/index\.html$/, "");
   if (
-    !/^\/(?:local\/|things-to-do\/(?:[a-z-]+\/)?|tonight-in-grand-rapids\/(?:places\/(?:sources\.html)?)?)$/.test(
+    !/^\/(?:upnorth\/|local\/|things-to-do\/(?:[a-z-]+\/)?|tonight-in-grand-rapids\/(?:places\/(?:sources\.html)?)?)$/.test(
       path,
     )
   )
@@ -25,6 +25,7 @@
       source = ref.origin + (ref.origin === home ? ref.pathname : "/");
   } catch {}
   const titles = {
+    "/upnorth/": "Where does Up North start? | Bapper Local",
     "/local/": "Bapper Local | West Michigan",
     "/tonight-in-grand-rapids/":
       "Outings in Grand Rapids | Day & Night Planner | Bapper Local",

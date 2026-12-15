@@ -1,0 +1,35 @@
+{
+  "name": "Where does Up North start?",
+  "pitch": "Draw your Michigan line. See where everyone else puts it, then settle it with a friend.",
+  "url": "https://bapperlabs.com/upnorth/",
+  "status": "published",
+  "dates": {
+    "created": "2026-12-14",
+    "updated": "2026-12-15",
+    "published": "2026-12-15"
+  },
+  "images": [
+    {
+      "use": "card",
+      "path": "/upnorth/images/card.png",
+      "alt": "Where does Up North start? Both Michigan peninsulas on a lake chart with a red lighthouse and pines. The map is waiting for your line.",
+      "width": 1200,
+      "height": 630
+    },
+    {
+      "use": "feed",
+      "path": "/upnorth/images/feed.png",
+      "alt": "Where does Up North start? A blank Michigan map, a compass and a lighthouse at bapperlabs.com/upnorth/.",
+      "width": 1080,
+      "height": 1350
+    },
+    {
+      "use": "story",
+      "path": "/upnorth/images/story.png",
+      "alt": "Where does Up North start? Tap the unmarked Michigan map to make your call at bapperlabs.com/upnorth/.",
+      "width": 1080,
+      "height": 1920
+    }
+  ],
+  "teaser": "Two peninsulas. One argument."
+}

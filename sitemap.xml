@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://bapperlabs.com/</loc><lastmod>2026-11-18</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://bapperlabs.com/upnorth/</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://bapperlabs.com/capabilities.html</loc><lastmod>2026-11-18</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://bapperlabs.com/capabilities/ai-transformation.html</loc><lastmod>2026-11-18</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://bapperlabs.com/capabilities/development-integrations.html</loc><lastmod>2026-11-18</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
@@ -14,7 +15,7 @@
   <url><loc>https://bapperlabs.com/grand-rapids.html</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://bapperlabs.com/west-michigan.html</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://bapperlabs.com/sms-consent.html</loc><lastmod>2026-11-18</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
-  <url><loc>https://bapperlabs.com/local/</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://bapperlabs.com/local/</loc><lastmod>2026-12-15</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://bapperlabs.com/local/search-report/</loc><lastmod>2026-12-03</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://bapperlabs.com/local/search-report/grand-rapids-plumbers.html</loc><lastmod>2026-12-03</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bapperlabs.com/local/search-report/grand-rapids-hvac.html</loc><lastmod>2026-12-03</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -22,9 +23,9 @@
   <url><loc>https://bapperlabs.com/local/search-report/grand-rapids-auto-repair.html</loc><lastmod>2026-12-03</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bapperlabs.com/local/search-report/grand-rapids-dentists.html</loc><lastmod>2026-12-03</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bapperlabs.com/local/search-report/grand-rapids-pizza.html</loc><lastmod>2026-12-03</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://bapperlabs.com/tonight-in-grand-rapids/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://bapperlabs.com/tonight-in-grand-rapids/</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://bapperlabs.com/tonight-in-grand-rapids/places/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://bapperlabs.com/things-to-do/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://bapperlabs.com/things-to-do/</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://bapperlabs.com/things-to-do/ada/</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://bapperlabs.com/things-to-do/arcades-and-games/</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://bapperlabs.com/things-to-do/bowling/</loc><lastmod>2026-12-14</lastmod></url>
@@ -41,7 +42,7 @@
   <url><loc>https://bapperlabs.com/things-to-do/holland/</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://bapperlabs.com/things-to-do/jenison/</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://bapperlabs.com/things-to-do/kentwood/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://bapperlabs.com/things-to-do/library-passport/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://bapperlabs.com/things-to-do/library-passport/</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://bapperlabs.com/things-to-do/live-music/</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://bapperlabs.com/things-to-do/lowell/</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://bapperlabs.com/things-to-do/movies/</loc><lastmod>2026-12-14</lastmod></url>
