@@ -100,6 +100,8 @@
   function legend() {
     const key=$("legend");
     key.replaceChildren();
+    const marks=document.createElement("div");
+    marks.className="marks";
     const labels=[];
     if (L.isLine(line)) labels.push(["you",R.you]);
     if (L.isLine(friend)) labels.push(["friend",R.friend]);
@@ -107,8 +109,24 @@
     if (example) labels.push(["example",w.notes.label]);
     labels.forEach(([cls,label])=>{
       const item=el("span",label),mark=document.createElement("i");
-      mark.className=cls;item.prepend(mark);key.append(item);
+      mark.className=cls;item.prepend(mark);marks.append(item);
     });
+    if(labels.length)key.append(marks);
+    // With only one other line the middle already shows that exact vote.
+    if(award?.lines.length>1){
+      const toggle=el("button",award.sample ? R.showSample : R.showVotes);
+      toggle.type="button";toggle.id="showVotes";
+      toggle.setAttribute("role","switch");
+      toggle.setAttribute("aria-controls","chart");
+      toggle.setAttribute("aria-checked",String(award.visible));
+      toggle.addEventListener("click",()=>{
+        award.visible=!award.visible;
+        toggle.setAttribute("aria-checked",String(award.visible));
+        if(award.visible)map.crowd(award.lines);
+        else map.clear();
+      });
+      key.append(toggle);
+    }
     show("legend",true);
   }
   function paint(announce=false) {
@@ -360,11 +378,12 @@
     if(!hasLine && minds===1 && !slip && !out)add(R.mindFirst);
     else if(minds) add(minds===1?R.mindOne:T(R.mindMany,{n:number(minds)}));
     else if(!slip)add(R.mindNone);
+    const sample=n>lines.length;
     const receipt=[out&&!slip?R.withdrawn:"",store.local?R.preview:"",
-      n>lines.length?T(R.sample,{n:number(lines.length)}):""].filter(Boolean).join(" · ");
+      sample?T(R.sample,{n:number(lines.length),total:number(n)}):""].filter(Boolean).join(" · ");
     setFeedback(score,receipt);
-    award={median:tally.middle??L.medianLine(lines)};
-    map.crowd(lines);draw();legend();
+    award={median:tally.middle??L.medianLine(lines),lines,sample,visible:false};
+    draw();legend();
   }
   const validTally=v=> v && Array.isArray(v.lines) && v.lines.every(L.isLine) &&
     (v.total===undefined || (Number.isSafeInteger(v.total) && v.total>=v.lines.length &&
