@@ -340,9 +340,8 @@ async function init() {
   const { key, townName, regional, kind, q, radius } =
     early || prepareFilters(data, near);
   if (key && (!params.has("near") || near)) {
-    fetch("./planner-areas.json")
-      .then((response) => (response.ok ? response.json() : {}))
-      .then((areas) => {
+    const areas=index?.areas;
+    const setPlanner=(areas) => {
         const planner = $("planner-link");
         if (!Object.hasOwn(areas, townName)) {
           planner.href = "../?town=" + encodeURIComponent(key) + "#preferences";
@@ -352,8 +351,12 @@ async function init() {
         planner.href =
           "../?area=" + encodeURIComponent(areas[townName]) + "#preferences";
         planner.textContent = "Plan in " + townName;
-      })
-      .catch(() => {});
+    };
+    if (areas) setPlanner(areas);
+    else fetch("./planner-areas.json")
+      .then((r) => r.ok ? r.json() : {})
+      .then(setPlanner)
+      .catch(() => setPlanner({}));
   }
   if ((!key && !regional) || (params.has("near") && !near)) {
     $("status").textContent =
@@ -387,7 +390,7 @@ async function init() {
     if (review?.offers?.length) {
       const offer = review.offers[0];
       line.append(
-        "Planner-reviewed offering · ",
+        offer.allowance ? "Bar hours checked · drink price unlisted · " : "Planner-reviewed offering · ",
         http(offer.url) ? link(offer.service, http(offer.url)) : offer.service,
         " · checked " + offer.checked,
       );
@@ -419,6 +422,9 @@ async function init() {
             encodeURIComponent(review?.offers?.[0].area || p.reviewedArea),
         ),
       );
+      const bar = review?.offers?.find(o=>o.bar);
+      if (bar) action.append(" · ",link("Plan a bar hop nearby (21+)",
+        "../?area=" + encodeURIComponent(bar.area) + "&mood=bar-hop#preferences"));
       parent.append(action);
     }
     if (p.offer && http(p.offerSource)) {

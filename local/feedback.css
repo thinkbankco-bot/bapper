@@ -1,0 +1,98 @@
+/* Local feedback. The buttons sit in the page so they never cover the map or the sticky plan controls. */
+.bl-head .bl-in:has(.bl-note-start) nav{margin-left:auto}
+.bl-head .bl-note-start,.bl-note-end .bl-note-start,body .bl-note-link{
+  appearance:none;background:none;box-shadow:none;min-height:40px;padding:7px 13px;position:relative;
+  display:inline-flex;align-items:center;justify-content:center;gap:.5em;width:auto;flex:none;
+  border:1px solid #ffffff66;border-radius:30px;line-height:1;cursor:pointer;
+  color:#fff;font:600 14px/1.2 Space,Arial,sans-serif;letter-spacing:-.01em;text-transform:none;
+}
+.bl-head .bl-note-start svg{color:#ffb77f}
+.bl-head .bl-note-start:hover{background:#ffffff18;border-color:#ffb77f}
+.bl-note-end{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:10px 16px;text-align:center;font:500 16px/1.4 Space,Arial,sans-serif;padding:22px 16px;background:#fff6eb;color:#102137;border-top:1px solid #e7dfd6}
+.bl-note-end .bl-note-start,body .bl-note-link{border-color:#c6a388;background:#fff;color:#122337}
+.bl-note-end .bl-note-start:hover,body .bl-note-link:hover{border-color:#a6440b;background:#ffebd9}
+body .bl-note-link{margin-top:15px;white-space:normal}
+.bl-note-start:focus-visible,.bl-note-link:focus-visible,#bl-note :focus-visible,#bl-note input:focus-visible+span{outline:3px solid #2974c8;outline-offset:3px}
+.bl-head .bl-note-start:focus-visible{outline-color:#ffb77f}
+@media(max-width:1080px){
+ .bl-head .bl-note-start{width:40px;height:40px;min-width:40px;padding:0;border:0}
+ .bl-head .bl-note-start span{display:none}
+ .bl-head .bl-in:has(.bl-note-start) nav{gap:clamp(14px,2vw,22px)}
+ .bl-head .bl-in:has(.bl-note-start){gap:12px}
+}
+@media(max-width:938px){.bl-head .bl-in:has(.bl-note-start) .bl-optional{display:none}}
+@media(max-width:734px){
+ .bl-head .bl-in:has(.bl-note-start) .bl-wide{display:none}
+ .bl-head .bl-in:has(.bl-note-start) .bl-mini{display:inline}
+ .bl-head .bl-in:has(.bl-note-start){gap:5px}
+ .bl-head .bl-in:has(.bl-note-start) nav{gap:clamp(10px,3vw,18px)}
+ .bl-head .bl-note-start{margin-right:-6px}
+}
+@media(max-width:420px){
+ .bl-head .bl-in:has(.bl-note-start){width:calc(100% - 24px)}
+ .bl-head .bl-in:has(.bl-note-start) nav{gap:clamp(7px,2.55vw,11px)}
+ .bl-head .bl-in:has(.bl-note-start) img{width:clamp(86px,28.5vw,120px)}
+}
+@media(max-width:350px){
+ .bl-head .bl-in:has(.bl-note-start) nav{gap:7px}
+ .bl-head .bl-in:has(.bl-note-start) a{font-size:12px}
+}
+html.bl-note-lock{overflow:hidden}
+#bl-note,#bl-note *{box-sizing:border-box}
+#bl-note:not([open]),#bl-note [hidden]{display:none!important}
+#bl-note{
+  position:fixed;inset:0;width:min(446px,calc(100% - 28px));height:fit-content;max-width:none;
+  max-height:calc(100vh - 28px);max-height:calc(100dvh - 28px);overflow:auto;overscroll-behavior:contain;
+  background:#fffcf7;border:0;border-radius:24px;box-shadow:0 22px 70px #03132d55;
+  color:#11243c;font:400 16px/1.43 Space,Arial,sans-serif;margin:auto;padding:0;letter-spacing:0;text-align:left;
+  color-scheme:light;
+}
+#bl-note::backdrop{background:#071630a8}
+#bl-note .bl-note-body{position:relative;padding:28px}
+#bl-note form,#bl-note fieldset,#bl-note label,#bl-note button,#bl-note textarea,#bl-note p,#bl-note legend{padding:0;margin:0;background:none;box-shadow:none;color:inherit;border:0;min-width:0;text-transform:none;letter-spacing:normal;transform:none;text-align:left;width:auto;float:none;font:inherit}
+#bl-note button,#bl-note label,#bl-note input{cursor:pointer;touch-action:manipulation}
+#bl-note button{display:inline-flex;justify-content:center;align-items:center;min-height:44px;font-size:16px;font-weight:700;line-height:1.15}
+#bl-note button:disabled{opacity:.63;cursor:progress}
+#bl-note #bl-note-close{background:#efece5;position:absolute;top:14px;right:14px;border-radius:50%;width:38px;height:38px;min-height:38px;font:400 25px/1 Arial,sans-serif}
+#bl-note #bl-note-close:hover{background:#e1ded6}
+#bl-note .bl-note-brand{display:flex;align-items:center;gap:7px;color:#944116;font-size:14px;font-weight:700}
+#bl-note h2{color:#11243c;margin:12px 0 18px;font:700 clamp(24px,6.5vw,30px)/1.12 Space,Arial,sans-serif;letter-spacing:-.045em;text-transform:none}
+#bl-note form{display:block}
+#bl-note fieldset{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:17px}
+#bl-note legend{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+#bl-note fieldset label{display:inline-flex;position:relative}
+#bl-note fieldset input{position:absolute;margin:0;inset:0;width:100%;height:100%;opacity:0;display:block}
+#bl-note fieldset span{display:inline-flex;align-items:center;color:#132842;background:white;border:1px solid #bdc7d3;border-radius:40px;font:600 14px/1.15 Space,Arial,sans-serif;padding:9px 12px;min-height:39px}
+#bl-note fieldset input:checked+span{background:#142940;border-color:#142940;color:#fff}
+#bl-note fieldset label:hover span{border-color:#132842}
+#bl-note .bl-note-label{display:flex;align-items:baseline;justify-content:space-between;margin:0 0 7px;gap:8px}
+#bl-note .bl-note-label label{font-weight:700;font-size:15px}
+#bl-note #bl-note-count,#bl-note #bl-note-hint,#bl-note .bl-note-privacy{color:#435569;font-size:13px;line-height:1.42}
+#bl-note textarea{display:block;width:100%;padding:13px 14px;cursor:text;background:white;resize:vertical;min-height:92px;max-height:32dvh;height:118px;font-size:16px;line-height:1.4;border:1px solid #8493a6;border-radius:12px}
+#bl-note textarea::placeholder{color:#637182;opacity:1}
+#bl-note #bl-note-hint{margin-top:8px}
+#bl-note #bl-note-option{display:flex;gap:9px;align-items:center;margin-top:8px;min-height:36px;font-size:14px}
+#bl-note #bl-note-check{appearance:auto;display:inline-block;flex:none;width:18px;height:18px;opacity:1;position:static;margin:0;accent-color:#142940}
+#bl-note #bl-note-error:not(:empty){margin-top:10px;color:#972a12;font-size:14px;font-weight:600}
+#bl-note .bl-note-primary{background:#fe9b5b;border-radius:14px;min-height:49px;margin:15px 0 0;padding:10px 14px;color:#102137;width:100%}
+#bl-note .bl-note-primary:hover{background:#ffab75}
+#bl-note .bl-note-privacy{margin-top:10px;text-align:center;text-wrap:balance}
+#bl-note a{color:inherit;text-underline-offset:2px;text-decoration:underline;display:inline}
+#bl-note .bl-note-buttons{display:flex;align-items:center;gap:24px;margin-top:20px}
+#bl-note .bl-note-buttons .bl-note-primary{margin:0}
+#bl-note #bl-note-recent{margin-top:12px;border-top:1px solid #d7d6d1}
+#bl-note #bl-note-recent button{display:flex;color:#174c52;font-size:14px}
+#bl-note #bl-note-undo{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:480px){
+ #bl-note{margin:auto auto max(env(safe-area-inset-bottom),10px);width:calc(100% - 16px)}
+ #bl-note .bl-note-body{padding:24px 18px 20px}
+ #bl-note fieldset{gap:6px}
+ #bl-note fieldset span{padding:9px 11px;font-size:13px}
+}
+@media(prefers-reduced-motion:no-preference){
+ #bl-note[open]{animation:bl-note-in .18s ease-out}
+ @keyframes bl-note-in{from{transform:translateY(10px);opacity:.55}to{transform:translateY(0);opacity:1}}
+}
+@media print{
+ .bl-note-end,#bl-note,[data-bl-note]{display:none !important}
+}

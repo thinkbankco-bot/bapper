@@ -507,3 +507,46 @@ body:not(.kids-on) .child-idea,body.kids-on .adult-idea{display:none!important}
 
 .decision.response .invited-by{display:inline-flex;margin-bottom:12px;align-items:center;gap:9px;font-size:14px;font-weight:700;text-underline-offset:3px;color:var(--pool)}
 .decision.response .invited-by:before{content:"";width:20px;height:3px;background:#e77a32}
+
+/* Bar hop. The existing age and transport fields remain the source of truth. */
+#hopHelp[hidden],#hopHelp [hidden]{display:none}
+#hopHelp:not([hidden]){display:grid;gap:10px;margin:12px 0 4px;padding:15px;border:1px solid #b9d5cd;background:#f3faf6;border-radius:18px;font-size:1rem;line-height:1.4}
+#hopHelp fieldset{display:block;margin:0;padding:0;border:none;min-width:0}
+#hopHelp legend{padding:0;margin:0 0 7px;color:#122f32;font-size:1rem;font-weight:700}
+#hopHelp fieldset>div{display:grid;grid-template-columns:1.55fr 1fr 1fr;gap:5px}
+#hopHelp label{position:relative;display:block;min-width:0;cursor:pointer;margin:0}
+#hopHelp label input{opacity:0;position:absolute;inset:0;width:100%;height:100%;cursor:pointer;margin:0}
+#hopHelp label span,#hopHelp button{display:flex;align-items:center;justify-content:center;gap:5px;margin:0;padding:9px 5px;min-height:43px;color:#16433f;background:white;border:1px solid #b7ccc6;border-radius:12px;font:inherit;font-size:.92rem;font-weight:650;box-shadow:none}
+#hopHelp label span{height:100%;text-align:center}
+#hopHelp input:checked+span,#hopHelp button[aria-pressed=true]{background:#135c53;border-color:#135c53;color:#fff}
+#hopHelp input:focus-visible+span,#hopHelp button:focus-visible{outline:3px solid #af4609;outline-offset:2px}
+#hopHelp .hop-party,#hopHelp [data-hop-modes]{display:flex;align-items:stretch;flex-wrap:wrap;gap:5px}
+#hopHelp [data-hop-age],#hopHelp [data-hop-modes]{flex:1 1 185px}
+#hopHelp [data-hop-mode]{flex:1}
+#hopHelp [data-hop-age][aria-pressed=false]{background:#ffead2;color:#693010;border-color:#d99155}
+#hopHelp [data-hop-age][aria-pressed=true]:before{content:"✓"}
+#hopHelp small{color:#344f4c;font-size:.89rem;margin:0}
+#recovery button.hop-alternative{display:grid;width:100%;text-align:left;gap:5px;box-shadow:none;background:white;color:#164f48;border:1px solid #8cbcb3;border-radius:15px;padding:16px;white-space:normal}
+#recovery button.hop-alternative:is(:hover,:focus-visible){background:#e0f5eb;border-color:#135c53}
+#recovery .hop-alternative strong{font-size:1.12rem}
+#recovery .hop-alternative span{font-size:1rem;font-weight:550;color:#162f33}
+#recovery .hop-alternative small{font-size:.91rem;font-weight:500;color:#405553}
+.result-head .hop-summary{font-size:1rem;color:#114d47;background:#e2f4ec;width:fit-content;border-radius:12px;padding:10px 13px;font-weight:700}
+#hopHelp label.menu-only{display:flex;align-items:center;gap:9px;font-size:.93rem;font-weight:600;min-height:34px}
+#hopHelp .menu-only input{position:static;opacity:1;width:20px;height:20px;flex:none;accent-color:#135c53}
+#hopHelp .menu-only:has(input:checked)+small{display:none}
+.result-head .hop-spend{background:#fff3d6;border:1px solid #ebc587;border-radius:12px;text-align:left;padding:12px 14px;color:#623712;max-width:44rem;margin:10px 0}
+.result-head .hop-spend summary,.result-head .hop-spend p{color:inherit;font-size:1rem;line-height:1.45;margin:0;padding:0}
+.result-head .hop-spend p{font-weight:500;margin-top:8px}
+.result-head .hop-spend :is(label,output,small){font-size:.94rem;line-height:1.4;letter-spacing:0;color:inherit}
+.result-head .hop-spend label{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid #ebc587;margin:12px 0 0;padding:12px 0 0;font-weight:700}
+.result-head .hop-spend label>span:first-child{flex:1 1 180px;min-width:0}
+.result-head .hop-spend label>span+span{display:flex;align-items:center;gap:4px}
+.result-head .hop-spend input{background:#fff;border:1px solid #af8250;border-radius:10px;font-size:1rem;min-height:44px;max-width:6em;padding:8px;color:#122f32}
+.result-head .hop-spend :focus-visible{outline:3px solid #135c53;outline-offset:2px}
+.result-head .hop-spend small{display:block;font-weight:500;margin-top:3px;font-size:.875rem}
+.result-head .hop-spend output{display:block;background:#e2f4ec;color:#104d47;border-radius:10px;padding:10px 12px;font-weight:700;margin:14px 0 8px}
+.result-head .hop-spend output.over{background:#fbe0d7;color:#89240f}
+.result-head .hop-spend button{font:inherit;font-size:1rem;border:0;color:#64360d;text-decoration:underline;background:none;padding:7px 0;min-height:44px}
+.result-head .hop-spend button[hidden]{display:none}
+@media print{.result-head .hop-spend{display:none}}
